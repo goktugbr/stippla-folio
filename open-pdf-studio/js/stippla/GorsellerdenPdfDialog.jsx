@@ -54,7 +54,8 @@ export default function GorsellerdenPdfDialog(props) {
 
   async function oku(o) {
     if (typeof o === 'string') {
-      const { readBinaryFile } = await import('../core/platform.js');
+      const { readBinaryFile, isTauri } = await import('../core/platform.js');
+      if (isTauri()) { try { await window.__TAURI__.core.invoke('allow_fs_scope', { path: o }); } catch { /* yok */ } }
       return { ad: o.split(/[\\/]/).pop(), bytes: new Uint8Array(await readBinaryFile(o)) };
     }
     return { ad: o.name, bytes: new Uint8Array(await o.arrayBuffer()) };
