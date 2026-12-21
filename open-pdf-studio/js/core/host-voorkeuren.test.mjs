@@ -121,7 +121,7 @@ test('volgHostVoorkeuren: een fout bij het toepassen breekt de app niet', () => 
 
 test('main.js past taal en thema van de host alleen in de gehoste bouw toe, na loadPreferences', () => {
   const main = lees('../main.js').replace(/\r\n/g, '\n');
-  const laden = main.indexOf('await loadPreferences();\n  // In de werkplek');
+  const laden = main.indexOf('await loadPreferences();\n  // Stippla:');
   assert.ok(laden > 0, 'loadPreferences gevonden');
   const aanroep = main.indexOf("if (import.meta.env.MODE === 'hosted') startHostVoorkeuren();");
   assert.ok(aanroep > laden, 'startHostVoorkeuren na loadPreferences');

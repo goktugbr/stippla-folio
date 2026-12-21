@@ -10,6 +10,9 @@ import { zetPaginaAchtergrond } from '../../../pdf/pagina-achtergrond.js';
 import { pasUiSchaalToe } from '../../../core/ui-scale.js';
 import { leesLayout, zelfdeLayout } from '../../../core/werkruimte.js';
 
+import { dilSecildi } from '../../../stippla/dil.js';
+import { gorunumSecildi } from '../../../stippla/gorunum.js';
+
 import GeneralTab from './GeneralTab.jsx';
 import AnnotationsTab from './AnnotationsTab.jsx';
 import BehaviorTab from './BehaviorTab.jsx';
@@ -100,6 +103,8 @@ export default function PreferencesDialog(props) {
   }
 
   function handleSave() {
+    const prevTaal = state.preferences.language;
+    const prevThema = state.preferences.theme;
     const prevThinLines = state.preferences.thinLines;
     const prevPageSharpen = state.preferences.pageSharpen;
     const prevLayout = leesLayout(state.preferences);
@@ -114,6 +119,9 @@ export default function PreferencesDialog(props) {
     }
     savePreferences();
     applyTheme(state.preferences.theme);
+    // Stippla: a choice made here wins over the shared Stippla Studio settings.
+    if (state.preferences.language !== prevTaal) dilSecildi(state.preferences.language);
+    if (state.preferences.theme !== prevThema) gorunumSecildi();
     // AI-koppeling aan/uit of naar een andere poort.
     import('../../../core/mcp-koppeling.js').then(m => m.pasMcpInstellingToe());
     // Apply properties panel visibility change

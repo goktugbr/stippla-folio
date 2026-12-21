@@ -1,11 +1,11 @@
 import { createSignal, onMount, onCleanup, For } from 'solid-js';
-import { state } from '../../../core/state.js';
-import { applyTheme, savePreferences } from '../../../core/preferences.js';
+import { gorunumAyarla } from '../../../stippla/gorunum.js';
 import { currentTheme } from '../../stores/ribbonStore.js';
 import { useTranslation } from '../../../i18n/useTranslation.js';
 import { volgPopup } from './ribbon-popup.js';
 
 const THEME_OPTIONS = [
+  { value: 'system', labelKey: 'theme.system', swatches: ['#f5f5f5', '#ffffff', '#1a1a2e', '#16213e'] },
   { value: 'default', labelKey: 'theme.default', swatches: ['#36363E', '#44444C', '#D97706', '#FAFAF9'] },
   { value: 'light', labelKey: 'theme.light', swatches: ['#f5f5f5', '#ffffff', '#a82d6e', '#1f2937'] },
   { value: 'dark', labelKey: 'theme.dark', swatches: ['#1a1a2e', '#16213e', '#a82d6e', '#eaeaea'] },
@@ -14,6 +14,9 @@ const THEME_OPTIONS = [
   { value: 'warm-ember', labelKey: 'theme.warmEmber', swatches: ['#3E3636', '#4a4242', '#D97706', '#F5F0EB'] },
   { value: 'highContrast', labelKey: 'theme.highContrast', swatches: ['#000000', '#0a0a0a', '#ffff00', '#ffffff'] },
 ];
+// Stippla: only these are offered; the others stay for a theme saved earlier.
+const DARK = THEME_OPTIONS.find(o => o.value === 'dark');
+const CHOICES = THEME_OPTIONS.filter(o => ['system', 'light', 'dark'].includes(o.value));
 
 export default function ThemePicker() {
   const { t } = useTranslation('ribbon');
@@ -42,13 +45,11 @@ export default function ThemePicker() {
 
   const getSwatches = () => {
     const theme = currentTheme();
-    return THEME_OPTIONS.find(t => t.value === theme)?.swatches || THEME_OPTIONS[2].swatches;
+    return THEME_OPTIONS.find(t => t.value === theme)?.swatches || DARK.swatches;
   };
 
   function selectTheme(option) {
-    state.preferences.theme = option.value;
-    applyTheme(option.value);
-    savePreferences();
+    gorunumAyarla(option.value);
     setOpen(false);
   }
 
@@ -74,7 +75,7 @@ export default function ThemePicker() {
           </svg>
         </button>
         <div class={`theme-picker-dropdown${open() ? ' open' : ''}`} id="theme-picker-dropdown" ref={dropdownRef} onClick={(e) => e.stopPropagation()}>
-          <For each={THEME_OPTIONS}>
+          <For each={CHOICES}>
             {(option) => (
               <div
                 class={`theme-picker-option${option.value === currentTheme() ? ' selected' : ''}`}

@@ -69,7 +69,7 @@ export function initDomElements() {}
   'stub:i18n': `
 const t = (k) => k;
 export default { t, language: 'en', changeLanguage: () => {}, on: () => {}, isInitialized: true };
-export const LANGUAGES = []; export const RTL_LANGUAGES = [];
+export const LANGUAGES = []; export const STIPPLA_DILLER = []; export const RTL_LANGUAGES = [];
 export function isRTL() { return false; }
 export async function loadLocale() {}
 `,

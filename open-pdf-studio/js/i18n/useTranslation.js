@@ -1,5 +1,5 @@
 import { createSignal } from 'solid-js';
-import i18next, { isRTL, loadLocale, LANGUAGES } from './config.js';
+import i18next, { isRTL, loadLocale, STIPPLA_DILLER } from './config.js';
 import { initialLanguage } from './initial-language.js';
 
 const [language, setLanguage] = createSignal(i18next.language || 'en');
@@ -42,11 +42,9 @@ export function useTranslation(ns = 'common') {
 export async function changeLanguage(lang) {
   let finalLang = lang;
   if (lang === 'auto') {
-    // Same rule as at startup (initial-language.js): the first supported
-    // browser preference, not only the detector's first guess. The stored
-    // choice is skipped: "auto" means follow the system.
-    const supported = LANGUAGES.filter((l) => l.code !== 'auto').map((l) => l.code);
-    finalLang = initialLanguage(undefined, typeof navigator === 'undefined' ? undefined : navigator, supported);
+    // Same rule as at startup (config.js): no language chosen means English,
+    // not the language of Windows or the browser.
+    finalLang = initialLanguage(undefined, undefined, STIPPLA_DILLER);
   }
   // Locales load lazily; make sure the target language's bundles are in
   // before switching so there is no flash of untranslated keys.

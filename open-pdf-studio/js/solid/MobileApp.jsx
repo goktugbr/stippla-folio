@@ -12,7 +12,7 @@ import { applyTheme, savePreferences } from '../core/preferences.js';
 import { getSelectedText } from '../text/text-selection.js';
 import { initPinchZoom, initDoubleTap, initSwipeNavigation } from '../mobile/touch-gestures.js';
 import { getRecentFiles, addRecentFile, clearRecentFiles } from '../mobile/recent-files.js';
-import { LANGUAGES } from '../i18n/config.js';
+import { LANGUAGES, STIPPLA_DILLER } from '../i18n/config.js';
 import { changeLanguage } from '../i18n/useTranslation.js';
 import LoadingOverlay from './components/LoadingOverlay.jsx';
 import DialogHost from './components/DialogHost.jsx';
@@ -895,6 +895,7 @@ function MobilePreferences(props) {
   function handleLanguageChange(value) {
     update('language', value);
     changeLanguage(value);
+    import('../stippla/dil.js').then(m => m.dilSecildi(value));
   }
 
   return (
@@ -922,9 +923,9 @@ function MobilePreferences(props) {
 
         <div class="mobile-prefs-section">
           <div class="mobile-prefs-section-title">{t('general.language')}</div>
-          <select value={state.preferences.language || 'auto'} onChange={e => handleLanguageChange(e.target.value)}>
-            <For each={LANGUAGES}>
-              {(lang) => <option value={lang.code}>{lang.code === 'auto' ? 'Auto-detect' : lang.name}</option>}
+          <select value={STIPPLA_DILLER.includes(state.preferences.language) ? state.preferences.language : 'en'} onChange={e => handleLanguageChange(e.target.value)}>
+            <For each={STIPPLA_DILLER.map(c => LANGUAGES.find(l => l.code === c))}>
+              {(lang) => <option value={lang.code}>{lang.name}</option>}
             </For>
           </select>
         </div>

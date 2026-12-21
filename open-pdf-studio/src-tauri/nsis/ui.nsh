@@ -29,14 +29,14 @@
 
 !define OPDS_ART_DIR "${__FILEDIR__}\art"
 
-; Brand colours, from styles/themes.css (default theme).
-!define OPDS_COLOR_DARK "36363E"
-!define OPDS_COLOR_ACCENT "D97706"
-; Text on white: near-black, muted grey and a darker amber for links (the
+; Brand colours: Stippla dark and blue.
+!define OPDS_COLOR_DARK "1C1C1E"
+!define OPDS_COLOR_ACCENT "2F78EA"
+; Text on white: near-black, muted grey and a darker blue for links (the
 ; accent itself is too light for small text on white).
 !define OPDS_COLOR_TEXT "1F1F24"
 !define OPDS_COLOR_MUTED "5F5F69"
-!define OPDS_COLOR_LINK "B45309"
+!define OPDS_COLOR_LINK "1F5FD0"
 !define OPDS_COLOR_PAGE "FFFFFF"
 
 !define OPDS_LICENSE_URL "https://github.com/OpenAEC-Foundation/OpenPDFStudio/blob/main/LICENSE.md"

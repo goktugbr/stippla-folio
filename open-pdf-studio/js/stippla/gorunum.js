@@ -4,17 +4,15 @@
 import { state } from '../core/state.js';
 import { applyTheme, savePreferences } from '../core/preferences.js';
 import { currentTheme } from '../solid/stores/ribbonStore.js';
-import { isTauri, readBinaryFile, fileExists } from '../core/platform.js';
-import { leesOpslag, schrijfOpslag } from '../core/opslag.js';
+import { studioAyari, secimKaydi } from './studio-ayari.js';
+import { kullaniciSecti } from './dil-mantik.js';
 import { zetThemaAchtergrond } from '../pdf/pagina-achtergrond.js';
 import './stippla-tema.css';
 import './stippla-modern.css';
 
 export const GORUNUMLER = ['system', 'dark', 'light'];
 /** Kullanıcı Folio içinde bir görünüm seçtiyse Studio'nun ortak ayarı artık uygulanmaz. */
-const SECILDI = 'stipplaGorunumSecildi';
-/** Stippla Studio uygulamasının ortak ayar dosyası. */
-export const STUDIO_TEMA = 'D:\\Stippla Studio\\theme.json';
+const kayit = secimKaydi('stipplaGorunum');
 
 /** Geçerli Stippla görünümü; diğer upstream temalardan biri seçiliyse null. */
 export function gecerliGorunum() {
@@ -22,12 +20,17 @@ export function gecerliGorunum() {
   return GORUNUMLER.includes(t) ? t : null;
 }
 
+/** Görünüm elle seçildi (karşılama ekranı, şerit ya da Ayarlar). */
+export function gorunumSecildi() {
+  kayit.isaretle(true);
+}
+
 export function gorunumAyarla(mod, { elle = true } = {}) {
   if (!GORUNUMLER.includes(mod)) return;
   state.preferences.theme = mod;
   applyTheme(mod);
   savePreferences();
-  if (elle) { try { schrijfOpslag(SECILDI, '1'); } catch { /* yok */ } }
+  if (elle) gorunumSecildi();
 }
 
 /** theme.json içeriğinden modu çıkarır ({ "mode": "system" | "light" | "dark" }). */
@@ -35,15 +38,6 @@ export function studioModu(metin) {
   try {
     const m = JSON.parse(metin)?.mode;
     return GORUNUMLER.includes(m) ? m : null;
-  } catch { return null; }
-}
-
-async function studioAyariniOku() {
-  if (!isTauri()) return null;
-  try {
-    await window.__TAURI__.core.invoke('allow_fs_scope', { path: STUDIO_TEMA });
-    if (!(await fileExists(STUDIO_TEMA))) return null;
-    return studioModu(new TextDecoder().decode(await readBinaryFile(STUDIO_TEMA)));
   } catch { return null; }
 }
 
@@ -62,9 +56,12 @@ function sayfaZemininiUygula() {
 export async function stipplaGorunumBaslat() {
   sayfaZemininiUygula();
   new MutationObserver(sayfaZemininiUygula).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  let secildi = false;
-  try { secildi = leesOpslag(SECILDI) === '1'; } catch { /* yok */ }
-  if (secildi) return;
-  const mod = (await studioAyariniOku()) || 'system';
+  // 'default' upstream'in, 'system' bizim varsayılanımızdır; ikisi de seçim sayılmaz.
+  if (kullaniciSecti({
+    kayitli: state.preferences.theme, bayrak: kayit.secildi(), uygulanan: kayit.uygulanan(),
+    secilmemis: (t) => t === 'default' || (t === 'system' && !kayit.secildi() && !kayit.uygulanan()),
+  })) return;
+  const mod = (await studioAyari('theme.json', studioModu)) || 'system';
+  kayit.uygulandi(mod);
   if (state.preferences.theme !== mod) gorunumAyarla(mod, { elle: false });
 }

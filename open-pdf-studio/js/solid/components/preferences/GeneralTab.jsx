@@ -4,11 +4,10 @@ import { mcpStatus } from '../../../core/mcp-koppeling.js';
 import { isTauri } from '../../../core/platform.js';
 import { meldLegeStart, WEB_SESSIE_SLEUTEL } from '../../../core/sessie-herstel.js';
 import { knopUitInBrowser, meldingTekst } from '../../../core/webfuncties.js';
-import { LANGUAGES } from '../../../i18n/config.js';
+import { LANGUAGES, STIPPLA_DILLER } from '../../../i18n/config.js';
 import PrefSelect from './PrefSelect.jsx';
 import { normalizeStartupTool } from '../../../core/startup-tool.js';
 import { UI_SCALES, normalizeUiScale } from '../../../core/ui-scale.js';
-import LanguageSelect from './LanguageSelect.jsx';
 import UnitSystemRow from './UnitSystemRow.jsx';
 import { openDialog } from '../../stores/dialogStore.js';
 
@@ -32,19 +31,26 @@ export default function GeneralTab(props) {
     return t('general.aiLinkOff');
   };
 
-  const languageOptions = LANGUAGES.map(lang => ({
-    value: lang.code,
-    label: lang.code === 'auto' ? 'Auto-detect' : `${lang.englishName} (${lang.name})`
+  // Stippla: English / Türkçe / Deutsch, zonder automatische keuze.
+  const languageOptions = STIPPLA_DILLER.map(code => ({
+    value: code,
+    label: LANGUAGES.find(lang => lang.code === code).name
   }));
+  const gekozenTaal = () => (STIPPLA_DILLER.includes(p.language[0]()) ? p.language[0]() : 'en');
 
+  // Stippla: System / Light / Dark. A theme saved earlier stays visible as long
+  // as it is the current one.
   const themeOptions = [
-    { value: 'default', label: tRibbon('theme.default') },
+    { value: 'system', label: tRibbon('theme.system') },
     { value: 'light', label: tRibbon('theme.light') },
     { value: 'dark', label: tRibbon('theme.dark') },
+    ...[
+    { value: 'default', label: tRibbon('theme.default') },
     { value: 'blue', label: tRibbon('theme.blue') },
     { value: 'amber-navy', label: tRibbon('theme.amberNavy') },
     { value: 'warm-ember', label: tRibbon('theme.warmEmber') },
     { value: 'highContrast', label: tRibbon('theme.highContrast') },
+    ].filter(o => o.value === p.theme[0]()),
   ];
 
   return (
@@ -53,7 +59,7 @@ export default function GeneralTab(props) {
         <legend>{t('general.language')}</legend>
         <div class="pref-row">
           <label>{t('general.interfaceLanguage')}</label>
-          <LanguageSelect value={p.language[0]} setValue={p.language[1]} options={languageOptions} style={{ width: '220px' }} />
+          <PrefSelect id="pref-language" value={gekozenTaal} setValue={p.language[1]} options={languageOptions} style={{ width: '220px' }} />
         </div>
       </fieldset>
       {/* Eenheden (#1158): metrisch of voet en inch, voor de hele app. */}
@@ -65,7 +71,7 @@ export default function GeneralTab(props) {
         <legend>{t('general.theme')}</legend>
         <div class="pref-row">
           <label>{t('general.applicationTheme')}</label>
-          <PrefSelect value={p.theme[0]} setValue={p.theme[1]} options={themeOptions} style={{ width: '140px' }} />
+          <PrefSelect id="pref-theme" value={p.theme[0]} setValue={p.theme[1]} options={themeOptions} style={{ width: '220px' }} />
         </div>
         <div class="pref-row">
           <label>{t('general.interfaceScale')}</label>

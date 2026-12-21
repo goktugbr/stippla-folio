@@ -41,32 +41,27 @@ async function start(t, browser, stored) {
   return { instance, loaded, ...api };
 }
 
-test('Italian preference is loaded even when navigator.language says English', async t => {
-  const { instance, loaded } = await start(t, { languages: ['it-IT', 'en-US'], language: 'en-US' });
-  assert.equal(instance.t('cancel'), 'Annulla');
-  assert.deepEqual([...loaded].sort(), ['en', 'it']);
+test('Stippla: the browser language is not followed, startup is English', async t => {
+  for (const language of ['it-IT', 'de-DE', 'tr-TR']) {
+    const { instance, loaded } = await start(t, { languages: [language], language });
+    assert.equal(instance.language, 'en');
+    assert.equal(instance.t('cancel'), 'Cancel');
+    assert.deepEqual([...loaded], ['en']);
+  }
 });
 
-test('unsupported first preference falls through to the next supported language', async t => {
-  const { instance, loaded } = await start(t, { languages: ['zz-ZZ', 'it-IT'], language: 'zz-ZZ' });
-  assert.equal(instance.t('cancel'), 'Annulla');
-  assert.deepEqual([...loaded].sort(), ['en', 'it']);
+test('Stippla: a stored language counts only when it is English, Turkish or German', async t => {
+  const browser = { languages: ['it-IT'], language: 'it-IT' };
+  for (const [stored, expected] of [['tr', 'tr'], ['de', 'de'], ['en', 'en'], ['fr', 'en'], ['auto', 'en'], ['unknown', 'en']]) {
+    const { instance, loaded } = await start(t, browser, stored);
+    assert.equal(instance.language, expected, stored);
+    assert.deepEqual([...loaded].sort(), [...new Set(['en', expected])].sort());
+  }
 });
 
-test('stored regional language overrides the browser preferences', async t => {
-  const { instance, loaded } = await start(t, { languages: ['en-US'], language: 'en-US' }, 'it-CH');
-  assert.equal(instance.t('cancel'), 'Annulla');
-  assert.deepEqual([...loaded].sort(), ['en', 'it']);
-});
-
-test('unavailable storage still permits Italian startup', async t => {
+test('unavailable storage still permits startup', async t => {
   const { instance } = await start(t, { languages: ['it-IT'], language: 'it-IT' }, new Error('Storage blocked'));
-  assert.equal(instance.t('cancel'), 'Annulla');
-});
-
-test('unknown saved preference does not hide a supported browser preference', async t => {
-  const { instance } = await start(t, { languages: ['it-IT'], language: 'it-IT' }, 'unknown');
-  assert.equal(instance.t('cancel'), 'Annulla');
+  assert.equal(instance.t('cancel'), 'Cancel');
 });
 
 test('without a supported preference startup falls back to English only', async t => {
@@ -85,7 +80,7 @@ test('resolver handles auto, regional codes, old browser fields and absent navig
 test('choosing "auto" later uses the same resolver as startup', async () => {
   const source = (await readFile(new URL('./useTranslation.js', import.meta.url), 'utf8')).replace(/\r\n/g, '\n');
   const auto = source.slice(source.indexOf("if (lang === 'auto') {"), source.indexOf('await loadLocale(finalLang);'));
-  assert.match(auto, /finalLang = initialLanguage\(undefined, /);
+  assert.match(auto, /finalLang = initialLanguage\(undefined, undefined, STIPPLA_DILLER\)/);
   assert.doesNotMatch(auto, /detected\[0\]/);
 });
 
@@ -99,8 +94,10 @@ test('supported regional preferences keep their region and canonical spelling', 
   assert.equal(initialLanguage('es', { language: 'es-MX' }, supported), 'es');
 });
 
-test('Mexican first start loads regional overrides plus Spanish and English fallback', async t => {
-  const { instance, loaded } = await start(t, { languages: ['es-MX'], language: 'es-MX' });
+test('switching to Mexican Spanish loads regional overrides plus Spanish and English fallback', async t => {
+  const { instance, loaded, loadLocale } = await start(t, { language: 'en-US' });
+  await loadLocale('es-MX');
+  await instance.changeLanguage('es-MX');
   assert.equal(instance.language, 'es-MX');
   assert.deepEqual(instance.languages, ['es-MX', 'es', 'en']);
   assert.equal(instance.t('cancel'), 'Cancelar');
@@ -108,11 +105,6 @@ test('Mexican first start loads regional overrides plus Spanish and English fall
   assert.deepEqual([...loaded].sort(), ['en', 'es', 'es-MX']);
   instance.addResource('en', 'common', 'regionalFallbackTest', 'English fallback');
   assert.equal(instance.t('regionalFallbackTest'), 'English fallback');
-});
-
-test('stored Mexican preference wins over an English system', async t => {
-  const { instance } = await start(t, { languages: ['en-US'], language: 'en-US' }, 'es-MX');
-  assert.equal(instance.language, 'es-MX');
 });
 
 test('switching lazily to Mexico loads Spanish fallback without changing Spain', async t => {
@@ -141,7 +133,8 @@ test('switching lazily to Mexico loads Spanish fallback without changing Spain',
 });
 
 test('active Mexican region drives measurements, number input and schedule CSV', async t => {
-  const { instance, loadLocale } = await start(t, { language: 'es-MX' });
+  const { instance, loadLocale } = await start(t, { language: 'en-US' });
+  await loadLocale('es-MX'); await instance.changeLanguage('es-MX');
   const { stelNotatieBronIn, formatMaat, formatGetal } = await import('../core/maat-notatie.js');
   const { leesGetal } = await import('../core/getal-invoer.js');
   const { scheduleResultToCsv } = await import('../quantities/schedule-csv.js');

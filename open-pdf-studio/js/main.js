@@ -292,7 +292,7 @@ async function init() {
   await loadPreferences();
   // Stippla: ortak görünüm (Sistem / Koyu / Açık) ve modern katman.
   try { await (await import('./stippla/gorunum.js')).stipplaGorunumBaslat(); } catch (e) { console.warn('Stippla görünüm:', e); }
-  // Stippla: dil hiç seçilmediyse Türkçe.
+  // Stippla: arayüz dili (English / Türkçe / Deutsch), ilk çizimden önce.
   try { await (await import('./stippla/dil.js')).stipplaDilBaslat(); } catch (e) { console.warn('Stippla dil:', e); }
   // In de werkplek: taal en thema van de host (`openaecHost.taal`/`thema`,
   // en `openaec-host-preferences` bij een wijziging) winnen van de opslag.

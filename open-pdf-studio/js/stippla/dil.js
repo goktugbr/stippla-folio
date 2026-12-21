@@ -1,25 +1,36 @@
-// Stippla Folio: varsayilan arayuz dili Turkce.
-// Upstream'in varsayilani 'auto' (Windows dili). Kullanici hic dil secmediyse
-// bir kez Turkce'ye cevrilir; sonradan secilen dil ('auto' dahil) korunur.
-import { leesOpslag, schrijfOpslag } from '../core/opslag.js';
+// Stippla Folio arayüz dili: English / Türkçe / Deutsch, varsayılan English.
+// Kullanıcı Folio'da dil seçmediyse Stippla Studio'nun ortak ayarı
+// (D:\Stippla Studio\language.json) uygulanır.
+import { state } from '../core/state.js';
+import { savePreferences } from '../core/preferences.js';
+import { changeLanguage } from '../i18n/useTranslation.js';
+import { studioAyari, secimKaydi } from './studio-ayari.js';
+import { DILLER, VARSAYILAN_DIL, studioDili, kullaniciSecti } from './dil-mantik.js';
 
-const UYGULANDI = 'stipplaDilUygulandi';
-export const VARSAYILAN_DIL = 'tr';
+const kayit = secimKaydi('stipplaDil');
 
-/** Uygulanacak dil; degismeyecekse null. */
-export function varsayilanDil(kayitli, uygulandi) {
-  if (uygulandi) return null;
-  return !kayitli || kayitli === 'auto' ? VARSAYILAN_DIL : null;
+/** Ayarlar'da dil değişince: geçerli bir dil kalıcı seçimdir, 'auto' (sıfırlama) değildir. */
+export function dilSecildi(dil) {
+  kayit.isaretle(DILLER.includes(dil));
 }
 
-/** Acilista, tercihler yuklendikten sonra bir kez. */
+/** Açılışta, tercihler yüklendikten sonra ve ilk çizimden önce. */
 export async function stipplaDilBaslat() {
-  const { state } = await import('../core/state.js');
-  const dil = varsayilanDil(state.preferences.language, leesOpslag(UYGULANDI) === '1');
-  if (dil) {
-    const { savePreferences } = await import('../core/preferences.js');
+  const kayitli = state.preferences.language;
+  if (kullaniciSecti({
+    kayitli, bayrak: kayit.secildi(), uygulanan: kayit.uygulanan(), secilmemis: (d) => !DILLER.includes(d),
+  })) {
+    kayit.isaretle(true);
+    // loadPreferences dili beklemeden değiştirir; ilk çizimden önce hazır olsun.
+    await changeLanguage(kayitli);
+    return;
+  }
+  const dil = (await studioAyari('language.json', studioDili)) || VARSAYILAN_DIL;
+  kayit.isaretle(false);
+  kayit.uygulandi(dil);
+  if (kayitli !== dil) {
     state.preferences.language = dil;
     savePreferences();
   }
-  try { schrijfOpslag(UYGULANDI, '1'); } catch { /* yok */ }
+  await changeLanguage(dil);
 }

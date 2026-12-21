@@ -23,12 +23,12 @@ ICON = HERE.parent.parent / "icons" / "icon.png"
 FONTS = Path("C:/Windows/Fonts")
 
 # Brand colours, from styles/themes.css (default theme).
-DARK = (0x36, 0x36, 0x3E)  # --theme-bg
-ACCENT = (0xD9, 0x77, 0x06)  # --theme-accent
+DARK = (0x1C, 0x1C, 0x1E)  # Stippla dark
+ACCENT = (0x2F, 0x78, 0xEA)  # Stippla blue
 WHITE = (0xFF, 0xFF, 0xFF)
 MUTED = (0xB4, 0xB4, 0xBA)
 
-PRODUCT = "Open PDF Studio"
+PRODUCT = "Stippla Folio"
 
 # DPI -> (sidebar width, sidebar height, header width, header height) in px.
 SIZES = {
@@ -87,7 +87,7 @@ def sidebar(dpi, width, height):
     )
 
     y += rule_h + gap_tag
-    tag = "OpenAEC Foundation"
+    tag = "Stippla Studio"
     w = text_width(draw, tag, tag_font)
     draw.text(((width - w) / 2, y), tag, font=tag_font, fill=MUTED)
     return img

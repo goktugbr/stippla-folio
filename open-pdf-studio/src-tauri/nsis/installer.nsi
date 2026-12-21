@@ -842,13 +842,22 @@ Section Uninstall
   ; Delete app associations
   {{#each file_associations as |association| ~}}
     {{#each association.ext as |ext| ~}}
-      !insertmacro APP_UNASSOCIATE "{{ext}}" "{{or association.name ext}}"
+      ; Not the bundler's APP_UNASSOCIATE: that macro writes a backup value
+      ; over the extension's default, and this installer never makes that
+      ; backup (see above), so it blanked the default of another program.
+      ; Only a default that is ours is removed.
+      ReadRegStr $R0 SHCTX "Software\Classes\.{{ext}}" ""
+      ${If} $R0 == "{{or association.name ext}}"
+        DeleteRegValue SHCTX "Software\Classes\.{{ext}}" ""
+      ${EndIf}
+      DeleteRegKey SHCTX "Software\Classes\\{{or association.name ext}}"
       DeleteRegValue SHCTX "Software\Classes\.{{ext}}\OpenWithProgids" "{{or association.name ext}}"
     {{/each}}
   {{/each}}
   DeleteRegKey SHCTX "Software\Classes\Applications\${MAINBINARYNAME}.exe"
   DeleteRegValue SHCTX "Software\RegisteredApplications" "${PRODUCTNAME}"
   DeleteRegKey SHCTX "Software\${PRODUCTNAME}\Capabilities"
+  DeleteRegKey /ifempty SHCTX "Software\${PRODUCTNAME}"
 
   ; Delete deep links
   {{#each deep_link_protocols as |protocol| ~}}

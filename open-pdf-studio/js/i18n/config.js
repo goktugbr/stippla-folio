@@ -61,6 +61,10 @@ export const LANGUAGES = [
   { code: 'vi', name: 'Tiếng Việt', englishName: 'Vietnamese' },
 ];
 
+// Stippla: the only languages offered, English first (default). The locale
+// files and LANGUAGES stay as upstream has them; the pickers filter on this.
+export const STIPPLA_DILLER = ['en', 'tr', 'de'];
+
 export const RTL_LANGUAGES = ['ar', 'fa', 'he', 'ur'];
 
 export function isRTL(lang) {
@@ -113,14 +117,14 @@ export async function loadLocale(lng) {
 
 const supportedLngs = LANGUAGES.filter(l => l.code !== 'auto').map(l => l.code);
 
-// Resolve browser preferences once: preloading and init must agree even when
-// navigator.languages and navigator.language differ.
+// Stippla: the stored choice when it is one of STIPPLA_DILLER, otherwise
+// English. The language of Windows or the browser is not followed.
 function detectInitialLanguage() {
   let stored;
   try {
     stored = leesOpslag(TAAL_NAAM);
   } catch (_) { /* storage unavailable */ }
-  return initialLanguage(stored, typeof navigator === 'undefined' ? undefined : navigator, supportedLngs);
+  return initialLanguage(stored, undefined, STIPPLA_DILLER);
 }
 
 const initialResources = { en: await fetchLocale('en') };
@@ -157,7 +161,7 @@ i18next
       escapeValue: false
     },
     detection: {
-      order: ['opdsOpslag', 'navigator'],
+      order: ['opdsOpslag'],
       caches: []
     }
   });
