@@ -121,13 +121,6 @@ export default function KarsilamaEkrani() {
     { ad: 'k.araclar', ikon: IKON.araclar, renk: '#4b4b4b', is: () => openDialog(TA_PENCERE, {}) },
   ];
 
-  const uygulamalar = [
-    { ad: 'Folio', alt: 'k.folioAlt', renk: '#c8102e', harf: 'Fo', aktif: true },
-    { ad: 'Retouch', alt: 'k.retouchAlt', renk: '#1473e6', harf: 'Rt' },
-    { ad: 'Vertex', alt: 'k.vertexAlt', renk: '#e68619', harf: 'Vx' },
-    { ad: 'Spread', alt: 'k.spreadAlt', renk: '#9256d9', harf: 'Sp' },
-  ];
-
   const Kart = (p) => {
     const [resim] = createResource(() => p.f.path, onizlemeAl);
     const tur = dosyaTuru(p.f.path);
@@ -168,19 +161,7 @@ export default function KarsilamaEkrani() {
             <button classList={{ secili: sekme() === 'son' }} onClick={() => setSekme('son')}>{st('k.son')}</button>
             <button onClick={() => openDialog(TA_PENCERE, {})}>{st('ta.baslik')}</button>
           </nav>
-          <div class="stp-ks-aile">
-            <small>STIPPLA STUDIO</small>
-            <For each={uygulamalar}>
-              {(u) => (
-                <div class="stp-ks-uyg" classList={{ aktif: u.aktif }} title={st(u.alt)}>
-                  <span class="stp-ks-logo kucuk"><span>{u.harf}</span></span>
-                  <span>{u.ad}</span>
-                  <Show when={!u.aktif}><em>{st('k.yakinda')}</em></Show>
-                </div>
-              )}
-            </For>
-          </div>
-          <div class="stp-ks-alt">
+          <div class="stp-ks-alt" style={{ "margin-top": "auto" }}>
             <button onClick={async () => (await import('../core/keybindings/app-shortcuts.js')).voerSneltoetsUit('app.preferences')}>⚙  {st('k.ayarlar')}</button>
             <button onClick={() => openDialog('about', {})}>ⓘ  {st('k.hakkinda')}</button>
             <button onClick={() => setGizli(true)}>⤫  {st('k.bosAlan')}</button>
