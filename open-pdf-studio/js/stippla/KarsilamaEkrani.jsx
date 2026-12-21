@@ -1,7 +1,7 @@
 // Stippla Folio: Stippla Studio karsilama ekrani (Photoshop / AutoCAD baslangic
 // sayfasi gibi). Acik belge yokken tum calisma alaninin ustunde durur:
 // hizli islemler, surukle-birak alani ve son dosyalar.
-import { createSignal, createMemo, createResource, For, Show, onMount, onCleanup } from 'solid-js';
+import { createSignal, createMemo, createResource, createEffect, For, Show, onMount, onCleanup } from 'solid-js';
 import { state } from '../core/state.js';
 import { openDialog } from '../solid/stores/dialogStore.js';
 import { st } from './metinler.js';
@@ -46,8 +46,7 @@ export default function KarsilamaEkrani() {
     setSonlar(getRecentFiles());
   }
   onMount(async () => {
-    yenile();
-    // Belge kapaninca liste guncel olsun.
+    // Baska pencerede acilan dosyalar da gorunsun.
     window.addEventListener('focus', yenile);
     try {
       const { getAppVersion } = await import('../core/platform.js');
@@ -68,6 +67,8 @@ export default function KarsilamaEkrani() {
   onCleanup(() => { window.removeEventListener('focus', yenile); tauriBirak?.(); });
 
   const gorunur = () => !gizli() && (state.documents?.length || 0) === 0;
+  // Ekran her gorundugunde (acilista ve son belge kapaninca) liste guncel olsun.
+  createEffect(() => { if (gorunur()) yenile(); });
   const gruplar = createMemo(() => sonDosyalariGrupla(sonlar(), ara(), Date.now()));
 
   async function ac() {

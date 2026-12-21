@@ -6,7 +6,7 @@ let sira = Promise.resolve();
 export function onizlemeAl(yol) {
   if (onbellek.has(yol)) return onbellek.get(yol);
   // Ag suruculerini bogmamak icin onizlemeler tek tek uretilir.
-  const is = (sira = sira.then(() => uret(yol)).catch(() => null));
+  const is = (sira = sira.then(() => uret(yol)).catch((e) => { console.warn('[stippla] onizleme uretilemedi', yol, e); return null; }));
   onbellek.set(yol, is);
   return is;
 }
@@ -20,8 +20,9 @@ async function uret(yol) {
   const bytes = new Uint8Array(await readBinaryFile(yol));
   await import('../pdf/loader.js'); // pdf.js isci ayarlari burada yapilir
   const pdfjs = await import('pdfjs-dist');
-  const belge = await pdfjs.getDocument({ data: bytes }).promise;
+  const gorev = pdfjs.getDocument({ data: bytes });
   try {
+    const belge = await gorev.promise;
     const sayfa = await belge.getPage(1);
     const v1 = sayfa.getViewport({ scale: 1 });
     const olcek = Math.min(352 / v1.width, 248 / v1.height);
@@ -32,6 +33,7 @@ async function uret(yol) {
     await sayfa.render({ canvasContext: tuval.getContext('2d'), viewport: v }).promise;
     return tuval.toDataURL('image/jpeg', 0.8);
   } finally {
-    belge.destroy();
+    // pdf.js 6: destroy() belgede degil, yukleme gorevinde.
+    await gorev.destroy().catch(() => {});
   }
 }
