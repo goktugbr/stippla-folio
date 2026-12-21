@@ -46,6 +46,8 @@
 
 /* Hizli arac cubugu (baslik cubugu) */
 .stp-hc-btn svg { width: 16px; height: 16px; }
+.stp-hc-btn[aria-disabled="true"] { color: var(--theme-titlebar-btn-disabled); cursor: default; }
+.stp-hc-btn[aria-disabled="true"]:hover, .stp-hc-btn[aria-disabled="true"]:active { background: transparent; }
 .stp-hc-menu { position: fixed; z-index: 10050; min-width: 200px; padding: 6px; border-radius: 12px; background: var(--theme-surface, #fff); color: var(--theme-text, #1d1d1f); border: 1px solid var(--theme-border, #e1e1e6); box-shadow: 0 10px 30px rgba(0,0,0,.2); display: flex; flex-direction: column; }
 .stp-hc-menu button { text-align: left; border: 0; background: transparent; color: inherit; padding: 6px 10px; border-radius: 7px; font: inherit; font-size: 13px; cursor: pointer; }
 .stp-hc-menu button:hover { background: var(--theme-accent, #1F6FE5); color: #fff; }
@@ -57,7 +59,7 @@
 /* Stippla karsilama ekrani. Ortak tasarim: /stippla-brand/home-screen.md ve
    theme.md (notr griler, sade; ekrandaki tek renkli sey uygulama logosu). */
 .stp-ks { --a: #2F78EA; --ah: #4688F0; --link: #6FB1FF; --bg: #1C1C1E; --ray: #161618; --kart: #2A2A2D; --kartH: #3A3A3E; --cizgi: #3A3A3E; --yazi: #F5F5F7; --soluk: #A1A1A8; --golge: none;
-  position: fixed; inset: var(--stp-ks-ust, 32px) 0 0 0; z-index: 900; display: flex; background: var(--bg); color: var(--yazi);
+  position: fixed; inset: var(--stp-ks-ust, 30px) 0 0 0; z-index: 900; display: flex; background: var(--bg); color: var(--yazi);
   font-family: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif; font-size: 14px; -webkit-font-smoothing: antialiased; }
 html[data-theme="light"] .stp-ks { --a: #1F6FE5; --ah: #1A60C9; --link: #1A60C9; --bg: #FFFFFF; --ray: #F5F5F7; --kart: #F5F5F7; --kartH: #E6E6EB; --cizgi: #E1E1E6; --yazi: #1D1D1F; --soluk: #66666B; }
 .stp-ks button { font-family: inherit; transition: background-color .15s ease, color .15s ease; }
