@@ -18,6 +18,8 @@ export const CSS_VARIABELE = '--page-area-bg';
 export const ACHTERGROND_GEWIJZIGD = 'opds:pagina-achtergrond';
 
 let _eigen = '';
+// Stippla: de standaardkleur van het huidige thema ('' = STANDAARD_ACHTERGROND).
+let _thema = '';
 
 /** '#rrggbb' in kleine letters, of '' (standaard) voor alles wat geen kleur is. */
 export function normaliseerAchtergrond(waarde) {
@@ -36,7 +38,17 @@ export function eigenAchtergrond() {
 
 /** De kleur om rond de pagina op een canvas te vullen. */
 export function achtergrondKleur() {
-  return _eigen || STANDAARD_ACHTERGROND;
+  return _eigen || _thema || STANDAARD_ACHTERGROND;
+}
+
+/** Stippla: standaardkleur per thema; een eigen kleur van de gebruiker wint. */
+export function zetThemaAchtergrond(kleur) {
+  const nieuw = normaliseerAchtergrond(kleur);
+  if (nieuw === _thema) return;
+  _thema = nieuw;
+  if (typeof window === 'undefined') return;
+  if (window.__pdfViewport) window.__pdfViewport.dirty = true;
+  window.dispatchEvent?.(new CustomEvent(ACHTERGROND_GEWIJZIGD));
 }
 
 /**

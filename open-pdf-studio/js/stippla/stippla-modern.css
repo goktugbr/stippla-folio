@@ -14,6 +14,9 @@ html[data-theme="dark"], html[data-theme="light"] {
 }
 html[data-theme="light"] { --stp-golge: 0 10px 30px rgba(16, 24, 40, .14), 0 1px 3px rgba(0, 0, 0, .08); }
 
+/* Sayfanın çevresi koyuda temayı izler; kullanıcının kendi rengi (satır içi) üstün gelir. */
+html[data-theme="dark"] { --page-area-bg: var(--theme-content-bg); }
+
 /* Şerit: yuvarlak, çerçevesiz düğmeler; seçili sekme alt çizgi ile */
 :is([data-theme="dark"], [data-theme="light"]) .ribbon-btn,
 :is([data-theme="dark"], [data-theme="light"]) .ribbon-row-btn,

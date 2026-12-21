@@ -57,7 +57,7 @@
       "nsis": {
         "template": "./nsis/installer.nsi",
         "installerHooks": "./nsis/hooks.nsh",
-        "installMode": "perMachine",
+        "installMode": "currentUser",
         "installerIcon": "icons/icon.ico",
         "languages": [
           "English",

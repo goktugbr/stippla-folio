@@ -14,7 +14,7 @@ test('user build selects only its own feed and keeps updater verification and sy
   const before = structuredClone(config);
   const user = userInstallConfig(config);
   assert.deepEqual(config, before);
-  assert.equal(config.bundle.windows.nsis.installMode, 'perMachine');
+  assert.equal(config.bundle.windows.nsis.installMode, 'currentUser'); // Stippla: yonetici izni istemeden kurulur
   assert.equal(user.bundle.windows.nsis.installMode, 'currentUser');
   assert.ok(user.plugins.updater.endpoints.every(x => x.endsWith('/latest-user.json')));
   assert.equal(user.plugins.updater.pubkey, config.plugins.updater.pubkey);

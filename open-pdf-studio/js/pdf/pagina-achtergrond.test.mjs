@@ -107,7 +107,7 @@ test('gesplitste weergave: tekent het tweede paneel met de gekozen kleur en volg
 test('alleen de weergave kent de kleur: niet afdrukken, exporteren, miniaturen of opslaan', () => {
   const toegestaan = new Set([
     'pdf/pagina-achtergrond.js', 'pdf/pagina-achtergrond.test.mjs', 'pdf/pdf-viewport.js', 'pdf/split-view/split-view.js',
-    'core/preferences.js', 'solid/components/preferences/PageDisplayTab.jsx', 'solid/components/preferences/PreferencesDialog.jsx',
+    'core/preferences.js', 'stippla/gorunum.js', 'solid/components/preferences/PageDisplayTab.jsx', 'solid/components/preferences/PreferencesDialog.jsx',
   ]);
   const gebruikers = [];
   const loop = (map) => {

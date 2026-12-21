@@ -6,6 +6,7 @@ import { applyTheme, savePreferences } from '../core/preferences.js';
 import { currentTheme } from '../solid/stores/ribbonStore.js';
 import { isTauri, readBinaryFile, fileExists } from '../core/platform.js';
 import { leesOpslag, schrijfOpslag } from '../core/opslag.js';
+import { zetThemaAchtergrond } from '../pdf/pagina-achtergrond.js';
 import './stippla-tema.css';
 import './stippla-modern.css';
 
@@ -46,12 +47,21 @@ async function studioAyariniOku() {
   } catch { return null; }
 }
 
+// Koyu görünümde sayfanın çevresi de koyu olur (tuval CSS okumaz, rengi ona biz veririz).
+function sayfaZemininiUygula() {
+  const kok = document.documentElement;
+  zetThemaAchtergrond(kok.dataset.theme === 'dark'
+    ? getComputedStyle(kok).getPropertyValue('--theme-content-bg') : '');
+}
+
 /**
  * Açılışta bir kez (tercihler yüklendikten sonra): kullanıcı Folio'da görünüm
  * seçmediyse Stippla Studio'nun ortak ayarını, o da yoksa Sistem'i uygular.
  * Upstream'in eski varsayılanı ("default") da Sistem'e çevrilir.
  */
 export async function stipplaGorunumBaslat() {
+  sayfaZemininiUygula();
+  new MutationObserver(sayfaZemininiUygula).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   let secildi = false;
   try { secildi = leesOpslag(SECILDI) === '1'; } catch { /* yok */ }
   if (secildi) return;
