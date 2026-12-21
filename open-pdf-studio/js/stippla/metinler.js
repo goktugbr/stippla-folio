@@ -1,6 +1,7 @@
 // Stippla eklerinin arayuz metinleri. Upstream ceviri dosyalarina dokunmamak
 // icin burada tutulur (upstream birlestirmeleri cakismasiz kalsin diye).
 import i18next from 'i18next';
+import { language } from '../i18n/useTranslation.js';
 
 const METINLER = {
   tr: {
@@ -268,7 +269,7 @@ const METINLER = {
 };
 
 export function st(anahtar, degerler = {}) {
-  const dil = String(i18next.language || 'en').slice(0, 2);
+  const dil = String(language?.() || i18next.language || 'en').slice(0, 2);
   const s = (METINLER[dil] || METINLER.en)[anahtar] ?? METINLER.en[anahtar] ?? anahtar;
   return s.replace(/\{\{(\w+)\}\}/g, (_, k) => String(degerler[k] ?? ''));
 }

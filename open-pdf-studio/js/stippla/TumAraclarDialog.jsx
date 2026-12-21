@@ -11,6 +11,7 @@ import './stippla.css';
 export const TA_PENCERE = 'stippla-tum-araclar';
 
 export async function araciCalistir(a) {
+  if (a.komut === 'stippla:birlestir') { openDialog('merge-pdfs', { files: [], combineNew: true }); return; }
   if (a.stippla === 'gorsellerden-pdf') { openDialog(GP_PENCERE, {}); return; }
   if (a.stippla === 'ana-sayfa') {
     const { karsilamayiGoster } = await import('./KarsilamaEkrani.jsx');

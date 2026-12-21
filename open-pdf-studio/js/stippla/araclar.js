@@ -20,7 +20,7 @@ export const ARACLAR = [
   { grup: 'olustur', ad: 'anaSayfa', stippla: 'ana-sayfa', ikon: 'M3 11l9-8 9 8 M5 9v12h14V9' },
   { grup: 'olustur', ad: 'gorsellerdenPdf', stippla: 'gorsellerden-pdf', ikon: 'M4 5h16v14H4z M8 10a1.5 1.5 0 100-.01 M20 15l-5-5-8 9' },
   { grup: 'olustur', ad: 'yeni', komut: 'file.new', ikon: 'M6 3h8l4 4v14H6z M14 3v4h4 M12 11v6 M9 14h6' },
-  { grup: 'olustur', ad: 'birlestir', dugme: 'merge-pdfs', belge: true, ikon: 'M4 4h7v9H4z M13 11h7v9h-7z M11 8h4v3' },
+  { grup: 'olustur', ad: 'birlestir', komut: 'stippla:birlestir', ikon: 'M4 4h7v9H4z M13 11h7v9h-7z M11 8h4v3' },
   { grup: 'olustur', ad: 'karsilastir', dugme: 'ribbon-compare', ikon: 'M3 4h8v16H3z M13 4h8v16h-8z M11 12h2' },
   { grup: 'duzenle', ad: 'metinDuzenle', dugme: 'ep-edit-text', belge: true, ikon: 'M4 6h12 M10 6v13 M14 18l5-5 2 2-5 5h-2z' },
   { grup: 'duzenle', ad: 'metinEkle', dugme: 'ep-add-text', belge: true, ikon: 'M5 5h14 M12 5v14 M8 19h8' },
