@@ -2,15 +2,13 @@ import { createSignal, onMount, onCleanup } from 'solid-js';
 import { weergaveKnoppen, vorigeWeergave, volgendeWeergave } from '../../pdf/weergave-geschiedenis.js';
 import { sneltoetsVoor } from '../stores/keybindingStore.js';
 import AccountButton from './account/AccountButton.jsx';
-import { appVersion } from '../../core/app-version.js';
 import { state } from '../../core/state.js';
 import { useTranslation } from '../../i18n/useTranslation.js';
-import { openDialog, getDialogs } from '../stores/dialogStore.js';
+import { getDialogs } from '../stores/dialogStore.js';
 import { isTauri } from '../../core/platform.js';
-import { knopUit, meldingTekst } from '../../core/webfuncties.js';
 import { hostVersieLabel } from '../../pdf/host-versies.js';
 // Als asset geïmporteerd: Vite zet de bouwbasis ervoor (#545).
-import appIcoon from '/icon.png';
+import appIcoon from '../../stippla/folio-logo.png?inline';
 import SaveSplitButton from './SaveSplitButton.jsx';
 import StipplaHizliCubuk from '../../stippla/HizliCubuk.jsx';
 import { ifcxOpslaanLabel, opslaanAlsIfcx } from '../../pdf/ifcx-opslaan.js';
@@ -40,8 +38,6 @@ const metToetsTitel = (label, id) => { const k = sneltoetsVoor(id); return k ? `
 export default function TitleBar() {
   const { t: tCommon } = useTranslation('common');
   const [isMaximized, setIsMaximized] = createSignal(false);
-  // Feedback gaat naar een andere host: als gast uit (#548).
-  const feedbackUit = knopUit('send-feedback', { inTauri: isTauri() });
   let unlisten = null;
 
   onMount(async () => {
@@ -95,7 +91,7 @@ export default function TitleBar() {
     <div class={`title-bar${hasDialogs() ? ' dialogs-open' : ''}`} data-tauri-drag-region>
       <div class="title-bar-left">
         <div class="quick-access-toolbar">
-          <img src={appIcoon} class="app-icon" alt={tCommon('appName')} />
+          <img src={appIcoon} decoding="sync" class="app-icon" alt={tCommon('appName')} />
           <div class="quick-access-separator"></div>
 
           <button class="quick-access-btn" title={`${tCommon('open')} (Ctrl+O)`}
@@ -167,22 +163,13 @@ export default function TitleBar() {
       </div>
 
       <div class="title-bar-center">
-        <span class="app-title">{tCommon('appName')} v{appVersion()}</span>
         <span class="file-name">{fileName()}</span>
       </div>
 
       <div class="window-controls">
         {/* The OpenAEC account, the same in every OpenAEC tool. */}
         <AccountButton />
-        <button
-          id="send-feedback"
-          class="send-feedback-btn"
-          disabled={feedbackUit}
-          title={feedbackUit ? meldingTekst(tCommon, tCommon('sendFeedback')) : undefined}
-          onClick={() => openDialog('feedback')}
-        >
-          {tCommon('sendFeedback')}
-        </button>
+        {/* Stippla: feedback goes to OpenAEC, so its link is in the About window. */}
         {isTauri() && <>
           <button class="window-btn" title={tCommon('minimize')} disabled={hasDialogs()}
             onClick={() => import('../../core/platform.js').then(m => m.minimizeWindow())}>

@@ -23,7 +23,7 @@
         "decorations": false,
         "transparent": false,
         "visible": true,
-        "backgroundColor": "#f5f5f5",
+        "backgroundColor": "#ffffff",
         "devtools": true
       }
     ],
@@ -58,6 +58,7 @@
         "template": "./nsis/installer.nsi",
         "installerHooks": "./nsis/hooks.nsh",
         "installMode": "currentUser",
+        "startMenuFolder": "Stippla Studio",
         "installerIcon": "icons/icon.ico",
         "languages": [
           "English",

@@ -38,6 +38,7 @@ import { loadPreferences, savePreferences } from './core/preferences.js';
 import { verwijderOpslag } from './core/opslag.js';
 import { initDomElements } from './ui/dom-elements.js';
 import { revealStartupWindow } from './core/startup-window.js';
+import { ilkKareHazir } from './stippla/acilis.js';
 import { initPropertiesPanel } from './ui/panels/properties-panel.js';
 import { initToolPalette } from './solid/components/ToolPalette.jsx';
 import { initSymbolPalette } from './solid/stores/symbolStore.js';
@@ -457,6 +458,7 @@ async function init() {
   // Theme, panels and event handlers are ready. Reveal before opening a PDF,
   // which can wait for a password dialog or a slow file.
   await revealStartupWindow({ mobile });
+  if (!mobile) await ilkKareHazir();
 
   // Check for file passed as command line argument
   const hasCommandLineFile = await checkCommandLineArgs();

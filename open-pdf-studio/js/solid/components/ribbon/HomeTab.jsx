@@ -1,4 +1,5 @@
 import RibbonGroup from './RibbonGroup.jsx';
+import { st } from '../../../stippla/metinler.js';
 import AdaptiveGroups from './AdaptiveGroups.jsx';
 import RibbonButton from './RibbonButton.jsx';
 import RibbonButtonStack from './RibbonButtonStack.jsx';
@@ -45,7 +46,7 @@ export default function HomeTab() {
             icon={newDocIcon} label={t('home.new') || 'Nieuw'}
             onClick={() => openDialog('new-doc')} />
           <RibbonButton id="btn-home-ifc-export" title={t('home.ifcExport')}
-            icon={ifcExportIcon} label="IFC-report" disabled={noPdf()}
+            icon={ifcExportIcon} label={st('f.ifc')} disabled={noPdf()}
             onClick={async () => {
               const m = await import('../../../pdf/ifc-export.js');
               m.exportIfcReport();
@@ -54,13 +55,13 @@ export default function HomeTab() {
             icon={cadExportIcon} label={t('home.cadExport')} disabled={noPdf()}
             onClick={() => openDialog('cad-export')} />
           <RibbonButton id="btn-home-email" title={t('home.emailPdf')}
-            icon={emailIcon} label="E-mail" disabled={noPdf()}
+            icon={emailIcon} label={st('f.eposta')} disabled={noPdf()}
             onClick={async () => {
               const m = await import('../../../pdf/email-pdf.js');
               m.emailCurrentPdf();
             }} />
           <RibbonButton id="btn-home-raster-pdf" title={tMenu('exportPanel.exportRaster') || 'Exporteren als raster-PDF'}
-            icon={rasterPdfIcon} label="Raster-PDF" disabled={noPdf()}
+            icon={rasterPdfIcon} label={st('f.raster')} disabled={noPdf()}
             onClick={async () => {
               const doc = getActiveDocument();
               const total = doc?.pdfDoc?.numPages || 0;

@@ -1,5 +1,6 @@
 import { onMount, onCleanup } from 'solid-js';
 import { createEscapeScope } from './dialog-escape.js';
+import { vazgecIzle } from '../../stippla/vazgec.js';
 
 // Track when the window last gained focus (shared across all Dialog instances)
 let lastFocusTime = 0;
@@ -16,6 +17,7 @@ export default function Dialog(props) {
   const escape = createEscapeScope({ modal: props.modal !== false });
   let overlayRef;
   let dialogRef;
+  vazgecIzle(() => dialogRef);
   let isDragging = false;
   let dragOffsetX = 0;
   let dragOffsetY = 0;

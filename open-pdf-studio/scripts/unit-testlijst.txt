@@ -1108,3 +1108,5 @@ js/stippla/gorsellerden-pdf-mantik.test.mjs
 js/stippla/karsilama-mantik.test.mjs
 js/stippla/hizli-cubuk.test.mjs
 js/stippla/dil-mantik.test.mjs
+js/stippla/ceviri-ekleri.test.mjs
+js/stippla/acilis.test.mjs

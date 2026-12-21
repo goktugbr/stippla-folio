@@ -1,4 +1,4 @@
-// Stippla Folio: Acrobat'taki "Tum araclar" sayfasinin karsiligi.
+// Stippla Folio: "Tum araclar" sayfasi.
 import { createSignal, For, Show } from 'solid-js';
 import Dialog from '../solid/components/Dialog.jsx';
 import { closeDialog, openDialog } from '../solid/stores/dialogStore.js';
@@ -17,6 +17,11 @@ export async function araciCalistir(a) {
   if (a.stippla === 'ana-sayfa') {
     const { karsilamayiGoster } = await import('./KarsilamaEkrani.jsx');
     karsilamayiGoster();
+    return;
+  }
+  if (a.stippla === 'bos-alan') {
+    const { bosAlanaGec } = await import('./KarsilamaEkrani.jsx');
+    bosAlanaGec();
     return;
   }
   const { voerSneltoetsUit, opdrachtVoorKnop } = await import('../core/keybindings/app-shortcuts.js');

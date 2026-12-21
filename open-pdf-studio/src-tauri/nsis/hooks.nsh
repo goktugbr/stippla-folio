@@ -138,8 +138,7 @@ Var VPrinterState
 !macroend
 
 ; ============================================================
-; File Explorer right-click (#945): "Combine into one PDF" on PDFs, "Convert
-; to PDF" and "Convert and combine into one PDF" on images and CAD drawings.
+; File Explorer right-click (#945): "Combine files in Folio" on PDFs and images.
 ; The app side: src-tauri/src/verkenner_acties.rs and js/core/shell-acties.js.
 ;
 ; Classic shell verbs under SystemFileAssociations, so they work next to any
@@ -152,8 +151,8 @@ Var VPrinterState
 ;
 ; Explorer starts the command once per selected file (MultiSelectModel is
 ; not set, so the verbs show for up to 15 files); the running app collects
-; the files of one selection. "Convert and combine" uses the same verb key as
-; "Combine", so a mixed selection of images and PDFs shows it.
+; the files of one selection. PDFs and images share one verb key, so a mixed
+; selection shows it.
 ;
 ; The one list below drives both writing and removing, so the two cannot
 ; drift apart (checked by js/core/shell-acties-installer.test.mjs).
@@ -188,28 +187,59 @@ Var VPrinterState
   !insertmacro OPDS_DELETE_SHCTX_KEY_IF_EMPTY "${OPDS_SHELL_SFA}\${_EXT}"
 !macroend
 
-; _OP: WRITE or REMOVE.
+; _OP: WRITE or REMOVE. Stippla: one entry only, on PDFs and images.
 !macro OPDS_SHELL_VERBS _OP
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".pdf" "OpenPDFStudio.CombineHere" "$(opdsVerbCombineHere)" "--combine-here"
   !insertmacro OPDS_SHELL_VERB_${_OP} ".pdf" "OpenPDFStudio.Combine" "$(opdsVerbCombine)" "--combine"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpg" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpeg" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpe" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".jfif" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".png" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".bmp" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".gif" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".webp" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".dwg" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".dxf" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpg" "OpenPDFStudio.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpeg" "OpenPDFStudio.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpe" "OpenPDFStudio.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".jfif" "OpenPDFStudio.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".png" "OpenPDFStudio.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".bmp" "OpenPDFStudio.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".gif" "OpenPDFStudio.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".webp" "OpenPDFStudio.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpg" "OpenPDFStudio.Combine" "$(opdsVerbCombine)" "--convert-combine"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpeg" "OpenPDFStudio.Combine" "$(opdsVerbCombine)" "--convert-combine"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpe" "OpenPDFStudio.Combine" "$(opdsVerbCombine)" "--convert-combine"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".jfif" "OpenPDFStudio.Combine" "$(opdsVerbCombine)" "--convert-combine"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".png" "OpenPDFStudio.Combine" "$(opdsVerbCombine)" "--convert-combine"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".bmp" "OpenPDFStudio.Combine" "$(opdsVerbCombine)" "--convert-combine"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".gif" "OpenPDFStudio.Combine" "$(opdsVerbCombine)" "--convert-combine"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".webp" "OpenPDFStudio.Combine" "$(opdsVerbCombine)" "--convert-combine"
+!macroend
+
+; Entries that builds up to 7 wrote: removed on install, update and uninstall.
+!macro STIPPLA_OLD_SHELL_VERBS_REMOVE
+  !insertmacro OPDS_SHELL_VERB_REMOVE ".pdf" "OpenPDFStudio.CombineHere" "" ""
+  !insertmacro OPDS_SHELL_VERB_REMOVE ".jpg" "OpenPDFStudio.ConvertToPdf" "" ""
+  !insertmacro OPDS_SHELL_VERB_REMOVE ".jpeg" "OpenPDFStudio.ConvertToPdf" "" ""
+  !insertmacro OPDS_SHELL_VERB_REMOVE ".jpe" "OpenPDFStudio.ConvertToPdf" "" ""
+  !insertmacro OPDS_SHELL_VERB_REMOVE ".jfif" "OpenPDFStudio.ConvertToPdf" "" ""
+  !insertmacro OPDS_SHELL_VERB_REMOVE ".png" "OpenPDFStudio.ConvertToPdf" "" ""
+  !insertmacro OPDS_SHELL_VERB_REMOVE ".bmp" "OpenPDFStudio.ConvertToPdf" "" ""
+  !insertmacro OPDS_SHELL_VERB_REMOVE ".gif" "OpenPDFStudio.ConvertToPdf" "" ""
+  !insertmacro OPDS_SHELL_VERB_REMOVE ".webp" "OpenPDFStudio.ConvertToPdf" "" ""
+  !insertmacro OPDS_SHELL_VERB_REMOVE ".dwg" "OpenPDFStudio.ConvertToPdf" "" ""
+  !insertmacro OPDS_SHELL_VERB_REMOVE ".dxf" "OpenPDFStudio.ConvertToPdf" "" ""
+!macroend
+
+; ============================================================
+; Stippla shortcuts: desktop, and Start menu inside the "Stippla Studio"
+; folder. On every run (first install, update, silent), unless the user
+; unticked them on the options page or /NS was passed. The states are empty in
+; silent runs, which counts as on. A Start menu shortcut that an older build
+; put outside the folder is replaced. The uninstaller removes them
+; (installer.nsi), the folder only when it is empty.
+; ============================================================
+!macro STIPPLA_SHORTCUTS
+  ${If} $NoShortcutMode <> 1
+    ${If} $StartMenuShortcutState != ${BST_UNCHECKED}
+      CreateDirectory "$SMPROGRAMS\${STARTMENUFOLDER}"
+      CreateShortcut "$SMPROGRAMS\${STARTMENUFOLDER}\${PRODUCTNAME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
+      !insertmacro SetLnkAppUserModelId "$SMPROGRAMS\${STARTMENUFOLDER}\${PRODUCTNAME}.lnk"
+      !insertmacro IsShortcutTarget "$SMPROGRAMS\${PRODUCTNAME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
+      Pop $0
+      ${If} $0 = 1
+        Delete "$SMPROGRAMS\${PRODUCTNAME}.lnk"
+      ${EndIf}
+    ${EndIf}
+    ${If} $DesktopShortcutState != ${BST_UNCHECKED}
+      CreateShortcut "$DESKTOP\${PRODUCTNAME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
+      DetailPrint "Desktop shortcut created."
+    ${EndIf}
+  ${EndIf}
 !macroend
 
 ; The check boxes for the PDF association, the printer and the desktop
@@ -224,7 +254,8 @@ Var VPrinterState
 !macro NSIS_HOOK_POSTINSTALL
 
   ; --- File Explorer right-click: Combine / Convert to PDF (#945) ---
-  DetailPrint "Adding Combine / Convert to PDF to the File Explorer menu..."
+  DetailPrint "Adding Combine files to the File Explorer menu..."
+  !insertmacro STIPPLA_OLD_SHELL_VERBS_REMOVE
   !insertmacro OPDS_SHELL_VERBS WRITE
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0x0000, p 0, p 0)'
 
@@ -246,13 +277,8 @@ Var VPrinterState
   ${EndIf}
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0x0000, p 0, p 0)'
 
-  ; --- Desktop shortcut ---
-  ${If} $DesktopShortcutState == ${BST_CHECKED}
-    CreateShortcut "$DESKTOP\${PRODUCTNAME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
-    DetailPrint "Desktop shortcut created."
-  ${Else}
-    DetailPrint "Desktop shortcut skipped by user."
-  ${EndIf}
+  ; --- Desktop and Start menu shortcuts ---
+  !insertmacro STIPPLA_SHORTCUTS
 
   ; --- Virtual printer (only if running as admin) ---
   UserInfo::GetAccountType
@@ -295,6 +321,7 @@ Var VPrinterState
   ${EndIf}
   DeleteRegKey SHCTX "Software\Classes\OpenPDFStudio.pdf"
   ; File Explorer right-click: Combine / Convert to PDF (#945)
+  !insertmacro STIPPLA_OLD_SHELL_VERBS_REMOVE
   !insertmacro OPDS_SHELL_VERBS REMOVE
   Delete "$INSTDIR\file-icon.ico"
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0x0000, p 0, p 0)'

@@ -2,6 +2,7 @@ import i18next from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { leesOpslag } from '../core/opslag.js';
 import { initialLanguage, supportedLanguage } from './initial-language.js';
+import { stipplaCeviri } from '../stippla/ceviri-ekleri.js';
 
 // Naam van de opgeslagen taalkeuze in de browseropslag (core/opslag.js).
 const TAAL_NAAM = 'i18nextLng';
@@ -88,7 +89,7 @@ async function fetchLocale(lng) {
     const importer = localeModules[`./locales/${lng}/${n}.json`];
     if (!importer) return;
     const mod = await importer();
-    bundles[n] = mod.default || mod;
+    bundles[n] = stipplaCeviri(lng, n, mod.default || mod);
   }));
   return bundles;
 }

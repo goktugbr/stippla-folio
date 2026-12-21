@@ -40,8 +40,7 @@ const lijst = [...macro('OPDS_SHELL_VERBS').matchAll(
 
 test('de lijst dekt alle bestandstypen van het voorstel', () => {
   const combineren = lijst.filter((v) => v.key === 'OpenPDFStudio.Combine').map((v) => v.ext).sort();
-  const omzetten = lijst.filter((v) => v.key === 'OpenPDFStudio.ConvertToPdf').map((v) => v.ext).sort();
-  assert.deepEqual(omzetten, ['.bmp', '.dwg', '.dxf', '.gif', '.jfif', '.jpe', '.jpeg', '.jpg', '.png', '.webp']);
+  assert.equal(lijst.length, combineren.length, 'Stippla: één actie, verder niets');
   assert.deepEqual(combineren, ['.bmp', '.gif', '.jfif', '.jpe', '.jpeg', '.jpg', '.pdf', '.png', '.webp']);
   // De app herkent precies dezelfde typen.
   for (const { ext } of lijst) {
@@ -54,12 +53,8 @@ test('de lijst dekt alle bestandstypen van het voorstel', () => {
 test('elke vlag in de installer kent de app (verkenner_acties.rs)', () => {
   for (const { flag, key } of lijst) {
     assert.ok(rust.includes(`"${flag}"`), flag);
-    if (key === 'OpenPDFStudio.CombineHere') {
-      assert.equal(flag, '--combine-here');
-      continue;
-    }
-    const groep = key === 'OpenPDFStudio.Combine' ? 'COMBINEER_VLAGGEN' : 'OMZET_VLAGGEN';
-    assert.match(rust, new RegExp(`${groep}[^\\n]*"${flag}"`), `${flag} in ${groep}`);
+    assert.equal(key, 'OpenPDFStudio.Combine');
+    assert.match(rust, new RegExp(`COMBINEER_VLAGGEN[^\\n]*"${flag}"`), flag);
   }
 });
 
@@ -97,14 +92,31 @@ test('installeren schrijft, verwijderen ruimt op (beide installer-varianten)', (
   assert.doesNotMatch(macro('OPDS_SHELL_VERB_WRITE') + macro('OPDS_SHELL_VERB_REMOVE'), /\b(HKLM|HKCU)\b/);
 });
 
-test('de drie menunamen bestaan in elke installertaal', () => {
-  for (const naam of ['opdsVerbCombineHere', 'opdsVerbCombine', 'opdsVerbConvert', 'opdsVerbConvertCombine']) {
+test('de menunaam bestaat in elke installertaal', () => {
+  for (const naam of ['opdsVerbCombine']) {
     assert.ok(lijst.some((v) => v.label === `$(${naam})`), `${naam} gebruikt`);
-    for (const taal of ['LANG_ENGLISH', 'LANG_DUTCH']) {
-      assert.match(strings, new RegExp(`LangString ${naam} \\$\\{${taal}\\} "[^"]+\\(\\$\\{PRODUCTNAME\\}\\)"`), `${naam} ${taal}`);
+    for (const taal of ['LANG_ENGLISH', 'LANG_DUTCH', 'LANG_TURKISH']) {
+      assert.match(strings, new RegExp(`LangString ${naam} \\$\\{${taal}\\} "[^"]*Folio[^"]*"`), `${naam} ${taal}`);
     }
   }
-  assert.match(strings, /LangString opdsVerbCombine \$\{LANG_ENGLISH\} "Combine into one PDF \(\$\{PRODUCTNAME\}\)"/);
+  assert.match(strings, /LangString opdsVerbCombine \$\{LANG_ENGLISH\} "Combine files in Folio"/);
+});
+
+test('Stippla: the entries of older builds are removed on install and uninstall', () => {
+  const oud = [...macro('STIPPLA_OLD_SHELL_VERBS_REMOVE').matchAll(/VERB_REMOVE "([^"]+)" "([^"]+)"/g)].map((m) => `${m[1]} ${m[2].split('.')[1]}`);
+  assert.equal(oud.length, 11);
+  for (const v of ['.pdf CombineHere', '.dwg ConvertToPdf', '.dxf ConvertToPdf', '.jpg ConvertToPdf']) assert.ok(oud.includes(v), v);
+  for (const haak of ['NSIS_HOOK_POSTINSTALL', 'NSIS_HOOK_PREUNINSTALL']) assert.match(macro(haak), /STIPPLA_OLD_SHELL_VERBS_REMOVE/);
+});
+
+test('Stippla: desktop and Start menu shortcuts on every run', () => {
+  const post = macro('NSIS_HOOK_POSTINSTALL');
+  assert.match(post, /^  !insertmacro STIPPLA_SHORTCUTS$/m);
+  const kort = macro('STIPPLA_SHORTCUTS');
+  assert.match(kort, /\$SMPROGRAMS\\\$\{STARTMENUFOLDER\}/);
+  assert.match(kort, /\$DESKTOP/);
+  assert.doesNotMatch(kort, /UpdateMode/);
+  assert.equal(JSON.parse(lees('src-tauri/tauri.conf.json')).bundle.windows.nsis.startMenuFolder, 'Stippla Studio');
 });
 
 test('de standaard-app voor .pdf wijzigt alleen op verzoek, nooit bij een update', () => {

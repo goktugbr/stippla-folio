@@ -1,55 +1,256 @@
-/* Stippla Studio modern görünüm (stippla-brand/theme.md). Yalnız Stippla'nın
-   Koyu/Açık temalarında geçerli; upstream'in diğer temalarına dokunmaz.
-   Hedef: sade, düz, hızlı (Apple uygulamaları gibi). Boyut/genişlik geçişi yok:
-   uyarlanabilir şerit genişlik ölçer, yalnız renk geçişi var. */
+/* Stippla Studio ortak tasarımı. Tüm Stippla uygulamalarında aynı renkler,
+   yazı ve biçimler. Yalnız Koyu/Açık temalarda geçerli; upstream'in diğer
+   temalarına dokunmaz. Renkler yalnız burada tanımlanır (--stp-*); tema
+   değişkenleri stippla-tema.css'te bunlara bağlanır (stippla/tema-uret.mjs).
+   Boyut/genişlik geçişi yok: uyarlanabilir şerit genişlik ölçer. */
+html[data-theme="light"] {
+  --stp-bg: #FFFFFF; --stp-rail: #F5F5F7; --stp-surface: #F5F5F7; --stp-control: #E6E6EB; --stp-control-hover: #DADAE0;
+  --stp-line: #E1E1E6; --stp-float: #FFFFFF; --stp-canvas: #E9E9ED; --stp-selected: #DCE8FB;
+  --stp-text: #1D1D1F; --stp-muted: #66666B; --stp-accent: #1F6FE5; --stp-accent-hover: #1A60C9; --stp-link: #1A60C9;
+  --stp-ok: #1B7F4B; --stp-bad: #C0362C; --stp-danger: #B3362D;
+  --stp-golge: 0 10px 34px #0000002e, 0 0 0 1px #0000000f;
+}
+html[data-theme="dark"] {
+  --stp-bg: #1C1C1E; --stp-rail: #161618; --stp-surface: #2A2A2D; --stp-control: #3A3A3E; --stp-control-hover: #48484D;
+  --stp-line: #3A3A3E; --stp-float: #303034; --stp-canvas: #121214; --stp-selected: #22385A;
+  --stp-text: #F5F5F7; --stp-muted: #A1A1A8; --stp-accent: #2F78EA; --stp-accent-hover: #4688F0; --stp-link: #6FB1FF;
+  --stp-ok: #5CC98A; --stp-bad: #FF8F86; --stp-danger: #B3362D;
+  --stp-golge: 0 10px 34px #0000008c, 0 0 0 1px #ffffff14;
+}
 html[data-theme="dark"], html[data-theme="light"] {
   --ui-font: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-  /* Degradeler yerine düz yüzeyler */
-  --theme-titlebar-bg-end: var(--theme-titlebar-bg-start);
-  --theme-ribbon-bg-start: var(--theme-ribbon-content-bg);
-  --theme-ribbon-bg-end: var(--theme-ribbon-content-bg);
-  --theme-ribbon-tabs-bg-end: var(--theme-ribbon-tabs-bg-start);
-  --stp-golge: 0 8px 28px rgba(0, 0, 0, .35);
-  --stp-gecis: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+  --stp-baslik-yazi: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --stp-gecis: background-color .15s ease, color .15s ease;
+  --theme-thumbnail-zichtkader: var(--stp-link);
 }
-html[data-theme="light"] { --stp-golge: 0 10px 30px rgba(16, 24, 40, .14), 0 1px 3px rgba(0, 0, 0, .08); }
+/* Sayfanın çevresi temayı izler; kullanıcının kendi rengi (satır içi) üstün gelir. */
+html[data-theme="dark"], html[data-theme="light"] { --page-area-bg: var(--stp-canvas); }
 
-/* Sayfanın çevresi koyuda temayı izler; kullanıcının kendi rengi (satır içi) üstün gelir. */
-html[data-theme="dark"] { --page-area-bg: var(--theme-content-bg); }
+:root:is([data-theme="dark"], [data-theme="light"]) {
+  accent-color: var(--stp-accent);
 
-/* Şerit: yuvarlak, çerçevesiz düğmeler; seçili sekme alt çizgi ile */
-:is([data-theme="dark"], [data-theme="light"]) .ribbon-btn,
-:is([data-theme="dark"], [data-theme="light"]) .ribbon-row-btn,
-:is([data-theme="dark"], [data-theme="light"]) .ribbon-split-btn,
-:is([data-theme="dark"], [data-theme="light"]) .ribbon-split-btn-arrow { border-radius: 8px; border-color: transparent !important; }
-:is([data-theme="dark"], [data-theme="light"]) .ribbon-tab { border-radius: 6px 6px 0 0; transition: var(--stp-gecis); }
-:is([data-theme="dark"], [data-theme="light"]) .ribbon-tab.active { box-shadow: inset 0 -2px 0 var(--theme-accent); }
-:is([data-theme="dark"], [data-theme="light"]) :is(.ribbon-form-select, .ribbon-form-number, .ribbon-transform-input, .ribbon-input-row input) { border-radius: 6px; }
+  /* ---------- Başlık çubuğu ---------- */
+  .title-bar { border-bottom-color: transparent; }
+  .quick-access-btn { border-radius: 8px; width: 26px; height: 26px; }
+  .quick-access-btn.quick-save-arrow, .quick-save-arrow { width: 14px; border-inline-start: 0; }
+  .file-name { font-size: 12px; color: var(--stp-text); max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .account-titlebar-btn { font-size: 12px; }
+  .account-titlebar-btn:hover { color: var(--stp-text); }
+  .account-avatar { border-radius: 999px; }
+  .account-avatar-empty { border-color: transparent; background: var(--stp-control); }
 
-/* Belge sekmeleri */
-:is([data-theme="dark"], [data-theme="light"]) .document-tab { border-radius: 8px 8px 0 0; transition: var(--stp-gecis); }
+  /* ---------- Şerit ---------- */
+  .ribbon-tabs { border-bottom: 0; height: 32px; gap: 2px; padding: 0 6px; }
+  .ribbon-tab { font-size: 13px; padding: 6px 14px; border-radius: 9px 9px 0 0; transition: var(--stp-gecis); }
+  .ribbon-tab.file-tab { font-weight: 500; }
+  .ribbon-tab.file-tab:hover { color: var(--stp-text); }
+  .ribbon-tab.active { margin-bottom: 0; border-bottom: 0; color: var(--stp-text); }
+  .ribbon-tab.contextual-tab, .ribbon-tab.contextual-tab.active { border-top: 1px solid transparent; }
+  .ribbon-tab:focus-visible { outline-offset: -2px; }
+  :is(.ribbon-btn, .ribbon-btn.small, .ribbon-btn.medium, .ribbon-row-btn, .ribbon-split-btn, .ribbon-split-btn-arrow, .tp-btn, .sp-symbol-btn, .annotations-toolbar-btn, .al-tool, .arrange-icon-btn) {
+    border-radius: 8px; border-color: transparent;
+  }
+  :is(.ribbon-btn, .ribbon-row-btn, .tp-btn, .sp-symbol-btn, .annotations-toolbar-btn, .al-tool):hover:not(:disabled, .active) { background: var(--stp-control); border-color: transparent; }
+  :is(.ribbon-btn, .ribbon-row-btn, .tp-btn, .sp-symbol-btn, .annotations-toolbar-btn, .al-tool, .status-nav-btn).active,
+  :is(.ribbon-btn, .ribbon-row-btn, .tp-btn, .sp-symbol-btn, .annotations-toolbar-btn, .al-tool, .status-nav-btn).active:hover:not(:disabled) {
+    background: var(--stp-selected); border-color: transparent; box-shadow: none; outline: none; filter: none; color: var(--stp-link);
+  }
+  .tp-btn.active:focus-visible, .ribbon-btn.active:focus-visible, .ribbon-row-btn.active:focus-visible { outline: 2px solid var(--stp-link); }
+  .ribbon-btn.active .ribbon-btn-label { color: var(--stp-text); }
+  /* Etiket küçültülmez (autoShrinkLabel 7px'e iniyordu): en uzun sözcük kadar genişler */
+  .ribbon-btn .ribbon-btn-label { font-size: 11px !important; }
+  .ribbon-btn:not(.small, .medium) .ribbon-btn-label { width: min-content; min-width: min(58px, 100%); max-width: 112px; }
+  /* autoShrinkLabel satır içi boyut yazdıysa iki satıra sığmamış demektir: genişlet */
+  .ribbon-btn:not(.small, .medium) .ribbon-btn-label[style*="font-size"] { width: max-content; max-width: 104px; }
+  /* Üç sıra küçük düğme grup adını ribbondan taşırmasın: 3 x 23 + ad = 90 */
+  :is(.ribbon-group-compact:not(.ribbon-group-ruim), .ribbon-groups-icon-only, .ribbon-group-smal, .ribbon-group-icon-only:not(.ribbon-group-ruim)) :is(.ribbon-btn, .ribbon-btn.small, .ribbon-btn.medium):is(.small, .medium) { height: 23px; }
+  .ribbon-group-compact:not(.ribbon-group-ruim) .ribbon-btn { height: 23px; }
+  .ribbon-btn:is(.small, .medium).icon-only { height: 23px; }
+  .ribbon-group-content { padding-block: 0; }
+  .ribbon-group-compact:not(.ribbon-group-ruim) .ribbon-group-content { width: 208px; }
+  :is(.ribbon-btn, .ribbon-row-btn).active svg { stroke: var(--stp-link); }
+  :is(.ribbon-form-select, .ribbon-form-number, .ribbon-transform-input, .ribbon-input, .ribbon-input-row input) { border-radius: 6px; }
 
-/* Pencereler: yuvarlak köşe, yumuşak gölge, düz başlık */
-:is([data-theme="dark"], [data-theme="light"]) .modal-dialog { border-radius: 14px; overflow: hidden; box-shadow: var(--stp-golge); }
-:is([data-theme="dark"], [data-theme="light"]) .modal-header { background: var(--theme-surface); height: 38px; padding-left: 14px; }
-:is([data-theme="dark"], [data-theme="light"]) .modal-header :is(h2, span) { font-size: 13px; }
-:is([data-theme="dark"], [data-theme="light"]) .modal-close-btn { width: 38px; }
-:is([data-theme="dark"], [data-theme="light"]) .modal-dialog :is(select, input[type="text"], input[type="number"], input[type="search"], textarea) { border-radius: 9px; }
-/* Metin düğmeleri hap şeklinde */
-:is([data-theme="dark"], [data-theme="light"]) .modal-dialog :is(.modal-footer, .dialog-buttons, .dialog-footer) button { border-radius: 999px; padding-left: 16px; padding-right: 16px; }
+  /* ---------- Belge sekmeleri ---------- */
+  .document-tabs { height: 32px; min-height: 32px; }
+  .document-tab { padding: 0 8px 0 12px; border-right-color: transparent; border-radius: 9px 9px 0 0; transition: var(--stp-gecis); }
+  .document-tab.active { border-bottom: 0; }
+  .document-tab-title { font-size: 13px; }
+  .document-tab-close { border-radius: 6px; }
 
-/* Menüler ve açılır listeler */
-:is([data-theme="dark"], [data-theme="light"]) :is(.context-menu, .ribbon-split-btn-menu, .ribbon-overflow-flyout-inner, .ribbon-style-more-popup) { border-radius: 12px; box-shadow: var(--stp-golge); overflow: hidden; }
+  /* ---------- Sol panel ---------- */
+  .left-panel-tabs { background: var(--stp-rail); border-right-color: transparent; padding: 4px 0; }
+  .left-panel-tab { margin: 1px 2px; padding: 6px; border-radius: 8px; transition: var(--stp-gecis); }
+  .left-panel-tab.active { border-left: 0; color: var(--stp-link); }
+  .thumbnail-item { border-radius: 9px; }
+  .thumbnail-item.active, .thumbnail-item.active.selected, .thumbnail-item.selected { outline: none; border-color: transparent; }
+  .thumbnail-item.active .thumbnail-label { font-weight: 600; }
+  .thumbnail-zichtkader { background: color-mix(in srgb, var(--stp-link) 10%, transparent); }
+  :is(.annotation-list-item, .attachment-list-item, .form-field-list-item, .destination-list-item, .link-list-item, .toolset-item).selected { border-color: transparent; }
+  .tag-tree-item.selected { outline-color: transparent; }
 
-/* Odak halkası */
-:is([data-theme="dark"], [data-theme="light"]) :is(button, input, select, textarea):focus-visible { outline: 2px solid var(--stp-odak, var(--theme-accent)); outline-offset: 1px; }
-[data-theme="dark"] { --stp-odak: #78BEFF; }
+  /* ---------- Paneller ---------- */
+  .prop-panel-header { height: 36px; background: var(--stp-bg); }
+  .properties-panel h3 { font-size: 13px; }
+  .prop-panel-collapse-btn { border-radius: 8px; }
+  .property-section-header {
+    height: 36px; padding: 0 12px; font-size: 13px; font-weight: 600; background: var(--stp-bg); color: var(--stp-text);
+    border-top: 1px solid var(--stp-line); border-bottom: 0;
+  }
+  .property-section:first-of-type .property-section-header { border-top: 0; }
+  .property-section { padding-bottom: 8px; }
+  .property-section-header .collapse-arrow { font-size: 11px; }
+  .property-group { padding: 0 12px; gap: 8px; }
+  .property-group label { font-size: 12px; font-weight: 400; }
+  .prop-info-value { font-size: 13px; }
+  .prop-info-secondary { font-size: 12px; }
+  .prop-hint-text { font-size: 12px; font-style: normal; padding: 16px 12px; }
+  .property-group :is(input[data-getal], input[type="text"], textarea, select) { font-size: 13px; border-color: transparent; background-color: var(--stp-surface); border-radius: 6px; padding: 4px 8px; }
+  .property-group select { padding-right: 20px; }
+  .property-group .pref-combo { border-color: transparent; background: var(--stp-surface); border-radius: 6px; height: 26px; overflow: visible; }
+  :is(.sp-header, .sp-float-header, .tp-float-header, .ev-panel-header, .al-panel-header) { background: var(--stp-bg); }
+  .sp-search input { height: 32px; font-size: 13px; border-color: transparent; background: var(--stp-surface); border-radius: 9px; padding-left: 28px; }
+  .sp-search-icon { left: 9px; }
+  :is(.symbol-palette, .sp-docked, .sp-float) select { border-color: transparent; background-color: var(--stp-surface); border-radius: 6px; font-size: 13px; }
+  .panel-resize-handle, .properties-resize-handle { background: var(--stp-bg); box-shadow: inset 1px 0 0 var(--stp-line); }
+  .panel-resize-handle:is(:hover, .dragging) { background: var(--stp-link); }
+  .sp-cat-header { font-size: 13px; font-weight: 500; min-height: 32px; border-bottom-color: transparent; }
+  .sp-cat-count { font-size: 12px; }
+  :is(.tp-close, .sp-close-btn, .sp-float-close, .tp-float-close, .ev-panel-close, .al-panel-close, .sp-settings-btn) { border-radius: 6px; opacity: 1; color: var(--stp-muted); }
+  :is(.tp-close, .sp-close-btn, .sp-float-close, .tp-float-close, .ev-panel-close, .al-panel-close, .sp-settings-btn):hover { background: var(--stp-control); color: var(--stp-text); }
+  :is(.tp-float, .sp-float, .tp-submenu) { border: 0; border-radius: 12px; background: var(--stp-float); box-shadow: var(--stp-golge); }
 
-/* İnce, sade kaydırma çubukları */
-:is([data-theme="dark"], [data-theme="light"]) ::-webkit-scrollbar { width: 10px; height: 10px; }
-:is([data-theme="dark"], [data-theme="light"]) ::-webkit-scrollbar-track { background: transparent; }
-:is([data-theme="dark"], [data-theme="light"]) ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--theme-text) 22%, transparent); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
-:is([data-theme="dark"], [data-theme="light"]) ::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--theme-text) 38%, transparent); }
+  /* ---------- Durum çubuğu ---------- */
+  .status-bar { height: 26px; font-size: 12px; }
+  .status-nav-btn { border-radius: 6px; font-size: 12px; }
+  .status-item-value { font-weight: 400; }
+  :is(.status-page-input, .status-scale-select) { border: 0; border-radius: 6px; background: var(--stp-control); color: var(--stp-text); height: 20px; }
+  :is(.status-page-input, .status-scale-select):focus { background: var(--stp-control); }
+  /* Çizim motoru etiketi: rengi upstream'de satır içi verilir */
+  .status-bar-right .status-item[style] { background: transparent !important; border: 0 !important; color: var(--stp-muted) !important; font-size: 12px !important; }
+
+  /* ---------- Pencereler ---------- */
+  .modal-dialog {
+    --theme-surface: var(--stp-float); --theme-bg: var(--stp-float); --theme-hover: var(--stp-control); --theme-app-menu-bg: var(--stp-float);
+    background: var(--stp-float); border: 0; border-radius: 14px; box-shadow: var(--stp-golge); overflow: hidden; font-size: 13px;
+  }
+  .modal-dialog { max-height: calc(100vh - 24px); }
+  .modal-dialog.bump { animation: stp-durt .15s ease-out; }
+  .modal-dialog.bump > .modal-header { animation: none; }
+  .modal-header { background: transparent; border-bottom: 0; height: auto; min-height: 62px; padding: 18px 16px 14px 24px; flex-shrink: 0; gap: 12px; }
+  .modal-header :is(h2, span) { font: 600 17px/1.3 var(--stp-baslik-yazi); }
+  .modal-close-btn { width: 30px; height: 30px; align-self: center; border-radius: 8px; color: var(--stp-muted); }
+  .modal-close-btn:hover { background: var(--stp-control); color: var(--stp-text); }
+  .modal-footer { background: transparent; border-top: 0; padding: 16px 24px 24px; gap: 8px; flex-shrink: 0; }
+
+  /* Düğmeler: hap; ana düğme vurgu renginde ve en sağda */
+  .modal-dialog :is(.pref-btn, .confirm-dialog-btn, .update-btn, .scale-btn, .form-validation-ok-btn, .feedback-submit-btn),
+  .modal-footer button {
+    min-height: 32px; padding: 0 18px; border: 0; border-radius: 999px; box-shadow: none; white-space: nowrap;
+    font: 600 13px/1.2 var(--ui-font); background: var(--stp-control); color: var(--stp-text); transition: var(--stp-gecis);
+  }
+  .modal-dialog :is(.pref-btn, .confirm-dialog-btn, .update-btn, .scale-btn):hover:not(:disabled), .modal-footer button:hover:not(:disabled) { background: var(--stp-control-hover); color: var(--stp-text); }
+  .modal-dialog :is(.pref-btn-primary, .confirm-dialog-btn-yes, .update-btn-primary, .scale-btn-ok, .form-validation-ok-btn, .feedback-submit-btn),
+  .modal-footer button.primary { background: var(--stp-accent); color: #fff; }
+  .modal-dialog :is(.pref-btn-primary, .confirm-dialog-btn-yes, .update-btn-primary, .scale-btn-ok, .form-validation-ok-btn, .feedback-submit-btn):hover:not(:disabled),
+  .modal-footer button.primary:hover:not(:disabled) { background: var(--stp-accent-hover); color: #fff; }
+  .modal-dialog :is(.pref-btn, .confirm-dialog-btn, .update-btn, .scale-btn):disabled { opacity: .45; }
+  .modal-footer div:has(> button) { display: flex; align-items: center; gap: 8px; }
+  .modal-footer > div { padding: 0; }
+  .modal-footer > :only-child { margin-left: auto; }
+  .modal-footer > div:only-child { flex-wrap: wrap; justify-content: flex-end; }
+  :is(.modal-footer, .confirm-dialog-buttons) :is(.pref-btn-primary, .confirm-dialog-btn-yes, .scale-btn-ok, .update-btn-primary, button.primary) { order: 9; }
+
+  /* Adı olmayan ana düğme: "Vazgeç"li pencerede en sondaki */
+  .modal-dialog[data-vazgec="son"] .modal-footer .ai-plan-btn:first-child { order: 9; }
+  .modal-dialog[data-vazgec=""] .modal-footer .ai-plan-btn:last-child,
+  .modal-dialog[data-vazgec="son"] .modal-footer .ai-plan-btn:first-child { background: var(--stp-accent) !important; color: #fff; }
+  .modal-dialog.screenshot-dialog { width: 720px; }
+  .modal-dialog:has(.update-footer) { min-width: 480px; }
+
+  /* Alanlar: pencerede control dolgulu, çerçevesiz */
+  .modal-dialog :is(select, textarea, input[type="text"], input[type="number"], input[type="password"], input[type="email"], input[type="search"], input[data-getal], input:not([type])) {
+    min-height: 32px; border: 0; border-radius: 9px; background-color: var(--stp-control); color: var(--stp-text); font-size: 13px;
+  }
+  .modal-dialog :is(.pref-combo) { min-height: 32px; border: 0; border-radius: 9px; background: var(--stp-control); }
+  .modal-dialog .pref-combo input { background: transparent; }
+
+  /* Upstream'in açık temaya sabitlediği renkler */
+  .modal-dialog :is([class$="-error"], [class$="-warning"]):not(button) { color: var(--stp-bad); }
+  .bookmark-dialog-body :is(label, span) { color: var(--stp-text); }
+  .modal-dialog :is(.ifcx-export-beta, .ifcx-export-note, .stamp-templates-note) { background: var(--stp-surface); color: var(--stp-muted); border-color: var(--stp-line); }
+  .modal-dialog :is(.choose-pages-grid, .screenshot-preview) { background: var(--stp-canvas); border-color: var(--stp-line); }
+  .modal-dialog .text-annot-preview { background: #fff; }
+  /* Gövdedeki sade düğmeler */
+  .modal-body :is(button:not([class]), .ai-plan-btn, .print-printer-action-btn) {
+    min-height: 32px; padding: 0 14px; border: 0; border-radius: 999px; box-shadow: none; font: 600 13px/1.2 var(--ui-font);
+    background: var(--stp-control); color: var(--stp-text);
+  }
+  .modal-body :is(button:not([class]), .ai-plan-btn, .print-printer-action-btn):hover:not(:disabled) { background: var(--stp-control-hover); }
+  .modal-body :is(button:not([class]), .ai-plan-btn, .print-printer-action-btn):disabled { opacity: .45; }
+  /* Uzun Almanca düğme metinleri sığsın */
+  .modal-dialog.calibration-dialog { width: 380px; }
+  .modal-dialog.digital-sign-dialog, .modal-dialog:has(#digital-sign-file) { width: 460px; }
+
+  /* ---------- Ayarlar ---------- */
+  .modal-dialog.preferences-dialog { width: 760px; height: 600px; }
+  .pref-tabs { width: 190px; background: transparent; border-right: 0; padding: 0 8px 16px 16px; overflow-y: auto; }
+  .pref-tab { font-size: 13px; color: var(--stp-text); padding: 8px 11px; border-right: 0; border-radius: 9px; gap: 10px; flex-shrink: 0; }
+  .pref-tab.active { background: var(--stp-control); color: var(--stp-text); font-weight: 600; }
+  .pref-tab.active .pref-tab-icon { color: var(--stp-link); }
+  .pref-tab-content { background: transparent; padding: 0 24px 16px 12px; }
+  .pref-fieldset { border: 0; padding: 0; margin: 0 0 24px; }
+  .pref-fieldset legend { font-size: 13px; padding: 0; margin-bottom: 8px; }
+  .pref-row label, .pref-checkbox-label, .pref-row .pref-status-text { font-size: 13px; }
+
+  /* ---------- Menüler ve açılır listeler ---------- */
+  :is(.context-menu, .context-menu-submenu-content, .ribbon-split-btn-menu, .ribbon-overflow-flyout-inner, .ribbon-style-more-popup, .quick-save-menu, .tp-ctx-menu, .annotations-menu, .ribbon-stand-menu) {
+    border: 0; border-radius: 12px; padding: 5px; background: var(--stp-float); color: var(--stp-text); box-shadow: var(--stp-golge);
+  }
+  :is(.context-menu-item, .ribbon-split-btn-menu-item, .quick-save-menu button, .tp-ctx-menu-item, .annotations-menu-item) {
+    min-height: 32px; padding: 0 10px; border-radius: 7px; font-size: 13px; color: var(--stp-text); outline: none;
+  }
+  :is(.context-menu-item, .ribbon-split-btn-menu-item, .quick-save-menu button, .tp-ctx-menu-item, .annotations-menu-item):is(:hover, :focus-visible) { background: var(--stp-control); color: var(--stp-text); outline: none; }
+  :is(.context-menu-item, .annotations-menu-item).disabled, .ribbon-split-btn-menu-item:disabled { color: var(--stp-muted); opacity: .6; }
+  :is(.context-menu-item, .annotations-menu-item).disabled:hover { background: transparent; }
+  :is(.context-menu-icon svg, .context-menu-arrow, .context-menu-shortcut, .annotations-menu-icon) { color: var(--stp-muted); }
+  .context-menu-shortcut { font-size: 12px; }
+  .context-menu-check, .annotations-menu-check { color: var(--stp-link); }
+  .context-menu-separator { background: var(--stp-line); margin: 5px 10px; }
+  .arrange-icon-btn:is(:hover, :active) { background: var(--stp-control); border-color: transparent; }
+
+  /* ---------- Dosya menüsü ---------- */
+  .app-menu-sidebar { padding: 12px; width: 224px; }
+  .app-menu-back { background: transparent; color: var(--stp-text); border-radius: 9px; padding: 8px 11px; font-size: 14px; }
+  .app-menu-items { padding: 8px 0; gap: 2px; }
+  .app-menu-item { border-radius: 9px; padding: 8px 11px; font-size: 14px; flex-shrink: 0; }
+  .app-menu-item.active { border-left: 0; padding-left: 11px; background: var(--stp-control); font-weight: 600; }
+  .app-menu-item.active .app-menu-item-icon svg { stroke: var(--stp-link); }
+
+  /* ---------- Hakkında ---------- */
+  .bs-about-links { flex-wrap: wrap; }
+  .bs-about-link { color: var(--stp-link); border: 0; background: transparent; }
+
+  /* ---------- Odak halkası ---------- */
+  :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--stp-link); outline-offset: 2px; }
+  :is(.ribbon-content, .status-bar, .document-tabs, .title-bar, .tp-docked, .left-panel, .properties-panel) :is(button, input, select, textarea):focus-visible { outline-offset: -2px; }
+
+  /* ---------- Kaydırma çubukları ---------- */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--stp-text) 22%, transparent); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--stp-text) 38%, transparent); }
+}
+
+/* Vazgeç düğmesi olan pencerede ayrıca kapatma düğmesi yok (Esc yine kapatır).
+   Dialog.jsx, alt satırda "Vazgeç" varsa data-vazgec koyar. */
+:root:is([data-theme="dark"], [data-theme="light"]) .modal-dialog[data-vazgec] > .modal-header .modal-close-btn { display: none; }
+
+/* Pencere gövdesi 24 px kenar boşluğu; iki sınıflı özel kurallar (tam genişlik gövdeler) üstün gelir. */
+:where(:root:is([data-theme="dark"], [data-theme="light"])) .modal-dialog > .modal-body:not(.preferences-body-wrapper, .page-organizer-body, .stp-ta-govde, .stp-gp-govde) { padding: 2px 24px 24px; min-height: 0; overflow-y: auto; }
+:where(:root:is([data-theme="dark"], [data-theme="light"])) .modal-dialog > .modal-body:has(+ .modal-footer):not(.preferences-body-wrapper, .page-organizer-body, .stp-ta-govde, .stp-gp-govde) { padding-bottom: 4px; }
+
+@keyframes stp-durt { 40% { filter: brightness(1.08); } }
 
 /* Hareket azaltma tercihine uy */
 @media (prefers-reduced-motion: reduce) {

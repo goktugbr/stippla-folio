@@ -11,7 +11,7 @@ export function dosyaTuru(yol) {
 export function klasorAdi(yol) {
   const p = String(yol || '').split(/[\\/]/);
   p.pop();
-  return p.length ? p.slice(-2).join('\\') : '';
+  return p.length ? p[p.length - 1] : '';
 }
 
 /** "az once", "5 dk once", "dun", "3 gun once", ya da tarih. */

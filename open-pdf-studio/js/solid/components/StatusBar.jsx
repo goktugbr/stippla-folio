@@ -1,5 +1,6 @@
 import { readRenderDiagnostics, subscribeRenderDiagnostics } from '../../pdf/render-diagnostics.js';
 import { sneltoetsVoor } from '../stores/keybindingStore.js';
+import { st } from '../../stippla/metinler.js';
 import { actualSizeIcon, fitPageIcon, fitWidthIcon } from '../data/ribbonIcons.js';
 import { account, heeftAccount, openAccountVenster } from '../stores/accountStore.js';
 import { korteNaam } from '../../account/account-model.js';
@@ -544,7 +545,7 @@ export default function StatusBar() {
         </Show>
         <div class="status-item">
           <Show when={state.statusMessageVisible}>
-            {state.statusMessage}
+            {state.statusMessage === 'Ready' ? st('f.hazir') : state.statusMessage}
           </Show>
         </div>
         {/* Passieve weergave-engine-indicator: de render-paden melden welke

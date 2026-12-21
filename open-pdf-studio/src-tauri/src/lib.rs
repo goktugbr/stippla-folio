@@ -98,6 +98,7 @@ mod annotation_clipboard;
 pub mod startup_diagnostics;
 mod startup_visibility;
 mod startup_window;
+mod stippla_pencere;
 // Het hoofdvenster in code, zodat het window.open() kan beantwoorden (#1331).
 #[cfg(desktop)]
 mod hoofdvenster;
@@ -3745,6 +3746,8 @@ pub fn run(opts: StartupOpts) {
                 if let Ok(icon) = tauri::image::Image::from_bytes(icon_bytes) {
                     let _ = window.set_icon(icon);
                 }
+                #[cfg(windows)]
+                stippla_pencere::simgeler(&window);
             }
 
             // Spawn the in-process MCP server (deferred until here so the
@@ -4048,6 +4051,8 @@ pub fn run(opts: StartupOpts) {
             beheerd::managed_mode,
             instantie::tab_drop_target,
             startup_window::startup_window_ready,
+            stippla_pencere::stippla_ilk_kare,
+            stippla_pencere::stippla_zemin,
             startup_window::startup_font_deadline,
             startup_diagnostics::startup_diagnostic,
             startup_diagnostics::startup_diagnostics_path,

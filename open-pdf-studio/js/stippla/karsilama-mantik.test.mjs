@@ -23,7 +23,7 @@ test('goreli zaman', () => {
 });
 
 test('klasor ve tur', () => {
-  assert.equal(klasorAdi('C:\\Users\\G\\Desktop\\12 SAMPLE ROAD\\plan.pdf'), 'Desktop\\12 SAMPLE ROAD');
+  assert.equal(klasorAdi('C:\\Users\\G\\Desktop\\12 SAMPLE ROAD\\plan.pdf'), '12 SAMPLE ROAD');
   assert.equal(dosyaTuru('x.DXF'), 'dwg');
   assert.equal(dosyaTuru('x.pdf'), 'pdf');
 });

@@ -7,10 +7,11 @@ import { currentTheme } from '../solid/stores/ribbonStore.js';
 import { studioAyari, secimKaydi } from './studio-ayari.js';
 import { kullaniciSecti } from './dil-mantik.js';
 import { zetThemaAchtergrond } from '../pdf/pagina-achtergrond.js';
+import { pencereZemini } from './acilis.js';
 import './stippla-tema.css';
 import './stippla-modern.css';
 
-export const GORUNUMLER = ['system', 'dark', 'light'];
+export const GORUNUMLER = ['system', 'light', 'dark'];
 /** Kullanıcı Folio içinde bir görünüm seçtiyse Studio'nun ortak ayarı artık uygulanmaz. */
 const kayit = secimKaydi('stipplaGorunum');
 
@@ -46,6 +47,7 @@ function sayfaZemininiUygula() {
   const kok = document.documentElement;
   zetThemaAchtergrond(kok.dataset.theme === 'dark'
     ? getComputedStyle(kok).getPropertyValue('--theme-content-bg') : '');
+  pencereZemini(kok.dataset.theme === 'dark');
 }
 
 /**

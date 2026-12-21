@@ -6,7 +6,7 @@ import { ARACLAR } from './araclar.js';
 import { leesOpslag, schrijfOpslag } from '../core/opslag.js';
 
 const ANAHTAR = 'stipplaHizliAraclar';
-/** İlk açılışta çubukta duranlar: Acrobat'ta en çok kullanılanlar. */
+/** İlk açılışta çubukta duranlar: en çok kullanılan araçlar. */
 export const VARSAYILAN = ['metinDuzenle', 'vurgula', 'not', 'imzala', 'mesafe', 'ocr'];
 const GECERLI = new Set(ARACLAR.map((a) => a.ad));
 

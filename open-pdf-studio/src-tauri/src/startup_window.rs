@@ -8,6 +8,9 @@ pub fn prepare<R: tauri::Runtime>(context: &mut tauri::Context<R>) {
     for window in &mut context.config_mut().app.windows {
         if crate::startup_visibility::gated(&window.label, crate::headless::actief()) {
             window.visible = false;
+            window.background_color = Some(crate::stippla_pencere::zemin_rengi(
+                crate::stippla_pencere::sistem_koyu(),
+            ));
         }
     }
 }
@@ -19,7 +22,7 @@ fn reveal(window: &tauri::WebviewWindow, fallback: bool) -> Result<(), String> {
     }
     let shown = window
         .state::<crate::startup_visibility::RevealOnce>()
-        .reveal(|| window.show())
+        .reveal(|| crate::stippla_pencere::goster(window))
         .map_err(|e| e.to_string())?;
     if shown {
         let phase = if fallback {
@@ -46,7 +49,7 @@ pub fn start_watchdog(app: &tauri::AppHandle) {
     let app = app.clone();
     std::thread::spawn(move || {
         // Independent of JS timers/rAF, which hidden webviews may throttle.
-        std::thread::sleep(std::time::Duration::from_secs(15));
+        std::thread::sleep(std::time::Duration::from_secs(3));
         if let Some(window) = app.get_webview_window("main") {
             if let Err(error) = reveal(&window, true) {
                 log::warn!("[startup] fallback reveal failed: {error}");

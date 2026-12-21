@@ -1,6 +1,7 @@
 import { createSignal, onMount } from 'solid-js';
 import Dialog from '../Dialog.jsx';
-import { closeDialog } from '../../stores/dialogStore.js';
+import { closeDialog, openDialog } from '../../stores/dialogStore.js';
+import { st } from '../../../stippla/metinler.js';
 import { getAppVersion } from '../../../core/platform.js';
 import { openExtern } from '../../../core/extern-openen.js';
 import { useTranslation } from '../../../i18n/useTranslation.js';
@@ -82,6 +83,10 @@ export default function AboutDialog() {
               <polyline points="22,6 12,13 2,6"/>
             </svg>
             {t('aboutPanel.contact')}
+          </a>
+          <a href="#" class="bs-about-link" id="stp-openaec-feedback" onClick={(e) => { e.preventDefault(); close(); openDialog('feedback'); }}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linejoin="round" d="M4 4h16v12H9l-5 4z"/></svg>
+            {st('f.geriBildirim')}
           </a>
         </div>
 

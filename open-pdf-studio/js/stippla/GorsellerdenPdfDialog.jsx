@@ -1,5 +1,5 @@
 // Stippla Folio: "Gorsellerden PDF olustur" penceresi.
-// Acrobat'taki tek tek, karisik akis yerine: gorselleri birak, sirala,
+// tek pencerede: gorselleri birak, sirala,
 // dondur, sayfa boyutu ve kaliteyi sec, tek tikla PDF.
 import { createSignal, For, Show, onMount, onCleanup } from 'solid-js';
 import Dialog from '../solid/components/Dialog.jsx';
@@ -11,6 +11,16 @@ import './stippla.css';
 
 let sayac = 0;
 
+const IK = {
+  sol: 'M15 5l-7 7 7 7',
+  sag: 'M9 5l7 7-7 7',
+  dondur: 'M20 12a8 8 0 11-3-6.2 M20 4v5h-5',
+  cop: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',
+};
+const Cizgi = (p) => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style={p.ters ? { transform: 'scaleX(-1)' } : undefined}><path d={p.d} /></svg>
+);
+
 export default function GorsellerdenPdfDialog(props) {
   const [ogeler, setOgeler] = createSignal([]);
   const [kagit, setKagit] = createSignal('A4');
@@ -21,6 +31,7 @@ export default function GorsellerdenPdfDialog(props) {
   const [suruklenen, setSuruklenen] = createSignal(-1);
   const [secili, setSecili] = createSignal(-1);
   const [hedef, setHedef] = createSignal(-1);
+  const [birakiliyor, setBirakiliyor] = createSignal(false);
 
   // Siralama surukle-birak ile, ama HTML5 DnD yerine isaretci olaylariyla:
   // masaustu kabugu dosya birakmayi yakaladigi icin Windows'ta HTML5 DnD
@@ -91,6 +102,17 @@ export default function GorsellerdenPdfDialog(props) {
   }
 
   const disaridanEkle = (e) => ekle(e.detail?.ogeler);
+  // Masaustunde surukleme HTML olayi vermez; kabugun olayini dinle.
+  let tauriBirak = null;
+  onMount(async () => {
+    try {
+      const w = window.__TAURI__?.webviewWindow?.getCurrentWebviewWindow?.();
+      const birak = await w?.onDragDropEvent((e) => setBirakiliyor(e.payload.type === 'enter' || e.payload.type === 'over'));
+      if (kapandi) birak?.(); else tauriBirak = birak;
+    } catch { /* tarayici */ }
+  });
+  let kapandi = false;
+  onCleanup(() => { kapandi = true; tauriBirak?.(); });
   onMount(() => {
     window.addEventListener(OLAY, disaridanEkle);
     if (props?.data?.ogeler?.length) ekle(props.data.ogeler);
@@ -148,8 +170,8 @@ export default function GorsellerdenPdfDialog(props) {
     <>
       <div class="stp-gp-durum">{calisiyor() || (ogeler().length ? st('gp.adet', { n: ogeler().length }) : '')}</div>
       <div class="stp-gp-dugmeler">
-        <button class="pref-btn pref-btn-primary" disabled={!!calisiyor() || !ogeler().length} onClick={olustur}>{st('gp.olustur')}</button>
         <button class="pref-btn pref-btn-secondary" onClick={kapat}>{st('gp.iptal')}</button>
+        <button class="pref-btn pref-btn-primary" disabled={!!calisiyor() || !ogeler().length} onClick={olustur}>{st('gp.olustur')}</button>
       </div>
     </>
   );
@@ -166,25 +188,28 @@ export default function GorsellerdenPdfDialog(props) {
   return (
     <Dialog title={st('gp.baslik')} dialogClass="stp-gp-dialog" bodyClass="stp-gp-govde" footerClass="stp-gp-alt" onClose={kapat} footer={footer}>
       <div class="stp-gp-ust">
-        <button class="pref-btn pref-btn-primary" onClick={sec}>+ {st('gp.ekle')}</button>
+        <button class="pref-btn pref-btn-secondary" onClick={sec}>{st('gp.ekle')}</button>
         <button class="pref-btn pref-btn-secondary" disabled={ogeler().length < 2} onClick={() => setOgeler(dogalSirala(ogeler()))}>{st('gp.sirala')}</button>
         <span class="stp-gp-ipucu">{ogeler().length > 1 ? st('gp.surukleIpucu') : ''}</span>
       </div>
       <div
         class="stp-gp-izgara"
+        classList={{ birakiliyor: birakiliyor(), bos: !ogeler().length }}
         tabIndex={0}
         onKeyDown={tusa}
-        onDragOver={(e) => { e.preventDefault(); }}
+        onDragOver={(e) => { e.preventDefault(); setBirakiliyor(true); }}
+        onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setBirakiliyor(false); }}
         onDrop={(e) => {
           // Yalnizca tarayici surumu: masaustunde dosya birakma birakma.js'ten gelir.
           e.preventDefault();
           e.stopPropagation();
+          setBirakiliyor(false);
           if (e.dataTransfer?.files?.length) ekle(e.dataTransfer.files);
         }}
       >
         <Show when={ogeler().length} fallback={
           <button class="stp-gp-bos" onClick={sec}>
-            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z M8 10a1.5 1.5 0 100-.01 M20 15l-5-5-8 9" /></svg>
             <span>{st('gp.birak')}</span>
             <small>{st('gp.desteklenen')}</small>
           </button>
@@ -204,11 +229,11 @@ export default function GorsellerdenPdfDialog(props) {
                 <div class="stp-gp-no">{i() + 1}</div>
                 <div class="stp-gp-ad" title={o.ad}>{o.ad}</div>
                 <div class="stp-gp-arac">
-                  <button title={st('gp.solaDondur')} onClick={(e) => { e.stopPropagation(); dondur(i(), -90); }}>⟲</button>
-                  <button title={st('gp.sagaDondur')} onClick={(e) => { e.stopPropagation(); dondur(i(), 90); }}>⟳</button>
-                  <button title={st('gp.sola')} disabled={i() === 0} onClick={(e) => { e.stopPropagation(); tasi(i(), i() - 1); }}>‹</button>
-                  <button title={st('gp.saga')} disabled={i() === ogeler().length - 1} onClick={(e) => { e.stopPropagation(); tasi(i(), i() + 1); }}>›</button>
-                  <button title={st('gp.kaldir')} onClick={(e) => { e.stopPropagation(); kaldir(i()); }}>✕</button>
+                  <button title={st('gp.solaDondur')} onClick={(e) => { e.stopPropagation(); dondur(i(), -90); }}><Cizgi d={IK.dondur} ters /></button>
+                  <button title={st('gp.sagaDondur')} onClick={(e) => { e.stopPropagation(); dondur(i(), 90); }}><Cizgi d={IK.dondur} /></button>
+                  <button title={st('gp.sola')} disabled={i() === 0} onClick={(e) => { e.stopPropagation(); tasi(i(), i() - 1); }}><Cizgi d={IK.sol} /></button>
+                  <button title={st('gp.saga')} disabled={i() === ogeler().length - 1} onClick={(e) => { e.stopPropagation(); tasi(i(), i() + 1); }}><Cizgi d={IK.sag} /></button>
+                  <button title={st('gp.kaldir')} onClick={(e) => { e.stopPropagation(); kaldir(i()); }}><Cizgi d={IK.cop} /></button>
                 </div>
               </div>
             )}
