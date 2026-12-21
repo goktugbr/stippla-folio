@@ -41,7 +41,7 @@
   "printQueue": {
     "toolbarLabel": "Действия с заданиями печати",
     "openInStudio": "Открыть в Studio",
-    "openInStudioTip": "Открыть выбранное задание в Open PDF Studio (Enter или двойной щелчок). Несколько выбранных заданий открываются как один объединённый документ.",
+    "openInStudioTip": "Открыть выбранное задание в Stippla Folio (Enter или двойной щелчок). Несколько выбранных заданий открываются как один объединённый документ.",
     "mergeSelected": "Объединить выбранные…",
     "mergeSelectedTip": "Объединить выбранные задания в порядке списка в один PDF и сохранить его",
     "saveAs": "Сохранить как…",
@@ -81,11 +81,11 @@
     "adding": "Добавление файлов PDF…",
     "saving": "Сохранение…",
     "merging": "Объединение {{done}} из {{count}}…",
-    "opening": "Открытие в Open PDF Studio…",
+    "opening": "Открытие в Stippla Folio…",
     "deleting": "Удаление…",
     "saved": "Сохранено как {{name}}",
     "merged": "Объединено и сохранено как {{name}}",
-    "opened": "Открыто в Open PDF Studio",
+    "opened": "Открыто в Stippla Folio",
     "deleted": "Удалено: {{count}}",
     "failed": "Ошибка: {{message}}",
     "mergedFileName": "Объединённый",
@@ -475,7 +475,7 @@
   },
   "update": {
     "title": "Обновление программы",
-    "newVersionAvailable": "Доступна новая версия Open PDF Studio.",
+    "newVersionAvailable": "Доступна новая версия Stippla Folio.",
     "currentVersion": "Текущая версия:",
     "newVersion": "Новая версия:",
     "releaseNotes": "Примечания к выпуску:",
@@ -662,7 +662,7 @@
   },
   "defaultPdfApp": {
     "title": "Приложение PDF по умолчанию",
-    "message": "Open PDF Studio не установлено как приложение по умолчанию для открытия PDF-файлов. Хотите установить его по умолчанию?",
+    "message": "Stippla Folio не установлено как приложение по умолчанию для открытия PDF-файлов. Хотите установить его по умолчанию?",
     "setAsDefault": "Установить по умолчанию",
     "dontAskAgain": "Больше не спрашивать",
     "notNow": "Не сейчас"
@@ -1401,7 +1401,7 @@
   "recovery": {
     "title": "Восстановление несохранённой работы",
     "menu": "Recover unsaved work ({{count}})…",
-    "intro": "В прошлый раз Open PDF Studio завершил работу некорректно. Несохранённая работа в этих документах была сохранена:",
+    "intro": "В прошлый раз Stippla Folio завершил работу некорректно. Несохранённая работа в этих документах была сохранена:",
     "savedAt": "Сохранено {{time}}",
     "pages": "Страниц: {{count}}",
     "untitled": "Документ без названия",
@@ -1422,7 +1422,7 @@
     "deleteFailed": "Не удалось удалить: {{error}}",
     "tabLabel": "восстановлен",
     "tabTip": "Восстановлен после неожиданного завершения работы. Сохранение записывает в исходный файл.",
-    "reloadStopped": "Окно Open PDF Studio несколько раз подряд перестало отвечать и больше не перезагружается автоматически. Сохраните работу и перезапустите приложение."
+    "reloadStopped": "Окно Stippla Folio несколько раз подряд перестало отвечать и больше не перезагружается автоматически. Сохраните работу и перезапустите приложение."
   },
   "protectPdf": {
     "title": "Защита документа",
@@ -2014,7 +2014,7 @@
       "routing": "Routing",
       "howToRespond": "Reply to this mail with \"Approved\" or \"Rejected\" and keep {{ref}} in the subject.",
       "howToSign": "Signers: return the signed PDF and keep {{ref}} in the file name.",
-      "disclaimer": "The SHA-256 above identifies the exact document version. This mail was prepared in Open PDF Studio; it is not a legally binding signature service and does not verify identities."
+      "disclaimer": "The SHA-256 above identifies the exact document version. This mail was prepared in Stippla Folio; it is not a legally binding signature service and does not verify identities."
     },
     "errors": {
       "CONFIGURE_ADAPTER_FIRST": "Enable the provider first.",
@@ -2627,7 +2627,7 @@
   "virusNotice": {
     "title": "About virus scanner warnings",
     "menu": "Virus scanner warning?",
-    "intro": "A virus scanner sometimes gives a warning about the installer of Open PDF Studio or about the app itself. This happens now and then with new releases of small open-source programs. We are working hard to solve this.",
+    "intro": "A virus scanner sometimes gives a warning about the installer of Stippla Folio or about the app itself. This happens now and then with new releases of small open-source programs. We are working hard to solve this.",
     "signed": "For downloads from our official release page this is a false alarm: those files are digitally signed.",
     "action": "Do you get such a warning? Leave your virus scanner switched on and send the warning to us. We report it to the maker of the scanner, so that the warning goes away.",
     "include": "Please include the name of the virus scanner, the name of the detection and the file name.",
@@ -2641,12 +2641,12 @@
   "renderHelpers": {
     "title": "Files that draw pages are missing",
     "titleCannotStart": "The page drawing helper cannot start",
-    "introMissing": "Open PDF Studio cannot find these files next to the app:",
+    "introMissing": "Stippla Folio cannot find these files next to the app:",
     "introCannotStart": "The file pdfium-worker is there, but it could not be started. Pages may draw more slowly.",
     "effectBlank": "Without the PDFium library pages can stay blank. Text and annotations still work.",
     "effectSlow": "Without the worker, pages may draw more slowly.",
     "cause": "A virus scanner often removes or blocks these files without telling you.",
-    "fix": "Restore the files from the quarantine of your virus scanner and add the install folder as an exception, or install Open PDF Studio again.",
+    "fix": "Restore the files from the quarantine of your virus scanner and add the install folder as an exception, or install Stippla Folio again.",
     "folder": "Install folder",
     "explain": "Read the explanation",
     "close": "Close"
@@ -2658,7 +2658,7 @@
       "import": "Import",
       "restore": "Restore previous"
     },
-    "fileType": "Open PDF Studio profile",
+    "fileType": "Stippla Folio profile",
     "exportIntro": "Save your setup in one file. Hand it to a colleague, use it on another computer or keep it before an update.",
     "part": {
       "preferences": "Preferences",
@@ -2732,7 +2732,7 @@
     "restoreButton": "Restore",
     "errorEmpty": "The file {{name}} is empty.",
     "errorTooLarge": "The file {{name}} is too large to be a profile.",
-    "errorNotProfile": "The file {{name}} is not an Open PDF Studio profile.",
+    "errorNotProfile": "The file {{name}} is not an Stippla Folio profile.",
     "errorNoParts": "The file {{name}} holds nothing this version can import.",
     "errorNewerFormat": "The file {{name}} was made with a newer version of the app and cannot be read by this version. Update the app first.",
     "errorFileRead": "The file {{name}} could not be read.",

@@ -46,7 +46,7 @@
   "printQueue": {
     "toolbarLabel": "Acties voor afdrukopdrachten",
     "openInStudio": "Openen in Studio",
-    "openInStudioTip": "Open de geselecteerde opdracht in Open PDF Studio (Enter of dubbelklikken). Meerdere geselecteerde opdrachten openen als één samengevoegd document.",
+    "openInStudioTip": "Open de geselecteerde opdracht in Stippla Folio (Enter of dubbelklikken). Meerdere geselecteerde opdrachten openen als één samengevoegd document.",
     "mergeSelected": "Selectie samenvoegen…",
     "mergeSelectedTip": "Voeg de geselecteerde opdrachten in lijstvolgorde samen tot één PDF en sla die op",
     "saveAs": "Opslaan als…",
@@ -86,11 +86,11 @@
     "adding": "PDF-bestanden toevoegen…",
     "saving": "Opslaan…",
     "merging": "Samenvoegen {{done}} van {{count}}…",
-    "opening": "Openen in Open PDF Studio…",
+    "opening": "Openen in Stippla Folio…",
     "deleting": "Verwijderen…",
     "saved": "Opgeslagen als {{name}}",
     "merged": "Samengevoegd en opgeslagen als {{name}}",
-    "opened": "Geopend in Open PDF Studio",
+    "opened": "Geopend in Stippla Folio",
     "deleted": "Verwijderd: {{count}}",
     "failed": "Mislukt: {{message}}",
     "mergedFileName": "Samengevoegd",
@@ -473,7 +473,7 @@
   },
   "update": {
     "title": "Software-update",
-    "newVersionAvailable": "Er is een nieuwe versie van Open PDF Studio beschikbaar.",
+    "newVersionAvailable": "Er is een nieuwe versie van Stippla Folio beschikbaar.",
     "currentVersion": "Huidige versie:",
     "newVersion": "Nieuwe versie:",
     "releaseNotes": "Release-opmerkingen:",
@@ -623,7 +623,7 @@
   },
   "defaultPdfApp": {
     "title": "Standaard PDF-app",
-    "message": "Open PDF Studio is niet ingesteld als de standaardapp voor het openen van PDF-bestanden. Wilt u deze als standaard instellen?",
+    "message": "Stippla Folio is niet ingesteld als de standaardapp voor het openen van PDF-bestanden. Wilt u deze als standaard instellen?",
     "setAsDefault": "Als standaard instellen",
     "dontAskAgain": "Niet meer vragen",
     "notNow": "Niet nu"
@@ -1418,7 +1418,7 @@
   "recovery": {
     "title": "Niet-opgeslagen werk herstellen",
     "menu": "Niet-opgeslagen werk herstellen ({{count}})…",
-    "intro": "Open PDF Studio is de vorige keer niet normaal afgesloten. Van deze documenten is niet-opgeslagen werk bewaard:",
+    "intro": "Stippla Folio is de vorige keer niet normaal afgesloten. Van deze documenten is niet-opgeslagen werk bewaard:",
     "savedAt": "Bewaard op {{time}}",
     "pages": "Pagina's: {{count}}",
     "untitled": "Naamloos document",
@@ -1439,7 +1439,7 @@
     "deleteFailed": "Verwijderen is mislukt: {{error}}",
     "tabLabel": "hersteld",
     "tabTip": "Hersteld na een onverwachte afsluiting. Opslaan schrijft naar het oorspronkelijke bestand.",
-    "reloadStopped": "Het venster van Open PDF Studio is meerdere keren kort na elkaar vastgelopen en wordt niet meer automatisch opnieuw geladen. Sla uw werk op en start de app opnieuw."
+    "reloadStopped": "Het venster van Stippla Folio is meerdere keren kort na elkaar vastgelopen en wordt niet meer automatisch opnieuw geladen. Sla uw werk op en start de app opnieuw."
   },
   "protectPdf": {
     "title": "Documentbeveiliging",
@@ -2031,7 +2031,7 @@
       "routing": "Volgorde",
       "howToRespond": "Beantwoord deze mail met \"Goedgekeurd\" of \"Afgewezen\" en laat {{ref}} in het onderwerp staan.",
       "howToSign": "Ondertekenaars: stuur de ondertekende PDF terug en laat {{ref}} in de bestandsnaam staan.",
-      "disclaimer": "De SHA-256 hierboven identificeert de exacte documentversie. Deze mail is voorbereid in Open PDF Studio; dit is geen juridisch bindende ondertekendienst en identiteiten worden niet geverifieerd."
+      "disclaimer": "De SHA-256 hierboven identificeert de exacte documentversie. Deze mail is voorbereid in Stippla Folio; dit is geen juridisch bindende ondertekendienst en identiteiten worden niet geverifieerd."
     },
     "errors": {
       "CONFIGURE_ADAPTER_FIRST": "Schakel de provider eerst in.",
@@ -2644,7 +2644,7 @@
   "virusNotice": {
     "title": "Over meldingen van virusscanners",
     "menu": "Melding van virusscanner?",
-    "intro": "Soms geeft een virusscanner een waarschuwing bij het installatieprogramma van Open PDF Studio of bij de app zelf. Dat gebeurt af en toe bij nieuwe versies van kleine opensourceprogramma's. We zijn er druk mee bezig om dit op te lossen.",
+    "intro": "Soms geeft een virusscanner een waarschuwing bij het installatieprogramma van Stippla Folio of bij de app zelf. Dat gebeurt af en toe bij nieuwe versies van kleine opensourceprogramma's. We zijn er druk mee bezig om dit op te lossen.",
     "signed": "Bij downloads van onze officiële releasepagina is dat vals alarm: die bestanden zijn digitaal ondertekend.",
     "action": "Krijg je zo'n waarschuwing? Laat je virusscanner gewoon aan staan en stuur de melding naar ons. Wij geven haar door aan de maker van de scanner, zodat de waarschuwing verdwijnt.",
     "include": "Vermeld daarbij de naam van de virusscanner, de naam van de detectie en de bestandsnaam.",
@@ -2658,12 +2658,12 @@
   "renderHelpers": {
     "title": "Bestanden die pagina's tekenen ontbreken",
     "titleCannotStart": "De tekenhulp voor pagina's kan niet starten",
-    "introMissing": "Open PDF Studio vindt deze bestanden niet naast de app:",
+    "introMissing": "Stippla Folio vindt deze bestanden niet naast de app:",
     "introCannotStart": "Het bestand pdfium-worker is er wel, maar kon niet gestart worden. Pagina's kunnen trager tekenen.",
     "effectBlank": "Zonder de PDFium-bibliotheek kunnen pagina's leeg blijven. Tekst en aantekeningen werken nog wel.",
     "effectSlow": "Zonder de worker kunnen pagina's trager tekenen.",
     "cause": "Een virusscanner haalt deze bestanden vaak weg of blokkeert ze zonder dat je het merkt.",
-    "fix": "Zet de bestanden terug uit de quarantaine van je virusscanner en voeg de installatiemap toe als uitzondering, of installeer Open PDF Studio opnieuw.",
+    "fix": "Zet de bestanden terug uit de quarantaine van je virusscanner en voeg de installatiemap toe als uitzondering, of installeer Stippla Folio opnieuw.",
     "folder": "Installatiemap",
     "explain": "Lees de uitleg",
     "close": "Sluiten"
@@ -2675,7 +2675,7 @@
       "import": "Importeren",
       "restore": "Vorige terugzetten"
     },
-    "fileType": "Open PDF Studio-profiel",
+    "fileType": "Stippla Folio-profiel",
     "exportIntro": "Bewaar je inrichting in één bestand. Geef het aan een collega, gebruik het op een andere computer of bewaar het voor een update.",
     "part": {
       "preferences": "Voorkeuren",
@@ -2749,7 +2749,7 @@
     "restoreButton": "Terugzetten",
     "errorEmpty": "Het bestand {{name}} is leeg.",
     "errorTooLarge": "Het bestand {{name}} is te groot voor een profiel.",
-    "errorNotProfile": "Het bestand {{name}} is geen profiel van Open PDF Studio.",
+    "errorNotProfile": "Het bestand {{name}} is geen profiel van Stippla Folio.",
     "errorNoParts": "Het bestand {{name}} bevat niets wat deze versie kan importeren.",
     "errorNewerFormat": "Het bestand {{name}} is gemaakt met een nieuwere versie van de app en is met deze versie niet te lezen. Werk de app eerst bij.",
     "errorFileRead": "Het bestand {{name}} kon niet worden gelezen.",

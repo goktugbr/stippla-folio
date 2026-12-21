@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Open PDF Studio",
+  "productName": "Stippla Folio",
   "version": "2026.51.7",
-  "identifier": "org.openaec.openpdfstudio",
+  "identifier": "com.stippla.folio",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:3041",
@@ -13,7 +13,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "Open PDF Studio",
+        "title": "Stippla Folio",
         "width": 1200,
         "height": 800,
         "minWidth": 800,
@@ -61,7 +61,8 @@
         "installerIcon": "icons/icon.ico",
         "languages": [
           "English",
-          "Dutch"
+          "Dutch",
+          "Turkish"
         ]
       },
       "webviewInstallMode": {
@@ -115,7 +116,7 @@
     },
     "updater": {
       "endpoints": [
-        "https://github.com/OpenAEC-Foundation/OpenPDFStudio/releases/latest/download/latest.json"
+        "https://github.com/stippla/stippla-folio/releases/latest/download/latest.json"
       ],
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDU4N0ZBNjRBREVFNDE2M0EKUldRNkZ1VGVTcVovV0xkNk53STYvdXExbWtkTThIdDdzS0JFdG5VTXBqUlpFOUYrcm1rYTA0eTYK"
     },

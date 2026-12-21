@@ -1,0 +1,20 @@
+{
+  "name": "Stippla Folio",
+  "suite": "Stippla Studio",
+  "identifier": "com.stippla.folio",
+  "repo": "stippla/stippla-folio",
+  "website": "https://github.com/stippla/stippla-folio",
+  "trSuffixes": {
+    "'da": "'da",
+    "'nun": "'nun",
+    "'yu": "'yu",
+    "'ya": "'ya",
+    "'dan": "'dan"
+  },
+  "upstream": {
+    "name": "Open PDF Studio",
+    "org": "OpenAEC Foundation",
+    "repo": "https://github.com/OpenAEC-Foundation/open-pdf-studio",
+    "license": "LGPL-3.0-or-later"
+  }
+}

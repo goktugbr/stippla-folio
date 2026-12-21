@@ -41,7 +41,7 @@
   "printQueue": {
     "toolbarLabel": "印刷ジョブの操作",
     "openInStudio": "Studio で開く",
-    "openInStudioTip": "選択したジョブを Open PDF Studio で開きます（Enter またはダブルクリック）。複数のジョブを選択すると、1 つの結合ドキュメントとして開きます。",
+    "openInStudioTip": "選択したジョブを Stippla Folio で開きます（Enter またはダブルクリック）。複数のジョブを選択すると、1 つの結合ドキュメントとして開きます。",
     "mergeSelected": "選択を結合…",
     "mergeSelectedTip": "選択したジョブをリストの順に 1 つの PDF に結合して保存します",
     "saveAs": "名前を付けて保存…",
@@ -81,11 +81,11 @@
     "adding": "PDF ファイルを追加しています…",
     "saving": "保存中…",
     "merging": "結合中 {{done}} / {{count}}…",
-    "opening": "Open PDF Studio で開いています…",
+    "opening": "Stippla Folio で開いています…",
     "deleting": "削除中…",
     "saved": "{{name}} として保存しました",
     "merged": "結合して {{name}} として保存しました",
-    "opened": "Open PDF Studio で開きました",
+    "opened": "Stippla Folio で開きました",
     "deleted": "削除しました：{{count}}",
     "failed": "失敗しました：{{message}}",
     "mergedFileName": "結合済み",
@@ -475,7 +475,7 @@
   },
   "update": {
     "title": "ソフトウェアの更新",
-    "newVersionAvailable": "Open PDF Studio の新しいバージョンが利用可能です。",
+    "newVersionAvailable": "Stippla Folio の新しいバージョンが利用可能です。",
     "currentVersion": "現在のバージョン：",
     "newVersion": "新しいバージョン：",
     "releaseNotes": "リリースノート：",
@@ -662,7 +662,7 @@
   },
   "defaultPdfApp": {
     "title": "既定の PDF アプリ",
-    "message": "Open PDF Studio は PDF ファイルを開く既定のアプリケーションとして設定されていません。既定のアプリケーションに設定しますか？",
+    "message": "Stippla Folio は PDF ファイルを開く既定のアプリケーションとして設定されていません。既定のアプリケーションに設定しますか？",
     "setAsDefault": "既定に設定",
     "dontAskAgain": "今後は表示しない",
     "notNow": "今はしない"
@@ -1401,7 +1401,7 @@
   "recovery": {
     "title": "保存されていない作業の復元",
     "menu": "Recover unsaved work ({{count}})…",
-    "intro": "前回、Open PDF Studio は正常に終了しませんでした。次のドキュメントの保存されていない作業が保持されています:",
+    "intro": "前回、Stippla Folio は正常に終了しませんでした。次のドキュメントの保存されていない作業が保持されています:",
     "savedAt": "保持日時: {{time}}",
     "pages": "ページ数: {{count}}",
     "untitled": "無題のドキュメント",
@@ -1422,7 +1422,7 @@
     "deleteFailed": "削除できませんでした: {{error}}",
     "tabLabel": "復元済み",
     "tabTip": "予期しない終了の後に復元されました。保存すると元のファイルに書き込まれます。",
-    "reloadStopped": "Open PDF Studio のウィンドウが続けて何度か停止したため、自動での再読み込みは行われなくなりました。作業を保存してアプリを再起動してください。"
+    "reloadStopped": "Stippla Folio のウィンドウが続けて何度か停止したため、自動での再読み込みは行われなくなりました。作業を保存してアプリを再起動してください。"
   },
   "protectPdf": {
     "title": "文書のセキュリティ",
@@ -2014,7 +2014,7 @@
       "routing": "Routing",
       "howToRespond": "Reply to this mail with \"Approved\" or \"Rejected\" and keep {{ref}} in the subject.",
       "howToSign": "Signers: return the signed PDF and keep {{ref}} in the file name.",
-      "disclaimer": "The SHA-256 above identifies the exact document version. This mail was prepared in Open PDF Studio; it is not a legally binding signature service and does not verify identities."
+      "disclaimer": "The SHA-256 above identifies the exact document version. This mail was prepared in Stippla Folio; it is not a legally binding signature service and does not verify identities."
     },
     "errors": {
       "CONFIGURE_ADAPTER_FIRST": "Enable the provider first.",
@@ -2627,7 +2627,7 @@
   "virusNotice": {
     "title": "About virus scanner warnings",
     "menu": "Virus scanner warning?",
-    "intro": "A virus scanner sometimes gives a warning about the installer of Open PDF Studio or about the app itself. This happens now and then with new releases of small open-source programs. We are working hard to solve this.",
+    "intro": "A virus scanner sometimes gives a warning about the installer of Stippla Folio or about the app itself. This happens now and then with new releases of small open-source programs. We are working hard to solve this.",
     "signed": "For downloads from our official release page this is a false alarm: those files are digitally signed.",
     "action": "Do you get such a warning? Leave your virus scanner switched on and send the warning to us. We report it to the maker of the scanner, so that the warning goes away.",
     "include": "Please include the name of the virus scanner, the name of the detection and the file name.",
@@ -2641,12 +2641,12 @@
   "renderHelpers": {
     "title": "Files that draw pages are missing",
     "titleCannotStart": "The page drawing helper cannot start",
-    "introMissing": "Open PDF Studio cannot find these files next to the app:",
+    "introMissing": "Stippla Folio cannot find these files next to the app:",
     "introCannotStart": "The file pdfium-worker is there, but it could not be started. Pages may draw more slowly.",
     "effectBlank": "Without the PDFium library pages can stay blank. Text and annotations still work.",
     "effectSlow": "Without the worker, pages may draw more slowly.",
     "cause": "A virus scanner often removes or blocks these files without telling you.",
-    "fix": "Restore the files from the quarantine of your virus scanner and add the install folder as an exception, or install Open PDF Studio again.",
+    "fix": "Restore the files from the quarantine of your virus scanner and add the install folder as an exception, or install Stippla Folio again.",
     "folder": "Install folder",
     "explain": "Read the explanation",
     "close": "Close"
@@ -2658,7 +2658,7 @@
       "import": "Import",
       "restore": "Restore previous"
     },
-    "fileType": "Open PDF Studio profile",
+    "fileType": "Stippla Folio profile",
     "exportIntro": "Save your setup in one file. Hand it to a colleague, use it on another computer or keep it before an update.",
     "part": {
       "preferences": "Preferences",
@@ -2732,7 +2732,7 @@
     "restoreButton": "Restore",
     "errorEmpty": "The file {{name}} is empty.",
     "errorTooLarge": "The file {{name}} is too large to be a profile.",
-    "errorNotProfile": "The file {{name}} is not an Open PDF Studio profile.",
+    "errorNotProfile": "The file {{name}} is not an Stippla Folio profile.",
     "errorNoParts": "The file {{name}} holds nothing this version can import.",
     "errorNewerFormat": "The file {{name}} was made with a newer version of the app and cannot be read by this version. Update the app first.",
     "errorFileRead": "The file {{name}} could not be read.",
