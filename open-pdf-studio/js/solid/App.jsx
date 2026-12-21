@@ -1,3 +1,4 @@
+import StipplaKarsilama from '../stippla/KarsilamaEkrani.jsx';
 import TitleBar from './components/TitleBar.jsx';
 import Ribbon from './components/ribbon/Ribbon.jsx';
 import DocumentTabs from './components/DocumentTabs.jsx';
@@ -86,6 +87,8 @@ function DesktopApp() {
   return (
     <>
       <TitleBar />
+      {/* Stippla Studio karsilama ekrani */}
+      <StipplaKarsilama />
 
       <div class="ribbon-container">
         <Ribbon />

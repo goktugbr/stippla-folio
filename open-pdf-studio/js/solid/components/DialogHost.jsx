@@ -113,7 +113,13 @@ const PageOrganizerDialog = lazy(() => import('./dialogs/PageOrganizerDialog.jsx
 const AccessibilityReportDialog = lazy(() => import('./dialogs/AccessibilityReportDialog.jsx'));
 const DigitaalOndertekenenDialog = lazy(() => import('./dialogs/DigitaalOndertekenenDialog.jsx'));
 
+// Stippla Folio ekleri
+const StipplaGorsellerdenPdf = lazy(() => import('../../stippla/GorsellerdenPdfDialog.jsx'));
+const StipplaTumAraclar = lazy(() => import('../../stippla/TumAraclarDialog.jsx'));
+
 const DIALOG_MAP = {
+  'stippla-gorsellerden-pdf': StipplaGorsellerdenPdf,
+  'stippla-tum-araclar': StipplaTumAraclar,
   'portfolio': PortfolioDialog,
   'accessibility-report': AccessibilityReportDialog,
   'form-recognition': FormRecognitionDialog,

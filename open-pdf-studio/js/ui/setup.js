@@ -114,6 +114,12 @@ function setupTauriDragDrop() {
       const dpr = window.devicePixelRatio || 1;
       if (point && stageThumbnailDrop(paths, point.x / dpr, point.y / dpr)) return;
 
+      // Stippla: birden cok gorsel (veya bos pencereye gorsel) -> Gorsellerden PDF
+      {
+        const { gorselBirakmasiniYakala } = await import('../stippla/birakma.js');
+        if (await gorselBirakmasiniYakala(paths, { belgeAcik: !!getActiveDocument?.() })) return;
+      }
+
       for (const filePath of paths) {
         const ext = getFileExtension(filePath);
         if (ext === '.pdf') {
@@ -170,6 +176,12 @@ function setupHtmlDragDrop() {
     if (!files || files.length === 0) return;
 
     if (stageThumbnailDrop(Array.from(files), e.clientX, e.clientY)) return;
+
+    // Stippla: birden cok gorsel (veya bos pencereye gorsel) -> Gorsellerden PDF
+    {
+      const { gorselBirakmasiniYakala } = await import('../stippla/birakma.js');
+      if (await gorselBirakmasiniYakala(files, { belgeAcik: !!getActiveDocument?.() })) return;
+    }
 
     await openGesleepteBestanden(files, {
       openPdf: async (naam, bytes) => {

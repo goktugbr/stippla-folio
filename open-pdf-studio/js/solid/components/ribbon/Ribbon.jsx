@@ -1,3 +1,5 @@
+import { openDialog } from '../../stores/dialogStore.js';
+import { st } from '../../../stippla/metinler.js';
 import { Show, For, Switch, Match, ErrorBoundary, createEffect, createSignal, onMount, onCleanup, lazy } from 'solid-js';
 import RibbonTab from './RibbonTab.jsx';
 import HomeTab from './HomeTab.jsx';
@@ -250,6 +252,9 @@ export default function Ribbon() {
         onKeyDown={opToets} onFocusIn={opFocusIn} onFocusOut={opFocusUit}>
         <RibbonTab label={t('tabs.file')} isFileTab={true} id="file-tab"
           onClick={() => openAppMenu()} />
+        {/* Stippla: Acrobat'taki "Tum araclar" */}
+        <RibbonTab label={(t('tabs.home'), st('ta.baslik'))} id="stippla-tools-tab"
+          onClick={() => openDialog('stippla-tum-araclar', {})} />
         <RibbonTab label={t('tabs.home')} dataTab="home"
           isActive={activeTab() === 'home'}
           onClick={() => kiesTab('home')} />
