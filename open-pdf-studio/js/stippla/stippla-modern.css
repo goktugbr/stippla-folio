@@ -1,0 +1,54 @@
+/* Stippla Studio modern görünüm (stippla-brand/theme.md). Yalnız Stippla'nın
+   Koyu/Açık temalarında geçerli; upstream'in diğer temalarına dokunmaz.
+   Hedef: sade, düz, hızlı (Apple uygulamaları gibi). Boyut/genişlik geçişi yok:
+   uyarlanabilir şerit genişlik ölçer, yalnız renk geçişi var. */
+html[data-theme="dark"], html[data-theme="light"] {
+  --ui-font: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  /* Degradeler yerine düz yüzeyler */
+  --theme-titlebar-bg-end: var(--theme-titlebar-bg-start);
+  --theme-ribbon-bg-start: var(--theme-ribbon-content-bg);
+  --theme-ribbon-bg-end: var(--theme-ribbon-content-bg);
+  --theme-ribbon-tabs-bg-end: var(--theme-ribbon-tabs-bg-start);
+  --stp-golge: 0 8px 28px rgba(0, 0, 0, .35);
+  --stp-gecis: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+html[data-theme="light"] { --stp-golge: 0 10px 30px rgba(16, 24, 40, .14), 0 1px 3px rgba(0, 0, 0, .08); }
+
+/* Şerit: yuvarlak, çerçevesiz düğmeler; seçili sekme alt çizgi ile */
+:is([data-theme="dark"], [data-theme="light"]) .ribbon-btn,
+:is([data-theme="dark"], [data-theme="light"]) .ribbon-row-btn,
+:is([data-theme="dark"], [data-theme="light"]) .ribbon-split-btn,
+:is([data-theme="dark"], [data-theme="light"]) .ribbon-split-btn-arrow { border-radius: 8px; border-color: transparent !important; }
+:is([data-theme="dark"], [data-theme="light"]) .ribbon-tab { border-radius: 6px 6px 0 0; transition: var(--stp-gecis); }
+:is([data-theme="dark"], [data-theme="light"]) .ribbon-tab.active { box-shadow: inset 0 -2px 0 var(--theme-accent); }
+:is([data-theme="dark"], [data-theme="light"]) :is(.ribbon-form-select, .ribbon-form-number, .ribbon-transform-input, .ribbon-input-row input) { border-radius: 6px; }
+
+/* Belge sekmeleri */
+:is([data-theme="dark"], [data-theme="light"]) .document-tab { border-radius: 8px 8px 0 0; transition: var(--stp-gecis); }
+
+/* Pencereler: yuvarlak köşe, yumuşak gölge, düz başlık */
+:is([data-theme="dark"], [data-theme="light"]) .modal-dialog { border-radius: 14px; overflow: hidden; box-shadow: var(--stp-golge); }
+:is([data-theme="dark"], [data-theme="light"]) .modal-header { background: var(--theme-surface); height: 38px; padding-left: 14px; }
+:is([data-theme="dark"], [data-theme="light"]) .modal-header :is(h2, span) { font-size: 13px; }
+:is([data-theme="dark"], [data-theme="light"]) .modal-close-btn { width: 38px; }
+:is([data-theme="dark"], [data-theme="light"]) .modal-dialog :is(select, input[type="text"], input[type="number"], input[type="search"], textarea) { border-radius: 9px; }
+/* Metin düğmeleri hap şeklinde */
+:is([data-theme="dark"], [data-theme="light"]) .modal-dialog :is(.modal-footer, .dialog-buttons, .dialog-footer) button { border-radius: 999px; padding-left: 16px; padding-right: 16px; }
+
+/* Menüler ve açılır listeler */
+:is([data-theme="dark"], [data-theme="light"]) :is(.context-menu, .ribbon-split-btn-menu, .ribbon-overflow-flyout-inner, .ribbon-style-more-popup) { border-radius: 12px; box-shadow: var(--stp-golge); overflow: hidden; }
+
+/* Odak halkası */
+:is([data-theme="dark"], [data-theme="light"]) :is(button, input, select, textarea):focus-visible { outline: 2px solid var(--stp-odak, var(--theme-accent)); outline-offset: 1px; }
+[data-theme="dark"] { --stp-odak: #78BEFF; }
+
+/* İnce, sade kaydırma çubukları */
+:is([data-theme="dark"], [data-theme="light"]) ::-webkit-scrollbar { width: 10px; height: 10px; }
+:is([data-theme="dark"], [data-theme="light"]) ::-webkit-scrollbar-track { background: transparent; }
+:is([data-theme="dark"], [data-theme="light"]) ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--theme-text) 22%, transparent); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+:is([data-theme="dark"], [data-theme="light"]) ::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--theme-text) 38%, transparent); }
+
+/* Hareket azaltma tercihine uy */
+@media (prefers-reduced-motion: reduce) {
+  :is([data-theme="dark"], [data-theme="light"]) * { transition: none !important; animation: none !important; }
+}

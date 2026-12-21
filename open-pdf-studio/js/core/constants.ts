@@ -51,7 +51,7 @@ export const HANDLE_TYPES = {
 // Default application preferences
 export const DEFAULT_PREFERENCES: Preferences = {
   // Theme
-  theme: 'default',
+  theme: 'system',
   uiScale: 100,
 
   // Pagina-indeling waarmee een document opent (#1289): 'single',

@@ -1106,3 +1106,4 @@ js/plugins/save-hooks.test.mjs
 js/pdf/zijdematen-grootte-verschuiving.test.mjs
 js/stippla/gorsellerden-pdf-mantik.test.mjs
 js/stippla/karsilama-mantik.test.mjs
+js/stippla/hizli-cubuk.test.mjs

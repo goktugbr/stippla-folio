@@ -290,6 +290,8 @@ async function init() {
 
   // Load user preferences (before render so theme is applied)
   await loadPreferences();
+  // Stippla: ortak görünüm (Sistem / Koyu / Açık) ve modern katman.
+  try { await (await import('./stippla/gorunum.js')).stipplaGorunumBaslat(); } catch (e) { console.warn('Stippla görünüm:', e); }
   // In de werkplek: taal en thema van de host (`openaecHost.taal`/`thema`,
   // en `openaec-host-preferences` bij een wijziging) winnen van de opslag.
   if (import.meta.env.MODE === 'hosted') startHostVoorkeuren();

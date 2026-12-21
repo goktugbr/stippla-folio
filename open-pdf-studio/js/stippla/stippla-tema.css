@@ -1,0 +1,328 @@
+/* OTOMATİK ÜRETİLDİ: node stippla/tema-uret.mjs — elle düzenlemeyin.
+   Stippla Studio ortak renkleri (stippla-brand/theme.md), upstream dark/light temaları üzerine. */
+html[data-theme="dark"] {
+  /* General */
+  --theme-bg: #1C1C1E;
+  --theme-surface: #161618;
+  --theme-border: #3A3A3E;
+  --theme-text: #F5F5F7;
+  --theme-text-secondary: #A1A1A8;
+  --theme-accent: #2F78EA;
+  --theme-accent-hover: #4688F0;
+  --theme-hover: #3A3A3E;
+  --theme-active: #2F78EA;
+
+  /* Title bar */
+  --theme-titlebar-bg-start: #161618;
+  --theme-titlebar-bg-end: #1C1C1E;
+  --theme-titlebar-border: #3A3A3E;
+  --theme-titlebar-text: #F5F5F7;
+  --theme-titlebar-text-secondary: #A1A1A8;
+  --theme-titlebar-btn-color: #F5F5F7;
+  --theme-titlebar-btn-hover: #3A3A3E;
+  --theme-titlebar-btn-active: #48484D;
+  --theme-titlebar-btn-disabled: #7C7C82;
+  --theme-window-btn-color: #F5F5F7;
+  --theme-window-btn-hover: rgba(255, 255, 255, 0.1);
+
+  /* File tab */
+  --theme-file-tab-bg: #2F78EA;
+  --theme-file-tab-hover: #4688F0;
+  --theme-file-tab-text: #ffffff;
+
+  /* Ribbon */
+  --theme-ribbon-bg-start: #1C1C1E;
+  --theme-ribbon-bg-end: #1C1C1E;
+  --theme-ribbon-border: #3A3A3E;
+  --theme-ribbon-tabs-bg-start: #1C1C1E;
+  --theme-ribbon-tabs-bg-end: #1C1C1E;
+  --theme-ribbon-content-bg: #1C1C1E;
+  --theme-ribbon-text: #A1A1A8;
+  --theme-ribbon-text-hover: #F5F5F7;
+  --theme-ribbon-tab-hover: #3A3A3E;
+  --theme-ribbon-tab-active-bg: #1C1C1E;
+  --theme-ribbon-tab-active-border: #3A3A3E;
+  --theme-ribbon-btn-hover: #3A3A3E;
+  --theme-ribbon-btn-hover-border: #48484D;
+  --theme-ribbon-btn-active-bg: #22385A;
+  --theme-ribbon-btn-active-border: #6FB1FF;
+  --theme-ribbon-btn-active-text: #9CC8FF;
+  --theme-ribbon-icon-stroke: #A1A1A8;
+  --theme-ribbon-group-label: #7C7C82;
+  --theme-ribbon-group-border: #3A3A3E;
+  --theme-ribbon-input-bg: #2A2A2D;
+  --theme-ribbon-input-border: #3A3A3E;
+  --theme-ribbon-input-text: #F5F5F7;
+  --theme-ribbon-input-focus-border: #2F78EA;
+  --theme-ribbon-input-focus-bg: #2A2A2D;
+  --theme-ribbon-input-label: #A1A1A8;
+  --theme-ribbon-dropdown-arrow: #A1A1A8;
+
+  /* Contextual tabs (Format, Arrange) */
+  --theme-ctx-tab-border: #2F78EA;
+  --theme-ctx-tab-text: #2F78EA;
+  --theme-ctx-tab-hover-bg: rgba(47, 120, 234, 0.18);
+  --theme-ctx-tab-active-text: #6FB1FF;
+
+  /* App Menu */
+  --theme-app-menu-bg: #1C1C1E;
+  --theme-app-menu-sidebar: #161618;
+  --theme-app-menu-sidebar-border: #3A3A3E;
+  --theme-app-menu-text: #F5F5F7;
+  --theme-app-menu-item-hover: #3A3A3E;
+  --theme-app-menu-item-hover-text: #ffffff;
+  --theme-app-menu-icon: #A1A1A8;
+  --theme-app-menu-shortcut: #7C7C82;
+  --theme-app-menu-shortcut-hover: #A1A1A8;
+  --theme-app-menu-divider: #3A3A3E;
+
+  /* Document tabs */
+  --theme-tab-bg: #161618;
+  --theme-tab-border: #3A3A3E;
+  --theme-tab-hover: #1C1C1E;
+  --theme-tab-active-bg: #1C1C1E;
+  --theme-tab-active-accent: #2F78EA;
+  --theme-tab-text: #A1A1A8;
+  --theme-tab-active-text: #F5F5F7;
+  --theme-tab-close-color: #A1A1A8;
+  --theme-tab-modified: #2F78EA;
+  --theme-tab-empty-text: #7C7C82;
+  --theme-tab-add-color: #A1A1A8;
+  --theme-tab-add-border: #3A3A3E;
+  --theme-tab-add-hover: #3A3A3E;
+
+  /* Content area */
+  --theme-content-bg: #242426;
+
+  /* Left panel */
+  --theme-panel-bg: #161618;
+  --theme-panel-border: #3A3A3E;
+  --theme-panel-tab-bg: #1C1C1E;
+  --theme-panel-tab-text: #A1A1A8;
+  --theme-panel-tab-hover: #3A3A3E;
+  --theme-panel-tab-hover-text: #F5F5F7;
+  --theme-panel-tab-active-bg: #161618;
+  --theme-panel-tab-active-text: #F5F5F7;
+  --theme-panel-accent: #2F78EA;
+  --theme-panel-header-text: #F5F5F7;
+  --theme-panel-toggle-bg: #3A3A3E;
+  --theme-panel-toggle-hover: #48484D;
+  --theme-panel-toggle-text: #F5F5F7;
+  --theme-panel-resize: #3A3A3E;
+  --theme-panel-resize-hover: #2F78EA;
+
+  /* Thumbnails */
+  --theme-thumbnail-bg: #1C1C1E;
+  --theme-thumbnail-hover: #3A3A3E;
+  --theme-thumbnail-active-bg: #1C1C1E;
+  --theme-thumbnail-active-border: #2F78EA;
+  --bookmark-hover-bg: #2A2A2D;
+  --bookmark-selected-bg: #22385A;
+  --bookmark-selected-border: #6FB1FF;
+  --bookmark-current-bg: #161618;
+  --theme-thumbnail-selected-bg: #22385A;
+  --theme-thumbnail-selected-border: #2F78EA;
+  --theme-thumbnail-selected-label: #c0c0c0;
+  --theme-thumbnail-label: #A1A1A8;
+  --theme-thumbnail-active-label: #F5F5F7;
+
+  /* Status bar */
+  --theme-status-bg: #161618;
+  --theme-status-border: #3A3A3E;
+  --theme-status-text: #A1A1A8;
+  --theme-status-text-label: rgba(255, 255, 255, 0.8);
+  --theme-status-text-value: #F5F5F7;
+  --theme-status-hover: rgba(255, 255, 255, 0.12);
+  --theme-status-separator: rgba(255, 255, 255, 0.2);
+  --theme-status-nav-text: #F5F5F7;
+  --theme-status-nav-hover: rgba(255, 255, 255, 0.15);
+
+  /* Placeholder */
+  --theme-placeholder-text: #A1A1A8;
+  --theme-placeholder-heading: #F5F5F7;
+
+  /* Bookmarks */
+  --theme-bookmarks-empty: #A1A1A8;
+
+  /* Notification bar */
+  --theme-notifbar-bg: #22385A;
+  --theme-notifbar-border: #2F5F9E;
+  --theme-notifbar-text: #9CC8FF;
+  --theme-notifbar-icon: #6FB1FF;
+  --theme-notifbar-btn-bg: #161618;
+  --theme-notifbar-btn-border: #2F5F9E;
+  --theme-notifbar-btn-text: #9CC8FF;
+  --theme-notifbar-btn-hover-bg: #2F5F9E;
+  --theme-notifbar-btn-hover-border: #6FB1FF;
+  --theme-notifbar-close: #A1A1A8;
+
+  /* PDF/A bar */
+  --theme-pdfabar-bg: #3b1c1c;
+  --theme-pdfabar-border: #5c2d2d;
+  --theme-pdfabar-text: #f0a0a0;
+  --theme-pdfabar-icon: #FF8F86;
+  --theme-pdfabar-btn-bg: #161618;
+  --theme-pdfabar-btn-border: #5c2d2d;
+  --theme-pdfabar-btn-text: #f0a0a0;
+  --theme-pdfabar-btn-hover-bg: #5c2d2d;
+  --theme-pdfabar-btn-hover-border: #FF8F86;
+  --theme-pdfabar-close: #A1A1A8;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --theme-bg: #F5F5F7;
+  --theme-surface: #ffffff;
+  --theme-border: #E1E1E6;
+  --theme-text: #1D1D1F;
+  --theme-text-secondary: #66666B;
+  --theme-accent: #1F6FE5;
+  --theme-accent-hover: #1A60C9;
+  --theme-hover: #E6E6EB;
+  --theme-active: #1F6FE5;
+
+  --theme-titlebar-bg-start: #ffffff;
+  --theme-titlebar-bg-end: #F5F5F7;
+  --theme-titlebar-border: #E1E1E6;
+  --theme-titlebar-text: #1D1D1F;
+  --theme-titlebar-text-secondary: #66666B;
+  --theme-titlebar-btn-color: #1D1D1F;
+  --theme-titlebar-btn-hover: #E6E6EB;
+  --theme-titlebar-btn-active: #E1E1E6;
+  --theme-titlebar-btn-disabled: #8E8E93;
+  --theme-window-btn-color: #1D1D1F;
+  --theme-window-btn-hover: rgba(0, 0, 0, 0.08);
+
+  --theme-file-tab-bg: #1F6FE5;
+  --theme-file-tab-hover: #1A60C9;
+  --theme-file-tab-text: #ffffff;
+
+  --theme-ribbon-bg-start: #ffffff;
+  --theme-ribbon-bg-end: #F5F5F7;
+  --theme-ribbon-border: #E1E1E6;
+  --theme-ribbon-tabs-bg-start: #F5F5F7;
+  --theme-ribbon-tabs-bg-end: #EDEDF0;
+  --theme-ribbon-content-bg: #ffffff;
+  --theme-ribbon-text: #66666B;
+  --theme-ribbon-text-hover: #1D1D1F;
+  --theme-ribbon-tab-hover: #E6E6EB;
+  --theme-ribbon-tab-active-bg: #ffffff;
+  --theme-ribbon-tab-active-border: #E1E1E6;
+  --theme-ribbon-btn-hover: #E6E6EB;
+  --theme-ribbon-btn-hover-border: #E1E1E6;
+  --theme-ribbon-btn-active-bg: #dbeafe;
+  --theme-ribbon-btn-active-border: #93c5fd;
+  --theme-ribbon-btn-active-text: #1A60C9;
+  --theme-ribbon-icon-stroke: #66666B;
+  --theme-ribbon-group-label: #8E8E93;
+  --theme-ribbon-group-border: #E1E1E6;
+  --theme-ribbon-input-bg: #ffffff;
+  --theme-ribbon-input-border: #E1E1E6;
+  --theme-ribbon-input-text: #1D1D1F;
+  --theme-ribbon-input-focus-border: #1F6FE5;
+  --theme-ribbon-input-focus-bg: #ffffff;
+  --theme-ribbon-input-label: #8E8E93;
+  --theme-ribbon-dropdown-arrow: #8E8E93;
+
+  --theme-ctx-tab-border: #1F6FE5;
+  --theme-ctx-tab-text: #1A60C9;
+  --theme-ctx-tab-hover-bg: rgba(31, 111, 229, 0.12);
+  --theme-ctx-tab-active-text: #1A60C9;
+
+  --theme-app-menu-bg: #F5F5F7;
+  --theme-app-menu-sidebar: #F5F5F7;
+  --theme-app-menu-sidebar-border: #E1E1E6;
+  --theme-app-menu-text: #1D1D1F;
+  --theme-app-menu-item-hover: #E6E6EB;
+  --theme-app-menu-item-hover-text: #1D1D1F;
+  --theme-app-menu-icon: #66666B;
+  --theme-app-menu-shortcut: #8E8E93;
+  --theme-app-menu-shortcut-hover: #66666B;
+  --theme-app-menu-divider: #E6E6EB;
+
+  --theme-tab-bg: #F5F5F7;
+  --theme-tab-border: #E1E1E6;
+  --theme-tab-hover: #E6E6EB;
+  --theme-tab-active-bg: #ffffff;
+  --theme-tab-active-accent: #1F6FE5;
+  --theme-tab-text: #66666B;
+  --theme-tab-active-text: #1D1D1F;
+  --theme-tab-close-color: #66666B;
+  --theme-tab-modified: #1F6FE5;
+  --theme-tab-empty-text: #8E8E93;
+  --theme-tab-add-color: #66666B;
+  --theme-tab-add-border: #E1E1E6;
+  --theme-tab-add-hover: #E6E6EB;
+
+  --theme-content-bg: #E1E1E6;
+
+  --theme-panel-bg: #ffffff;
+  --theme-panel-border: #E1E1E6;
+  --theme-panel-tab-bg: #F5F5F7;
+  --theme-panel-tab-text: #66666B;
+  --theme-panel-tab-hover: #E6E6EB;
+  --theme-panel-tab-hover-text: #1D1D1F;
+  --theme-panel-tab-active-bg: #ffffff;
+  --theme-panel-tab-active-text: #1D1D1F;
+  --theme-panel-accent: #1F6FE5;
+  --theme-panel-header-text: #1D1D1F;
+  --theme-panel-toggle-bg: #E6E6EB;
+  --theme-panel-toggle-hover: #E1E1E6;
+  --theme-panel-toggle-text: #1D1D1F;
+  --theme-panel-resize: #E1E1E6;
+  --theme-panel-resize-hover: #1F6FE5;
+
+  --theme-thumbnail-bg: #F5F5F7;
+  --theme-thumbnail-hover: #E6E6EB;
+  --theme-thumbnail-active-bg: #E6E6EB;
+  --theme-thumbnail-active-border: #1F6FE5;
+  --bookmark-hover-bg: #EDEDF0;
+  --bookmark-selected-bg: #D6E6FC;
+  --bookmark-selected-border: #1F6FE5;
+  --bookmark-current-bg: #E8F1FD;
+  --theme-thumbnail-selected-bg: #E8F1FD;
+  --theme-thumbnail-selected-border: #1F6FE5;
+  --theme-thumbnail-selected-label: #1D1D1F;
+  --theme-thumbnail-label: #66666B;
+  --theme-thumbnail-active-label: #1D1D1F;
+
+  --theme-status-bg: #F5F5F7;
+  --theme-status-border: #E1E1E6;
+  --theme-status-text: #66666B;
+  --theme-status-text-label: #48484D;
+  --theme-status-text-value: #1D1D1F;
+  --theme-status-hover: rgba(0, 0, 0, 0.06);
+  --theme-status-separator: rgba(0, 0, 0, 0.12);
+  --theme-status-nav-text: #1D1D1F;
+  --theme-status-nav-hover: rgba(0, 0, 0, 0.08);
+
+  --theme-placeholder-text: #8E8E93;
+  --theme-placeholder-heading: #66666B;
+
+  --theme-bookmarks-empty: #8E8E93;
+
+  /* Notification bar */
+  --theme-notifbar-bg: #dbeafe;
+  --theme-notifbar-border: #93c5fd;
+  --theme-notifbar-text: #1D1D1F;
+  --theme-notifbar-icon: #1A60C9;
+  --theme-notifbar-btn-bg: #ffffff;
+  --theme-notifbar-btn-border: #93c5fd;
+  --theme-notifbar-btn-text: #1A60C9;
+  --theme-notifbar-btn-hover-bg: #bfdbfe;
+  --theme-notifbar-btn-hover-border: #60a5fa;
+  --theme-notifbar-close: #66666B;
+
+  /* PDF/A bar */
+  --theme-pdfabar-bg: #f8d7da;
+  --theme-pdfabar-border: #e8a0a8;
+  --theme-pdfabar-text: #1D1D1F;
+  --theme-pdfabar-icon: #C0362C;
+  --theme-pdfabar-btn-bg: #ffffff;
+  --theme-pdfabar-btn-border: #e8a0a8;
+  --theme-pdfabar-btn-text: #C0362C;
+  --theme-pdfabar-btn-hover-bg: #f1b0b7;
+  --theme-pdfabar-btn-hover-border: #C0362C;
+  --theme-pdfabar-close: #66666B;
+  color-scheme: light;
+}

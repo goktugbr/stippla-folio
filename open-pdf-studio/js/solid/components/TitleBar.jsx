@@ -12,6 +12,7 @@ import { hostVersieLabel } from '../../pdf/host-versies.js';
 // Als asset geïmporteerd: Vite zet de bouwbasis ervoor (#545).
 import appIcoon from '/icon.png';
 import SaveSplitButton from './SaveSplitButton.jsx';
+import StipplaHizliCubuk from '../../stippla/HizliCubuk.jsx';
 import { ifcxOpslaanLabel, opslaanAlsIfcx } from '../../pdf/ifcx-opslaan.js';
 
 async function handleClose() {
@@ -161,6 +162,7 @@ export default function TitleBar() {
             </svg>
           </button>
 
+          <StipplaHizliCubuk />
         </div>
       </div>
 

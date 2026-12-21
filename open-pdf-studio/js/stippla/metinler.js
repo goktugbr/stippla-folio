@@ -44,6 +44,18 @@ const METINLER = {
     'k.giris': 'Bir PDF ya da çizim aç, görsellerden PDF oluştur veya aşağıdan son dosyalarına devam et.',
     'k.hizliBasla': 'Hızlı başla',
     'k.ayarlar': 'Ayarlar',
+    'k.gorunum': 'Görünüm',
+    'hc.ozellestir': 'Araç çubuğunu özelleştir',
+    'hc.sola': 'Sola taşı',
+    'hc.saga': 'Sağa taşı',
+    'hc.kaldir': 'Çubuktan kaldır',
+    'hc.varsayilan': 'Varsayılana dön',
+    'hc.ekle': 'Araç çubuğuna ekle',
+    'hc.cikar': 'Araç çubuğundan kaldır',
+    'hc.ipucu': 'İğneye basarak aracı üstteki çubuğa ekleyin.',
+    'k.gorunum.system': 'Sistem',
+    'k.gorunum.light': 'Açık',
+    'k.gorunum.dark': 'Koyu',
     'k.hakkinda': 'Hakkında',
     'gp.baslik': 'Görsellerden PDF oluştur',
     'gp.ekle': 'Görsel ekle',
@@ -175,6 +187,18 @@ const METINLER = {
     'k.giris': 'Open a PDF or drawing, make a PDF from images, or pick up a recent file below.',
     'k.hizliBasla': 'Quick start',
     'k.ayarlar': 'Settings',
+    'k.gorunum': 'Appearance',
+    'hc.ozellestir': 'Customize toolbar',
+    'hc.sola': 'Move left',
+    'hc.saga': 'Move right',
+    'hc.kaldir': 'Remove from toolbar',
+    'hc.varsayilan': 'Reset to default',
+    'hc.ekle': 'Add to toolbar',
+    'hc.cikar': 'Remove from toolbar',
+    'hc.ipucu': 'Click the pin to add a tool to the top toolbar.',
+    'k.gorunum.system': 'System',
+    'k.gorunum.light': 'Light',
+    'k.gorunum.dark': 'Dark',
     'k.hakkinda': 'About',
     'gp.baslik': 'Create PDF from images',
     'gp.ekle': 'Add images',
@@ -269,6 +293,7 @@ const METINLER = {
 };
 
 export function st(anahtar, degerler = {}) {
+  // language() reaktif: dil degisince/yuklenince ekrandaki metinler yenilenir.
   const dil = String(language?.() || i18next.language || 'en').slice(0, 2);
   const s = (METINLER[dil] || METINLER.en)[anahtar] ?? METINLER.en[anahtar] ?? anahtar;
   return s.replace(/\{\{(\w+)\}\}/g, (_, k) => String(degerler[k] ?? ''));

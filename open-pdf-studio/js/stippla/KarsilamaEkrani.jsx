@@ -1,7 +1,7 @@
 // Stippla Folio: Stippla Studio karsilama ekrani (Photoshop / AutoCAD baslangic
 // sayfasi gibi). Acik belge yokken tum calisma alaninin ustunde durur:
 // hizli islemler, surukle-birak alani ve son dosyalar.
-import { createSignal, createMemo, createResource, createEffect, For, Show, onMount, onCleanup } from 'solid-js';
+import { createSignal, createMemo, createResource, createEffect, on, For, Show, onMount, onCleanup } from 'solid-js';
 import { state } from '../core/state.js';
 import { openDialog } from '../solid/stores/dialogStore.js';
 import { st } from './metinler.js';
@@ -10,6 +10,10 @@ import { TA_PENCERE } from './TumAraclarDialog.jsx';
 import { sonDosyalariGrupla, goreliZaman, klasorAdi, dosyaTuru } from './karsilama-mantik.js';
 import { onizlemeAl } from './onizleme.js';
 import './stippla.css';
+import './stippla-tema.css';
+import './stippla-modern.css';
+import logo from './folio-logo.png';
+import { GORUNUMLER, gecerliGorunum, gorunumAyarla } from './gorunum.js';
 
 const [gizli, setGizli] = createSignal(false);
 /** Karsilama ekranini yeniden gosterir (Tum araclar > Ana sayfa). */
@@ -25,11 +29,17 @@ const IKON = {
   araclar: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
   dwg: 'M4 4h16v16H4z M8 16l4-8 4 8 M9.5 13h5',
   pin: 'M9 3h6l-1 6 3 3H7l3-3z M12 12v9',
+  ayar: 'M12 9a3 3 0 100 6 3 3 0 000-6z M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 010-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 014 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z',
+  bilgi: 'M12 3a9 9 0 100 18 9 9 0 000-18z M12 11v5 M12 7.5v.5',
+  kapat: 'M6 6l12 12 M18 6L6 18',
+  bos: 'M4 4h16v16H4z M4 9h16',
+  ev: 'M4 11l8-7 8 7 M6 9.5V20h12V9.5',
+  saat: 'M12 3a9 9 0 100 18 9 9 0 000-18z M12 7v5l3 2',
 };
 
 function Ikon(p) {
   return (
-    <svg viewBox="0 0 24 24" width={p.boyut || 22} height={p.boyut || 22} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={p.d} /></svg>
+    <svg viewBox="0 0 24 24" width={p.boyut || 22} height={p.boyut || 22} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={p.d} /></svg>
   );
 }
 
@@ -46,7 +56,8 @@ export default function KarsilamaEkrani() {
     setSonlar(getRecentFiles());
   }
   onMount(async () => {
-    // Baska pencerede acilan dosyalar da gorunsun.
+    yenile();
+    // Belge kapaninca liste guncel olsun.
     window.addEventListener('focus', yenile);
     try {
       const { getAppVersion } = await import('../core/platform.js');
@@ -65,10 +76,10 @@ export default function KarsilamaEkrani() {
     } catch { /* tarayici */ }
   });
   onCleanup(() => { window.removeEventListener('focus', yenile); tauriBirak?.(); });
+  // Son belge kapaninca listeyi hemen yenile.
+  createEffect(on(() => state.documents?.length || 0, (n) => { if (n === 0) yenile(); }, { defer: true }));
 
   const gorunur = () => !gizli() && (state.documents?.length || 0) === 0;
-  // Ekran her gorundugunde (acilista ve son belge kapaninca) liste guncel olsun.
-  createEffect(() => { if (gorunur()) yenile(); });
   const gruplar = createMemo(() => sonDosyalariGrupla(sonlar(), ara(), Date.now()));
 
   async function ac() {
@@ -113,14 +124,15 @@ export default function KarsilamaEkrani() {
   }
 
   const hizli = [
-    { ad: 'k.ac', ikon: IKON.ac, renk: '#c8102e', is: ac, ana: true },
-    { ad: 'k.yeni', ikon: IKON.yeni, renk: '#d7373f', is: yeni },
-    { ad: 'k.gorsel', ikon: IKON.gorsel, renk: '#e68619', is: () => openDialog(GP_PENCERE, {}) },
-    { ad: 'k.birlestir', ikon: IKON.birlestir, renk: '#2d9d78', is: () => openDialog('merge-pdfs', { files: [], combineNew: true }) },
-    { ad: 'k.tara', ikon: IKON.tara, renk: '#1473e6', is: () => openDialog('scan', {}) },
-    { ad: 'k.karsilastir', ikon: IKON.karsilastir, renk: '#9256d9', is: () => openDialog('compare', {}) },
-    { ad: 'k.araclar', ikon: IKON.araclar, renk: '#4b4b4b', is: () => openDialog(TA_PENCERE, {}) },
+    { ad: 'k.ac', ikon: IKON.ac, is: ac, ana: true },
+    { ad: 'k.yeni', ikon: IKON.yeni, is: yeni },
+    { ad: 'k.gorsel', ikon: IKON.gorsel, is: () => openDialog(GP_PENCERE, {}) },
+    { ad: 'k.birlestir', ikon: IKON.birlestir, is: () => openDialog('merge-pdfs', { files: [], combineNew: true }) },
+    { ad: 'k.tara', ikon: IKON.tara, is: () => openDialog('scan', {}) },
+    { ad: 'k.karsilastir', ikon: IKON.karsilastir, is: () => openDialog('compare', {}) },
+    { ad: 'k.araclar', ikon: IKON.araclar, is: () => openDialog(TA_PENCERE, {}) },
   ];
+
 
   const Kart = (p) => {
     const [resim] = createResource(() => p.f.path, onizlemeAl);
@@ -137,7 +149,7 @@ export default function KarsilamaEkrani() {
         <span class="stp-ks-zaman">{goreliZaman(p.f.timestamp, Date.now(), st)} · {klasorAdi(p.f.path)}</span>
         <span class="stp-ks-eylem">
           <button classList={{ sabit: !!p.f.pinned }} title={st(p.f.pinned ? 'k.sabitKaldir' : 'k.sabitle')} onClick={(e) => sabitle(e, p.f)}><Ikon d={IKON.pin} boyut={13} /></button>
-          <button title={st('k.listedenKaldir')} onClick={(e) => listedenKaldir(e, p.f)}>✕</button>
+          <button title={st('k.listedenKaldir')} onClick={(e) => listedenKaldir(e, p.f)}><Ikon d={IKON.kapat} boyut={13} /></button>
         </span>
       </div>
     );
@@ -151,21 +163,26 @@ export default function KarsilamaEkrani() {
         onDrop={() => setSurukleniyor(false)}>
         <aside class="stp-ks-yan">
           <div class="stp-ks-marka">
-            <span class="stp-ks-logo"><span>Fo</span></span>
-            <div><b>Stippla Folio</b><small>Stippla Studio</small></div>
+            <img class="stp-ks-logo" src={logo} alt="" width="40" height="40" />
+            <div><b>Stippla Folio</b></div>
           </div>
-          <button class="stp-ks-birincil" onClick={yeni}>＋  {st('k.yeni')}</button>
-          <button class="stp-ks-ikincil" onClick={ac}>📂  {st('k.ac')}…</button>
-          <button class="stp-ks-ikincil" onClick={() => openDialog(GP_PENCERE, {})}>🖼  {st('k.gorsel')}</button>
+          <button class="stp-ks-birincil" onClick={ac}>{st('k.ac')}…</button>
           <nav>
-            <button classList={{ secili: sekme() === 'ana' }} onClick={() => setSekme('ana')}>{st('k.ana')}</button>
-            <button classList={{ secili: sekme() === 'son' }} onClick={() => setSekme('son')}>{st('k.son')}</button>
-            <button onClick={() => openDialog(TA_PENCERE, {})}>{st('ta.baslik')}</button>
+            <button classList={{ secili: sekme() === 'ana' }} onClick={() => setSekme('ana')}><Ikon d={IKON.ev} boyut={17} />{st('k.ana')}</button>
+            <button classList={{ secili: sekme() === 'son' }} onClick={() => setSekme('son')}><Ikon d={IKON.saat} boyut={17} />{st('k.son')}</button>
+            <button onClick={() => openDialog(TA_PENCERE, {})}><Ikon d={IKON.araclar} boyut={17} />{st('ta.baslik')}</button>
           </nav>
           <div class="stp-ks-alt" style={{ "margin-top": "auto" }}>
-            <button onClick={async () => (await import('../core/keybindings/app-shortcuts.js')).voerSneltoetsUit('app.preferences')}>⚙  {st('k.ayarlar')}</button>
-            <button onClick={() => openDialog('about', {})}>ⓘ  {st('k.hakkinda')}</button>
-            <button onClick={() => setGizli(true)}>⤫  {st('k.bosAlan')}</button>
+            <div class="stp-ks-gorunum" role="radiogroup" aria-label={st('k.gorunum')}>
+              <For each={GORUNUMLER}>
+                {(m) => (
+                  <button role="radio" aria-checked={gecerliGorunum() === m} classList={{ secili: gecerliGorunum() === m }} onClick={() => gorunumAyarla(m)}>{st(`k.gorunum.${m}`)}</button>
+                )}
+              </For>
+            </div>
+            <button onClick={async () => (await import('../core/keybindings/app-shortcuts.js')).voerSneltoetsUit('app.preferences')}><Ikon d={IKON.ayar} boyut={16} />{st('k.ayarlar')}</button>
+            <button onClick={() => openDialog('about', {})}><Ikon d={IKON.bilgi} boyut={16} />{st('k.hakkinda')}</button>
+            <button onClick={() => setGizli(true)}><Ikon d={IKON.bos} boyut={16} />{st('k.bosAlan')}</button>
             <span class="stp-ks-surum">{surum() ? `v${surum()}` : ''}</span>
           </div>
         </aside>
@@ -179,7 +196,7 @@ export default function KarsilamaEkrani() {
               <For each={hizli}>
                 {(h) => (
                   <button class="stp-ks-kart" classList={{ ana: !!h.ana }} onClick={h.is}>
-                    <span class="stp-ks-kikon" style={{ background: h.renk }}><Ikon d={h.ikon} /></span>
+                    <span class="stp-ks-kikon"><Ikon d={h.ikon} /></span>
                     <span>{st(h.ad)}</span>
                   </button>
                 )}
