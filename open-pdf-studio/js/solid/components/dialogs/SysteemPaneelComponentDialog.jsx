@@ -55,7 +55,7 @@ export default function SysteemPaneelComponentDialog() {
                 style="display:flex;align-items:center;gap:8px;padding:3px 6px;cursor:pointer;border-bottom:1px solid #eee"
                 onClick={() => kies(sym)}
               >
-                <span style="width:28px;height:28px;flex:none;display:inline-flex" innerHTML={sym.svg} />
+                <span class="stp-sembol-onizleme" style="width:28px;height:28px;flex:none;display:inline-flex" innerHTML={sym.svg} />
                 <span style="flex:1">{sym.name}</span>
                 <span style="opacity:.6">{sym.categorie}</span>
               </div>

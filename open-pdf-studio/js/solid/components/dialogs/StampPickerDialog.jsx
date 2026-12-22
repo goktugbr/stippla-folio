@@ -81,7 +81,7 @@ export default function StampPickerDialog(props) {
             <button
               style={{
                 border: `2px solid ${stamp.color}`,
-                background: 'transparent',
+                background: 'var(--stp-kagit, transparent)',
                 padding: '8px 12px',
                 cursor: 'pointer',
                 'font-weight': 'bold',
@@ -91,8 +91,8 @@ export default function StampPickerDialog(props) {
                 'letter-spacing': '1px',
                 'border-radius': '0'
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = stamp.color + '15'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = `color-mix(in srgb, ${stamp.color} 8%, var(--stp-kagit, transparent))`; }}
+              onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--stp-kagit, transparent)'; }}
               onClick={() => handleStampClick(stamp)}
             >
               {stamp.text}
@@ -106,7 +106,7 @@ export default function StampPickerDialog(props) {
             padding: '8px 12px',
             cursor: 'pointer',
             'font-size': '12px',
-            color: '#666',
+            color: 'var(--theme-text-secondary, #666)',
             'grid-column': 'span 2',
             'border-radius': '0'
           }}

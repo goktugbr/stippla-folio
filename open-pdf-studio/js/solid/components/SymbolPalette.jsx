@@ -201,15 +201,17 @@ function externeMiniatuur(svg, color) {
 }
 
 function SymboolMiniatuur(props) {
+  // Stippla: NEN 1414 işaretlerinin rengi anlam taşır; koyu temada çevrilmez.
+  const sinif = () => props.class + (props.cat.id?.startsWith('nen1414-') ? ' stp-renkli' : '');
   return (
     <Show when={props.cat.builtin} fallback={
-      <span class={props.class} title={props.title}>
+      <span class={sinif()} title={props.title}>
         <Show when={externeMiniatuur(props.sym.svg, props.cat.color)}>
           {(url) => <img src={url()} alt="" draggable={false} />}
         </Show>
       </span>
     }>
-      <span class={props.class} title={props.title} innerHTML={colorizeSvg(props.sym.svg, props.cat.color)} />
+      <span class={sinif()} title={props.title} innerHTML={colorizeSvg(props.sym.svg, props.cat.color)} />
     </Show>
   );
 }

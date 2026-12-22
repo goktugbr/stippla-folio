@@ -235,7 +235,7 @@ export default function SignatureDialog(props) {
         <button class="pref-btn pref-btn-secondary" onClick={() => pad.clear()}>{tCommon('clear')}</button>
         <button
           class="pref-btn pref-btn-secondary"
-          style="color:#0078d4; border-color:#0078d4;"
+          style="color:var(--stp-link, #0078d4); border-color:var(--stp-link, #0078d4);"
           onClick={handlePlace}
         >{tCommon('place')}</button>
         <button class="pref-btn pref-btn-primary" onClick={handleSaveAndPlace}>{t('signature.saveAndPlace')}</button>

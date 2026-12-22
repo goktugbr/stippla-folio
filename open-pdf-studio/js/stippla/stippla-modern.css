@@ -168,6 +168,9 @@ html[data-theme="dark"], html[data-theme="light"] { --page-area-bg: var(--stp-ca
   .stp-kirpilir .status-item-label { margin-right: 4px; }
   .status-bar-left .status-item { flex-shrink: 0; }
   .status-bar-left .stp-kirpilir { display: block; flex: 0 1 auto; min-width: 0; line-height: 22px; overflow: hidden; text-overflow: ellipsis; }
+  .stp-ileti:not(.stp-hazir) { display: block; flex: 0 1 auto; min-width: 0; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Araç adı en son kısalır */
+  .status-bar-left .stp-kirpilir:not(.stp-arac) { flex-shrink: 1000; }
 
   /* ---------- Pencereler ---------- */
   .modal-dialog {
@@ -290,12 +293,32 @@ html[data-theme="dark"], html[data-theme="light"] { --page-area-bg: var(--stp-ca
 :where(:root:is([data-theme="dark"], [data-theme="light"])) .modal-dialog > .modal-body:not(.preferences-body-wrapper, .page-organizer-body, .stp-ta-govde, .stp-gp-govde) { padding: 2px 24px 24px; min-height: 0; overflow-y: auto; }
 :where(:root:is([data-theme="dark"], [data-theme="light"])) .modal-dialog > .modal-body:has(+ .modal-footer):not(.preferences-body-wrapper, .page-organizer-body, .stp-ta-govde, .stp-gp-govde) { padding-bottom: 4px; }
 
+/* Koyu temada önizlemeler: semboller siyah çizgiyle gelir, açık renge çevrilir
+   (renkli gruplar tonunu korur). Yalnız önizleme; sayfadaki sembol değişmez. */
+html[data-theme="dark"] {
+  --stp-kagit: #fff;
+  :is(.sp-symbol-icon, .sp-settings-symbol, .stp-sembol-onizleme) { color: #000; }
+  :is(.sp-symbol-icon, .sp-settings-symbol, .stp-sembol-onizleme) > :is(svg, img) { filter: invert(1) hue-rotate(180deg); }
+  /* Güvenlik işaretleri kendi renginde, kâğıt üstünde */
+  .stp-renkli > :is(svg, img) { filter: none; background: #fff; border-radius: 3px; }
+  /* İmza ve kaşe önizlemeleri kâğıt üstünde gösterilir */
+  :is(.sig-content canvas, .sig-saved-item, .stamp-template-preview, .toolset-item img) { background: #fff; border-radius: 4px; }
+}
+
 @keyframes stp-durt { 40% { filter: brightness(1.08); } }
 
 /* Dar pencerede sol bölüm sağdaki boş yeri alır; geniş pencerede orta bölüm ortada kalır. */
 @media (max-width: 1450px) {
   :root:is([data-theme="dark"], [data-theme="light"]) .status-bar-left { flex: 1 1 auto; }
   :root:is([data-theme="dark"], [data-theme="light"]) .status-bar-right { flex: 0 1 auto; }
+}
+
+/* Çok dar pencerede araç adına yer aç: etiketler ve sayaç gizlenir (ipuçları kalır) */
+@media (max-width: 960px) {
+  :root:is([data-theme="dark"], [data-theme="light"]) :is(.status-bar-left > :not(.stp-arac), .stp-arac > .status-item-label, .status-page-scale > .status-item-label, .stp-hazir) { display: none; }
+}
+@media (max-width: 760px) {
+  :root:is([data-theme="dark"], [data-theme="light"]) .stp-arac { display: none; }
 }
 
 /* Hareket azaltma tercihine uy */

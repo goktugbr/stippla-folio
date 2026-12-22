@@ -358,7 +358,7 @@ export default function StatusBar() {
             dropdown on the right (status-bar-right). The dropdown is the
             source of truth; user picks engine there and the colored
             background of the SELECT element reflects the active engine. */}
-        <div class="status-item">
+        <div class="status-item stp-kirpilir stp-arac" title={`${t('toolLabel')} ${toolName()}`}>
           <span class="status-item-label">{t('toolLabel')}</span>
           <span class="status-item-value">{toolName()}</span>
           <Show when={telGroep()}>
@@ -544,7 +544,7 @@ export default function StatusBar() {
             <span>{watching()?.error ? t('watchFailed', { folder: watchFolder() }) : t('watchActive', { folder: watchFolder() })}</span>
           </button>
         </Show>
-        <div class="status-item">
+        <div class="status-item stp-ileti" classList={{ 'stp-hazir': state.statusMessage === 'Ready' }}>
           <Show when={state.statusMessageVisible}>
             {state.statusMessage === 'Ready' ? st('f.hazir') : state.statusMessage}
           </Show>
