@@ -14,6 +14,7 @@ import {
   setPropertiesPanelCollapsed as setPanelCollapsed,
   propertiesPanelCollapsed as panelCollapsed,
 } from '../../bridge.js';
+import { goruntuleyicidenCik } from '../../stippla/goruntuleyici.js';
 import { herstelPanelCollapsed } from '../../solid/stores/propertiesStore.js';
 
 function redraw() {
@@ -52,6 +53,7 @@ export function closePropertiesPanel() {
 
 // Toggle properties panel expanded/collapsed (for keyboard shortcut F12 and ribbon button)
 export function togglePropertiesPanel() {
+  if (goruntuleyicidenCik() && panelVisible() && !panelCollapsed()) return;
   if (!panelVisible()) {
     setPanelVisible(true);
     setPanelCollapsed(false);

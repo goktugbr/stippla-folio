@@ -1,5 +1,6 @@
 import { createSignal } from 'solid-js';
 import { bewaarLayoutVoorkeur } from '../../core/layout-voorkeur.js';
+import { goruntuleyicidenCik } from '../../stippla/goruntuleyici.js';
 
 const [activeTab, setActiveTabRaw] = createSignal('thumbnails');
 const [collapsed, setCollapsedRaw] = createSignal(false);
@@ -16,6 +17,7 @@ function setCollapsed(value) {
 }
 
 export function switchToLeftPanelTab(panelId) {
+  goruntuleyicidenCik();
   setActiveTab(panelId);
   if (collapsed()) {
     zetIngeklapt(false);
@@ -23,6 +25,7 @@ export function switchToLeftPanelTab(panelId) {
 }
 
 export function toggleLeftPanelCollapsed() {
+  if (goruntuleyicidenCik() && !collapsed()) return;
   zetIngeklapt(!collapsed());
 }
 

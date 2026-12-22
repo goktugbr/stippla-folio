@@ -4,6 +4,7 @@ import { openDialog } from '../../stores/dialogStore.js';
 import { startScaleMeasureFlow } from '../../../tools/tools/scale-measure-tool.js';
 import { useTranslation } from '../../../i18n/useTranslation.js';
 import { isImperialeLengte } from '../../../core/voet-inch.js';
+import { DarSerit } from '../../../stippla/panel-daralt.jsx';
 import PanelHeader from './PanelHeader.jsx';
 import DocInfoView from './DocInfoView.jsx';
 import DimensionTypeSection from './DimensionTypeSection.jsx';
@@ -312,9 +313,7 @@ export default function PropertiesPanel() {
         onMouseDown={(e) => e.stopPropagation()}
         onClick={(e) => e.stopPropagation()}>
         <Show when={panelCollapsed()}>
-          <div class="properties-panel-collapsed-content" onClick={expandPanel}>
-            <span class="properties-panel-collapsed-text">{t('title')}</span>
-          </div>
+          <DarSerit kenar="right" baslik={t('title')} ac={expandPanel} />
         </Show>
         <Show when={!panelCollapsed()}>
           {/* Greep op de linkerrand: breder of smaller slepen, dubbelklik =

@@ -60,6 +60,8 @@ export const CORE_COMMANDS = Object.freeze([
   { id: 'view.fitPage', category: 'view', labelKey: 'ribbon:home.fitPageLabel', label: 'Fit Page', defaults: ['Ctrl+2'] },
   { id: 'view.thinLines', category: 'view', labelKey: 'ribbon:view.thinLines', label: 'Thin Lines', defaults: ['Ctrl+5'] },
   { id: 'view.fullscreen', category: 'view', labelKey: 'ribbon:view.fullscreen', label: 'Fullscreen', defaults: ['Ctrl+L', 'Alt+Enter'] },
+  // Stippla: viewer mode, on the key Acrobat uses for its Read Mode.
+  { id: 'view.viewerMode', category: 'view', labelKey: 'common:stipplaViewerMode', label: 'Viewer mode', defaults: ['Ctrl+H'] },
   { id: 'view.rotatePageRight', category: 'view', labelKey: 'ribbon:home.rotateRight', label: 'Rotate Right', defaults: ['Ctrl+Shift+=', 'Ctrl+Shift+NumpadAdd'] },
   { id: 'view.rotatePageLeft', category: 'view', labelKey: 'ribbon:home.rotateLeft', label: 'Rotate Left', defaults: ['Ctrl+Shift+-', 'Ctrl+Shift+NumpadSubtract'] },
   { id: 'view.nextPage', category: 'view', labelKey: 'common:pageNav.nextPage', label: 'Next Page', defaults: ['PageDown'] },

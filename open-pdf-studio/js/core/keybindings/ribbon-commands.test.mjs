@@ -7,6 +7,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { RIBBON_COMMANDS } from './ribbon-commands.generated.js';
 import { CORE_COMMANDS, RIBBON_ALIASES, FIXED_SHORTCUTS, CATEGORY_ORDER } from './default-commands.js';
 import { stripShortcutText, titleWithShortcut, commandLabel, categoryLabel, matchesSearch, groupCommands } from './labels.js';
+import { stipplaCeviri } from '../../stippla/ceviri-ekleri.js';
 import { genereer, DOEL } from '../../../scripts/genereer-lint-sneltoetsen.mjs';
 
 // Windows checks the sources out with CRLF.
@@ -46,7 +47,10 @@ test('ribbon buttons that run a built-in command share its shortcut', () => {
 
 test('every built-in command and fixed key has a name in English', () => {
   for (const c of [...CORE_COMMANDS, ...FIXED_SHORTCUTS]) {
-    assert.equal(typeof opzoeken('en', c.labelKey), 'string', c.labelKey);
+    // Stippla: names of its own commands come from ceviri-ekleri.js.
+    const [ns, pad] = c.labelKey.split(':');
+    const ad = opzoeken('en', c.labelKey) ?? pad.split('.').reduce((o, k) => o?.[k], stipplaCeviri('en', ns, {}));
+    assert.equal(typeof ad, 'string', c.labelKey);
     assert.ok(c.label, c.labelKey);
   }
 });

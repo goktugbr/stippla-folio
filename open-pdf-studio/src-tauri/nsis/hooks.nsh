@@ -276,6 +276,17 @@ Var VPrinterState
     DetailPrint "PDF file association skipped by user."
   ${EndIf}
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0x0000, p 0, p 0)'
+  ; The notification alone left the old PDF icon in Explorer's cache at 48 px
+  ; and smaller (seen with build 10: same file name, new picture). This Windows
+  ; tool rebuilds the icon cache; it changes no association. The installer is a
+  ; 32-bit process, so the 64-bit tool is reached through Sysnative.
+  ${If} ${FileExists} "$WINDIR\Sysnative\ie4uinit.exe"
+    nsExec::Exec '"$WINDIR\Sysnative\ie4uinit.exe" -show'
+    Pop $0
+  ${ElseIf} ${FileExists} "$SYSDIR\ie4uinit.exe"
+    nsExec::Exec '"$SYSDIR\ie4uinit.exe" -show'
+    Pop $0
+  ${EndIf}
 
   ; --- Desktop and Start menu shortcuts ---
   !insertmacro STIPPLA_SHORTCUTS

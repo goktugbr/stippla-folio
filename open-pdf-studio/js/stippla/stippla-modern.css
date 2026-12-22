@@ -34,7 +34,7 @@ html[data-theme="dark"], html[data-theme="light"] { --page-area-bg: var(--stp-ca
   .quick-access-btn { border-radius: 8px; width: 26px; height: 26px; }
   .quick-access-btn:not(.quick-save-arrow) svg { width: 16px; height: 16px; }
   .quick-access-btn.quick-save-arrow, .quick-save-arrow { width: 14px; border-inline-start: 0; }
-  .file-name { font-size: 12px; color: var(--stp-text); max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file-name { font-size: 12px; color: var(--stp-text); }
   .account-titlebar-btn { font-size: 12px; }
   .account-titlebar-btn:hover { color: var(--stp-text); }
   .account-avatar { border-radius: 999px; }
@@ -105,6 +105,7 @@ html[data-theme="dark"], html[data-theme="light"] { --page-area-bg: var(--stp-ca
   .prop-panel-header { height: 36px; background: var(--stp-bg); }
   .properties-panel h3 { font-size: 13px; }
   .prop-panel-collapse-btn { border-radius: 8px; }
+  .prop-panel-header { padding: 0 4px; gap: 4px; }
   .property-section-header {
     height: 36px; padding: 0 12px; font-size: 13px; font-weight: 600; background: var(--stp-bg); color: var(--stp-text);
     border-top: 1px solid var(--stp-line); border-bottom: 0;

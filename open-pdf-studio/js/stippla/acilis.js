@@ -10,7 +10,7 @@ export function pencereZemini(koyu, host = globalThis) {
 }
 
 /** Karşılama ekranı ya da şerit yerleşti mi? */
-const ANA_ICERIK = '.stp-ks-ana, .ribbon-content.active, .ribbon-content';
+const ANA_ICERIK = '.stp-ks-ana, .ribbon-content, .ribbon-tabs';
 const LOGOLAR = '.app-icon, .stp-ks-logo';
 
 async function icerikBekle(host, kare, suruyor) {

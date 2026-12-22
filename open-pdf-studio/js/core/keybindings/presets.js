@@ -71,6 +71,7 @@ export const SHORTCUT_PRESETS = Object.freeze([
       'view.splitHorizontal': ['Ctrl+H'],
       'view.splitVertical': ['Ctrl+2'],
       'view.unsplit': ['Ctrl+Shift+2'],
+      'view.viewerMode': [], // Stippla: Ctrl+H splits here
     }),
   }),
 ]);

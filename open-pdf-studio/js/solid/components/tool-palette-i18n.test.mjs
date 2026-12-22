@@ -89,7 +89,7 @@ test('the palette components contain no fixed interface text', () => {
     'Add Group', 'Import Group', 'Catalogus \'', 'Bestand niet herkend', 'Import mislukt', 'title="Settings"']) {
     assert.ok(!symbool.includes(vast), `SymbolPalette.jsx still contains "${vast}"`);
   }
-  assert.equal(symbool.match(/\{t\('view\.toolPaletteLabel'\)\}/g)?.length, 2, 'docked and floating title');
+  assert.equal(symbool.match(/\{t\('view\.toolPaletteLabel'\)\}/g)?.length, 3, 'docked, collapsed and floating title');
   assert.equal(symbool.match(/categoryLabel\(t, cat\)/g)?.length, 2, 'palette header and settings list');
 
   const gereedschap = lees('./ToolPalette.jsx');

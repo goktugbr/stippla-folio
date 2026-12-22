@@ -1,0 +1,62 @@
+/* Pencere düzeni: dar ekranda başlık çubuğu, panel daraltma, görüntüleyici modu.
+   Yerleşim kuralları temadan bağımsızdır; renkler ortak tokenlardan gelir. */
+
+/* Başlık çubuğu: yer varsa dosya adı pencerenin ortasında, yoksa araçlarla
+   pencere düğmeleri arasında kalan yerde kısalarak durur. */
+:root .title-bar { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); }
+:root .title-bar > .title-bar-left { justify-self: start; overflow: visible; }
+:root .title-bar > .title-bar-center { position: static; transform: none; min-width: 0; padding: 0 12px; }
+:root .title-bar > .window-controls { justify-self: end; }
+:root .title-bar .title-bar-center .file-name { display: block; min-width: 0; max-width: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root .quick-access-toolbar { flex-shrink: 0; }
+:root .quick-access-toolbar > [data-tasti] { display: none; }
+.stp-hc-menu { max-height: calc(100vh - 48px); overflow-y: auto; }
+.stp-hc-menu .stp-hc-satir { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.stp-hc-satir svg { width: 16px; height: 16px; flex: none; color: var(--stp-muted); }
+.stp-hc-menu .stp-hc-satir:disabled { opacity: .45; cursor: default; background: transparent; }
+
+/* Daralt düğmesi: bütün panellerde aynı */
+.stp-daralt { width: 28px; height: 28px; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--stp-muted, var(--theme-text-secondary)); cursor: default; }
+.stp-daralt:hover { background: var(--stp-control, var(--theme-hover)); color: var(--stp-text, var(--theme-text)); }
+.stp-daralt:focus-visible { outline: 2px solid var(--stp-link, var(--theme-accent)); outline-offset: -2px; }
+.stp-daralt svg { width: 16px; height: 16px; flex: none; }
+
+/* Daraltılmış panel */
+.stp-dar { display: flex; flex-direction: column; align-items: center; gap: 8px; box-sizing: border-box; width: 32px; height: 100%; flex: none; padding: 4px 0; background: var(--stp-rail, var(--theme-panel-tab-bg)); color: var(--stp-muted, var(--theme-text-secondary)); user-select: none; overflow: hidden; }
+.stp-dar:hover { color: var(--stp-text, var(--theme-text)); }
+.stp-dar-left { border-right: 1px solid var(--stp-line, var(--theme-border)); }
+.stp-dar-right { border-left: 1px solid var(--stp-line, var(--theme-border)); }
+.stp-dar-ad { writing-mode: vertical-rl; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.stp-dar:is(.stp-dar-top, .stp-dar-bottom) { flex-direction: row; width: 100%; height: 32px; padding: 0 4px; }
+.stp-dar-top { border-bottom: 1px solid var(--stp-line, var(--theme-border)); }
+.stp-dar-bottom { border-top: 1px solid var(--stp-line, var(--theme-border)); }
+.stp-dar:is(.stp-dar-top, .stp-dar-bottom) .stp-dar-ad { writing-mode: horizontal-tb; }
+
+/* Çizim araçları şeridinin başlığı: tutamak ve daralt düğmesi */
+.stp-tp-bas { display: flex; align-items: center; flex: none; width: 100%; height: 36px; box-sizing: border-box; padding: 0 4px; border-bottom: 1px solid var(--stp-line, var(--theme-border)); }
+.stp-tp-bas .tp-grip { flex: 1 1 0; width: auto; min-width: 0; height: 100%; padding: 0; margin: 0; border: 0; }
+:is(.tp-docked-top, .tp-docked-bottom) .stp-tp-bas { width: auto; padding: 0; border-bottom: 0; }
+:is(.tp-docked-top, .tp-docked-bottom) .stp-tp-bas .tp-grip { flex: none; padding: 0 3px; }
+/* Yüzen palet daraltılınca yalnız başlığı kalır */
+.stp-yuzen-dar > :not(.tp-float-header, .sp-float-header) { display: none; }
+
+/* Özellikler paneli: daraltılmış şerit diğerleriyle aynı */
+:root .properties-panel-outer.collapsed { width: 32px; min-width: 32px; }
+:root .properties-panel-outer { transition: none; }
+
+/* Sol panel: düğme ikon şeridinin en üstünde, panel başlığıyla aynı hizada */
+.left-panel-tabs > .stp-daralt { margin: 2px 1px 4px; }
+.left-panel-tabs { overflow-y: auto; scrollbar-width: none; }
+.left-panel-tabs > * { flex-shrink: 0; }
+
+/* Durum çubuğu: dar pencerede yanlar kısalır, görüntüleyici düğmesi hep görünür */
+:root .status-bar > :is(.status-bar-left, .status-bar-right) { min-width: 0; overflow: hidden; }
+:root .status-bar > .stp-gm-dugme { flex: none; margin-left: 4px; }
+
+/* Görüntüleyici modu */
+.stp-goruntuleyici .content > :not(.main-view),
+.stp-goruntuleyici .main-view > .palette-dock-row,
+.stp-goruntuleyici :is(.tp-float, .sp-float) { display: none !important; }
+
+/* Dosyayla açılış: belge gelene kadar "belge yok" yazısı görünmesin */
+.stp-dosya-aciliyor #placeholder { visibility: hidden; }

@@ -64,9 +64,6 @@ export const schedulesIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="curre
   <line x1="9" y1="3" x2="9" y2="21"/>
 </svg>`;
 
-export const toggleIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-  <polyline points="15 18 9 12 15 6"/>
-</svg>`;
 
 // Stamp palette: a stamp.
 export const stampsIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

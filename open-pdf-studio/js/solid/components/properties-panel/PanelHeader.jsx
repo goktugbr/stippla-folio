@@ -1,22 +1,15 @@
 import { Show } from 'solid-js';
 import { setPanelCollapsed } from '../../stores/propertiesStore.js';
 import { sectieVolgordeIsStandaard, herstelSectieVolgorde } from '../../stores/sectieVolgordeStore.js';
+import { DaraltDugmesi } from '../../../stippla/panel-daralt.jsx';
 import { useTranslation } from '../../../i18n/useTranslation.js';
 
 export default function PanelHeader() {
   const { t } = useTranslation('properties');
-  const { t: tCommon } = useTranslation('common');
 
   return (
     <div id="prop-panel-header" class="prop-panel-header">
-      <button class="prop-panel-collapse-btn" title={tCommon('collapse')}
-        onClick={() => setPanelCollapsed(true)}>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect width="18" height="18" x="3" y="3" rx="2"/>
-          <path d="M15 3v18"/>
-          <path d="m8 9 3 3-3 3"/>
-        </svg>
-      </button>
+      <DaraltDugmesi id="prop-panel-toggle" kenar="right" dar={false} degistir={setPanelCollapsed} />
       <h3 style="margin: 0; padding: 8px 0; background: none; flex: 1;">{t('title')}</h3>
       {/* Alleen na verslepen van een sectie (#967): standaardvolgorde terug. */}
       <Show when={!sectieVolgordeIsStandaard()}>

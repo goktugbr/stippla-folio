@@ -23,6 +23,7 @@ import { startNewCount } from '../solid/stores/countStore.js';
 import { savePDF, savePDFAs } from '../pdf/save-commands.js';
 import { toggleAnnotationsListPanel } from '../ui/panels/annotations-list.js';
 import { toggleLeftPanel } from '../ui/panels/left-panel.js';
+import { goruntuleyiciDegistir } from '../stippla/goruntuleyici.js';
 import { switchRibbonTab as switchToTab, copyStyleFromSelection, pasteStyleToSelection } from '../bridge.js';
 import { openFindBar, closeFindBar, onFindNext } from '../search/find-bar.js';
 import { closeActiveTab, wisselTabMetSneltoets } from '../ui/chrome/tabs.js';
@@ -1161,6 +1162,13 @@ async function voerStandaardToetsUit(e) {
     if (!aan(e, 'view.rotatePageLeft', e.code === 'NumpadSubtract' ? 'Ctrl+Shift+NumpadSubtract' : 'Ctrl+Shift+-')) return;
     e.preventDefault();
     rotateCurrentPageBy(-90);
+  }
+
+  // Stippla: görüntüleyici modu.
+  else if (ctrl && !shift && !e.altKey && shortcutKey === 'h') {
+    if (!aan(e, 'view.viewerMode', 'Ctrl+H')) return;
+    e.preventDefault();
+    if (!modaalOpen()) goruntuleyiciDegistir();
   }
 
   // View shortcuts

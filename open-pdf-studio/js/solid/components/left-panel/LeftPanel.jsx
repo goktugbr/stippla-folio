@@ -1,10 +1,11 @@
 import { For } from 'solid-js';
 import { activeTab, collapsed, toggleLeftPanelCollapsed } from '../../stores/leftPanelStore.js';
+import { DaraltDugmesi } from '../../../stippla/panel-daralt.jsx';
 import LeftPanelTab from './LeftPanelTab.jsx';
 import {
   thumbnailsIcon, bookmarksIcon, annotationsIcon, attachmentsIcon,
   signaturesIcon, layersIcon, formFieldsIcon, destinationsIcon,
-  tagsIcon, linksIcon, measurementsIcon, schedulesIcon, toolSetsIcon, stampsIcon, toggleIcon
+  tagsIcon, linksIcon, measurementsIcon, schedulesIcon, toolSetsIcon, stampsIcon
 } from '../../data/leftPanelIcons.js';
 import ThumbnailsPanel from './panels/ThumbnailsPanel.jsx';
 import BookmarksPanel from './panels/BookmarksPanel.jsx';
@@ -46,6 +47,8 @@ export default function LeftPanel() {
     <>
     <div class={`left-panel${collapsed() ? ' collapsed' : ''}`} id="left-panel">
       <div class="left-panel-tabs">
+        {/* Stippla: the collapse button is on top, level with the panel header. */}
+        <DaraltDugmesi id="left-panel-toggle" kenar="left" dar={collapsed()} degistir={toggleLeftPanelCollapsed} />
         <For each={TABS}>
           {(tab) => (
             <LeftPanelTab
@@ -75,10 +78,6 @@ export default function LeftPanel() {
         <ToolSetsPanel />
         <StampsPanel />
       </div>
-
-      <button class="left-panel-toggle" id="left-panel-toggle" title={t('leftPanel.togglePanel')} onClick={toggleLeftPanelCollapsed}>
-        <span innerHTML={toggleIcon}></span>
-      </button>
     </div>
     <div class="panel-resize-handle" id="left-panel-resize"></div>
     </>

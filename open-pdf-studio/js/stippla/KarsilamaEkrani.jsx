@@ -12,8 +12,10 @@ import { onizlemeAl } from './onizleme.js';
 import './stippla.css';
 import './stippla-tema.css';
 import './stippla-modern.css';
+import './duzen.css';
 import logo from './folio-logo.png?inline';
 import { CIZIM } from './ikonlar.jsx';
+import { dosyaAciliyor } from './dosyayla-acilis.js';
 import { GORUNUMLER, gecerliGorunum, gorunumAyarla } from './gorunum.js';
 
 const [gizli, setGizli] = createSignal(false);
@@ -84,7 +86,7 @@ export default function KarsilamaEkrani() {
   // Son belge kapaninca listeyi hemen yenile.
   createEffect(on(() => state.documents?.length || 0, (n) => { if (n === 0) yenile(); }, { defer: true }));
 
-  const gorunur = () => !gizli() && (state.documents?.length || 0) === 0;
+  const gorunur = () => !gizli() && !dosyaAciliyor() && (state.documents?.length || 0) === 0;
   const gruplar = createMemo(() => sonDosyalariGrupla(sonlar(), ara(), Date.now()));
 
   async function ac() {

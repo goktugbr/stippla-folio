@@ -11,6 +11,7 @@
 // via de hieronder geëxporteerde helpers, zodat verborgen soorten worden
 // overgeslagen en gehalftoneerde soorten met verlaagde opacity + tint tekenen.
 
+import { goruntuleyicidenCik } from '../../stippla/goruntuleyici.js';
 import { createSignal } from 'solid-js';
 import { state, getActiveDocument } from '../../core/state.js';
 
@@ -134,6 +135,7 @@ export function resetElementVisibility() {
 
 // ── Panel toggle ─────────────────────────────────────────────────────────
 export function toggleElementVisibilityPanel() {
+  if (goruntuleyicidenCik() && panelVisible()) return;
   const willShow = !panelVisible();
   setPanelVisible(willShow);
   if (willShow) refreshElementTypes();

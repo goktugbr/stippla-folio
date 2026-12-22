@@ -9,6 +9,7 @@
 //
 // Vanilla JS gebruikt deze store via bridge.ts.
 
+import { goruntuleyicidenCik } from '../../stippla/goruntuleyici.js';
 import { createSignal } from 'solid-js';
 import i18next from '../../i18n/config.js';
 import { getActiveDocument } from '../../core/state.js';
@@ -30,6 +31,7 @@ export function refreshAnnotationLayers() {
 }
 
 export function toggleAnnotationLayersPanel() {
+  if (goruntuleyicidenCik() && panelVisible()) return;
   setPanelVisible(!panelVisible());
   refreshAnnotationLayers();
 }

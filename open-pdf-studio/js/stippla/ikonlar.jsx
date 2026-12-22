@@ -10,6 +10,16 @@ export const CIZIM = {
   onceki: 'M15 5l-7 7 7 7',
   sonraki: 'M9 5l7 7-7 7',
   asagi: 'M6 9l6 6 6-6',
+  // Panel daralt/genişlet: dört kenar
+  panelSolKapat: 'M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z M9 3v18 M16.5 15l-3-3 3-3',
+  panelSolAc: 'M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z M9 3v18 M13.5 9l3 3-3 3',
+  panelSagKapat: 'M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z M15 3v18 M7.5 9l3 3-3 3',
+  panelSagAc: 'M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z M15 3v18 M10.5 15l-3-3 3-3',
+  panelUstKapat: 'M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z M3 9h18 M9 16.5l3-3 3 3',
+  panelUstAc: 'M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z M3 9h18 M9 13.5l3 3 3-3',
+  panelAltKapat: 'M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z M3 15h18 M9 7.5l3 3 3-3',
+  panelAltAc: 'M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z M3 15h18 M9 10.5l3-3 3 3',
+  goruntuleyici: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z M12 9.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z',
 };
 
 export function Cizgi(p) {

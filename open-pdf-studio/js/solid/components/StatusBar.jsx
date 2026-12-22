@@ -1,6 +1,8 @@
 import { readRenderDiagnostics, subscribeRenderDiagnostics } from '../../pdf/render-diagnostics.js';
 import { sneltoetsVoor } from '../stores/keybindingStore.js';
 import { st } from '../../stippla/metinler.js';
+import { Cizgi, CIZIM } from '../../stippla/ikonlar.jsx';
+import { goruntuleyiciAcik, goruntuleyiciDegistir } from '../../stippla/goruntuleyici.js';
 import { actualSizeIcon, fitPageIcon, fitWidthIcon } from '../data/ribbonIcons.js';
 import { account, heeftAccount, openAccountVenster } from '../stores/accountStore.js';
 import { korteNaam } from '../../account/account-model.js';
@@ -562,6 +564,9 @@ export default function StatusBar() {
           <McpSignaal t={t} />
         </Show>
       </div>
+      <button class="status-nav-btn stp-gm-dugme" id="status-viewer-mode" tabIndex={-1} classList={{ active: goruntuleyiciAcik() }}
+        title={metToets(st('gm.ad'), 'view.viewerMode')} aria-label={st('gm.ad')} aria-pressed={goruntuleyiciAcik()}
+        onClick={() => goruntuleyiciDegistir()}><Cizgi d={CIZIM.goruntuleyici} /></button>
     </div>
   );
 }

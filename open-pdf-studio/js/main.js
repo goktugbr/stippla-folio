@@ -39,6 +39,8 @@ import { verwijderOpslag } from './core/opslag.js';
 import { initDomElements } from './ui/dom-elements.js';
 import { revealStartupWindow } from './core/startup-window.js';
 import { ilkKareHazir } from './stippla/acilis.js';
+import { dosyaylaMi, acilisBitti, enCok } from './stippla/dosyayla-acilis.js';
+import { goruntuleyiciBaslat } from './stippla/goruntuleyici.js';
 import { initPropertiesPanel } from './ui/panels/properties-panel.js';
 import { initToolPalette } from './solid/components/ToolPalette.jsx';
 import { initSymbolPalette } from './solid/stores/symbolStore.js';
@@ -295,6 +297,9 @@ async function init() {
   try { await (await import('./stippla/gorunum.js')).stipplaGorunumBaslat(); } catch (e) { console.warn('Stippla görünüm:', e); }
   // Stippla: arayüz dili (English / Türkçe / Deutsch), ilk çizimden önce.
   try { await (await import('./stippla/dil.js')).stipplaDilBaslat(); } catch (e) { console.warn('Stippla dil:', e); }
+  // Stippla: görüntüleyici modu ve dosyayla açılış, ilk çizimden önce.
+  if (!mobile) goruntuleyiciBaslat();
+  const dosyayla = !mobile && isTauri() && await dosyaylaMi(getOpenedFiles);
   // In de werkplek: taal en thema van de host (`openaecHost.taal`/`thema`,
   // en `openaec-host-preferences` bij een wijziging) winnen van de opslag.
   if (import.meta.env.MODE === 'hosted') startHostVoorkeuren();
@@ -457,11 +462,16 @@ async function init() {
 
   // Theme, panels and event handlers are ready. Reveal before opening a PDF,
   // which can wait for a password dialog or a slow file.
+  // Stippla: with a file from Explorer the load starts first and the window
+  // appears with the document, or after 900 ms at the latest.
+  const dosyaIsi = dosyayla ? checkCommandLineArgs() : null;
   await revealStartupWindow({ mobile });
+  if (dosyaIsi) await enCok(dosyaIsi, 900);
   if (!mobile) await ilkKareHazir();
 
   // Check for file passed as command line argument
-  const hasCommandLineFile = await checkCommandLineArgs();
+  const hasCommandLineFile = await (dosyaIsi || checkCommandLineArgs());
+  acilisBitti();
 
   // Also open what other starts handed over while this window was loading.
   // Several files opened at once in the file manager start one process each:

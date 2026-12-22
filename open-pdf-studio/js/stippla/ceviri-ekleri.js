@@ -16,7 +16,7 @@ export async function ekMetinleriYukle(dil) {
 const ingilizce = {};
 
 const EKLER = {
-  en: { ribbon: { measure: { schedule: 'Quantities' } } },
+  en: { ribbon: { measure: { schedule: 'Quantities' } }, common: { stipplaViewerMode: 'Viewer mode' } },
   tr: {
     ribbon: {
       measure: { schedule: 'Metraj' },
@@ -26,7 +26,7 @@ const EKLER = {
         blockSelectTitle: 'Blok seçimi: metni seçmek için çevresine bir dikdörtgen çiz. Ctrl+Alt aynı işi düğmesiz yapar.',
       },
     },
-    common: { account: { signIn: 'Oturum aç', statusSignedOut: 'Oturum açılmadı', statusSignedIn: 'Oturum açık: {{name}}' } },
+    common: { stipplaViewerMode: 'Görüntüleyici modu', account: { signIn: 'Oturum aç', statusSignedOut: 'Oturum açılmadı', statusSignedIn: 'Oturum açık: {{name}}' } },
     statusbar: {
       pageScale: {
         label: 'Ölçek:', notSet: 'Ayarlanmadı', document: '{{scale}} (belge)', calibrated: 'Kalibre edildi',
@@ -35,6 +35,7 @@ const EKLER = {
     },
   },
   de: {
+    common: { stipplaViewerMode: 'Ansichtsmodus' },
     ribbon: {
       measure: { schedule: 'Mengen' },
       comment: { fontSize: 'Größe' },

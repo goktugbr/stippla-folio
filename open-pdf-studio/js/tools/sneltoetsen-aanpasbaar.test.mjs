@@ -226,6 +226,7 @@ const NIEUWE_STANDAARDEN = [
   // Previous / next view; the handler loads its module on demand (round31 browser scenario).
   ['view.previousView', 'Alt+ArrowLeft', null, null], // #1326
   ['view.nextView', 'Alt+ArrowRight', null, null], // #1326
+  ['view.viewerMode', 'Ctrl+H', null, null], // Stippla
 ];
 
 test('the registry has exactly the old default keys (and the later ones), each for its own command', () => {

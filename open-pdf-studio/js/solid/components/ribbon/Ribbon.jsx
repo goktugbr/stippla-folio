@@ -1,5 +1,6 @@
 import { openDialog } from '../../stores/dialogStore.js';
 import { st } from '../../../stippla/metinler.js';
+import { goruntuleyiciAcik, seritGizli, seridiGoster } from '../../../stippla/goruntuleyici.js';
 import { Show, For, Switch, Match, ErrorBoundary, createEffect, createSignal, onMount, onCleanup, lazy } from 'solid-js';
 import RibbonTab from './RibbonTab.jsx';
 import HomeTab from './HomeTab.jsx';
@@ -57,13 +58,16 @@ function klikLintKnop(knopId, tab) {
   if (!tab) return false;
   const vorigTab = activeTab();
   const ingeklapt = state.preferences.ribbonCollapsed === true;
+  const gorGizli = seritGizli();
   try {
+    if (gorGizli) seridiGoster(true);
     if (ingeklapt) state.preferences.ribbonCollapsed = false;
     setActiveTab(tab);
     return klik(document.getElementById(knopId));
   } finally {
     setActiveTab(vorigTab);
     if (ingeklapt) state.preferences.ribbonCollapsed = true;
+    if (gorGizli) seridiGoster(false);
   }
 }
 zetLintUitvoerder((knopId, tab) => {
@@ -157,14 +161,21 @@ export default function Ribbon() {
   const commentActive = () =>
     activeTab() === 'comment' || activeTab() === 'measure';
 
-  const ribbonCollapsed = () => state.preferences.ribbonCollapsed === true;
+  // Stippla: in viewer mode the ribbon has its own state, the preference stays.
+  const ribbonCollapsed = () => (goruntuleyiciAcik() ? seritGizli() : state.preferences.ribbonCollapsed === true);
   // Een stand zetten (normaal, één regel, ingeklapt) en bewaren (#1477).
   const zetStand = (wijziging) => {
     setTijdelijk(false);
     Object.assign(state.preferences, wijziging);
     savePreferences();
+    seridiGoster(state.preferences.ribbonCollapsed !== true);
   };
   const toggleCollapsed = () => zetStand(standNaPijltje(state.preferences));
+  const pijltje = () => {
+    if (!goruntuleyiciAcik()) return toggleCollapsed();
+    setTijdelijk(false);
+    seridiGoster(seritGizli());
+  };
   // Lint van één regel: een klasse op de container, de rest is stijlblad.
   createEffect(() => {
     tablistEl?.parentElement?.classList.toggle('ribbon-eenregel', lintStand(state.preferences) === 'eenregel');
@@ -304,7 +315,7 @@ export default function Ribbon() {
           class="ribbon-collapse-toggle"
           id="ribbon-collapse-toggle"
           title={ribbonCollapsed() ? (t('common.expandRibbon') || 'Expand ribbon') : (t('common.collapseRibbon') || 'Collapse ribbon')}
-          onClick={toggleCollapsed}
+          onClick={pijltje}
         >
           <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
             <path d={ribbonCollapsed() ? 'M2 4 L6 8 L10 4' : 'M2 8 L6 4 L10 8'}

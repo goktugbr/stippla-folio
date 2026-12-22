@@ -32,6 +32,8 @@ import { setPendingSymbolId } from '../stores/parametricSymbolStore.js';
 import { symboolSchaal, setSymboolSchaal } from '../../symbols/symbol-scale-store.js';
 import { SCHAAL_STAPPEN, schaalLabel, leesSchaalInvoer, volgendeSchaalStap } from '../../symbols/symbol-scale.js';
 import useDropdown from './preferences/useDropdown.js';
+import { daraltilmis, daralt, DaraltDugmesi, DarSerit } from '../../stippla/panel-daralt.jsx';
+import { goruntuleyicidenCik } from '../../stippla/goruntuleyici.js';
 import { useTranslation } from '../../i18n/useTranslation.js';
 import { parseLineworkCatalog, lineworkCatalogToGroup, LINEWORK_TEMPLATE_PREFIX } from '../../symbols/linework-catalog.js';
 import { saneerSvg, svgAlsDataUrl } from '../../core/svg-veilig.js';
@@ -392,6 +394,7 @@ export function DockedSymbolPalette(props) {
 
   return (
     <Show when={shouldShow()}>
+      <Show when={!daraltilmis('palet')} fallback={<DarSerit kenar={side()} baslik={t('view.toolPaletteLabel')} ac={() => daralt('palet', false)} />}>
       <div class={`sp-panel sp-docked${side() === 'right' ? ' sp-docked-right' : ''}`}>
         {/* Greep op de binnenrand: breder slepen, dubbelklik = standaard. */}
         <div class={`sp-resize-handle sp-resize-${side() === 'right' ? 'links' : 'rechts'}`}
@@ -400,11 +403,13 @@ export function DockedSymbolPalette(props) {
         <div class="sp-header">
           <div class="sp-grip" onMouseDown={(e) => startDrag(e, true)} innerHTML={gripSvg} />
           <span class="sp-title">{t('view.toolPaletteLabel')}</span>
+          <DaraltDugmesi kenar={side()} dar={false} degistir={(d) => daralt('palet', d)} />
           <button class="sp-settings-btn" title={t('symbolPalette.settingsTitle')} onClick={() => setSettingsOpen(true)} innerHTML={settingsSvg} />
           <button class="sp-close-btn" title={t('view.closePalette')} onClick={() => { setSymbolPaletteVisible(false); unregisterPaletteDock('symbols'); saveSymbolPaletteState(); }} innerHTML={closeSvg} />
         </div>
         <SymbolContent />
       </div>
+      </Show>
     </Show>
   );
 }
@@ -429,7 +434,7 @@ export function FloatingSymbolPalette() {
   return (
     <Show when={shouldShow()}>
       <div
-        class="sp-panel sp-float"
+        class={`sp-panel sp-float${daraltilmis('palet') ? ' stp-yuzen-dar' : ''}`}
         style={`left:${symbolFloatPos().x}px; top:${symbolFloatPos().y}px`}
       >
         <div class="sp-resize-handle sp-resize-rechts"
@@ -440,6 +445,7 @@ export function FloatingSymbolPalette() {
           startDrag(e, false);
         }}>
           <span class="sp-float-title">{t('view.toolPaletteLabel')}</span>
+          <DaraltDugmesi kenar="top" dar={daraltilmis('palet')} degistir={(d) => daralt('palet', d)} />
           <button class="sp-settings-btn" title={t('symbolPalette.settingsTitle')} onClick={() => setSettingsOpen(true)} innerHTML={settingsSvg} />
           <button class="sp-float-close" title={t('view.closePalette')} onClick={() => { setSymbolPaletteVisible(false); saveSymbolPaletteState(); }} innerHTML={closeSvg} />
         </div>
@@ -706,6 +712,7 @@ export function SymbolSettingsDialog() {
 }
 
 export function toggleSymbolPalette() {
+  if (goruntuleyicidenCik() && symbolPaletteVisible()) return;
   const willBeVisible = !symbolPaletteVisible();
   setSymbolPaletteVisible(willBeVisible);
   const mode = symbolPaletteMode();
