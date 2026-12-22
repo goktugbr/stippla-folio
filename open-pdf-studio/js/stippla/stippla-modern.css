@@ -119,9 +119,12 @@ html[data-theme="dark"], html[data-theme="light"] { --page-area-bg: var(--stp-ca
   .prop-hint-text { font-size: 12px; font-style: normal; padding: 16px 12px; }
   .property-group :is(input[data-getal], input[type="text"], textarea, select) { font-size: 13px; border-color: transparent; background-color: var(--stp-surface); border-radius: 6px; padding: 4px 8px; }
   .property-group select { padding-right: 20px; }
+  /* Belge bilgileri (Başlık, Yazar, Konu, ...): ortak alan ölçüsü */
+  .property-group input[type="text"][data-doc-info] { height: 32px; border-radius: 9px; padding: 0 10px; min-width: 0; }
   .property-group .pref-combo { border-color: transparent; background: var(--stp-surface); border-radius: 6px; height: 26px; overflow: visible; }
   :is(.sp-header, .sp-float-header, .tp-float-header, .ev-panel-header, .al-panel-header) { background: var(--stp-bg); }
   :is(.sp-title, .sp-float-title, .tp-float-title, .clip-window-title, .ev-panel-title, .al-panel-title) { font-size: 13px; font-weight: 600; }
+  :is(.sp-header, .sp-float-header, .tp-float-header) { height: 36px; box-sizing: border-box; padding-block: 0; }
   .sp-scale { padding: 6px 8px; }
   .sp-scale .sp-scale-combo { width: 88px; height: 32px; border: 0; border-radius: 9px; background: var(--stp-surface); }
   .sp-scale .sp-scale-combo input[type="text"].pref-combo-input { font-size: 13px; padding-left: 10px; }

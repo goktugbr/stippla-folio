@@ -17,7 +17,7 @@ const lees = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8').replace
 const LOCALES = new URL('../../i18n/locales/', import.meta.url);
 const ribbon = (taal) => JSON.parse(fs.readFileSync(new URL(`${taal}/ribbon.json`, LOCALES), 'utf8'));
 
-import { stipplaCeviri } from '../../stippla/ceviri-ekleri.js';
+import { stipplaCeviri, ekMetinleriYukle } from '../../stippla/ceviri-ekleri.js';
 
 // Run the real startup module (as initial-language.test.mjs does): Vite's glob
 // and the stored preference come from the harness, locale JSON is real.
@@ -43,8 +43,8 @@ async function start(t, browser, stored) {
     .replace(/export /g, '');
   const instance = i18next.createInstance();
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-  const loadLocale = await new AsyncFunction('i18next', 'LanguageDetector', 'leesOpslag', 'modules', 'regionalImporters', 'initialLanguage', 'supportedLanguage', 'stipplaCeviri',
-    `${source}\nreturn loadLocale;`)(instance, LanguageDetector, () => stored, modules, regionalImporters, initialLanguage, supportedLanguage, stipplaCeviri);
+  const loadLocale = await new AsyncFunction('i18next', 'LanguageDetector', 'leesOpslag', 'modules', 'regionalImporters', 'initialLanguage', 'supportedLanguage', 'stipplaCeviri', 'ekMetinleriYukle',
+    `${source}\nreturn loadLocale;`)(instance, LanguageDetector, () => stored, modules, regionalImporters, initialLanguage, supportedLanguage, stipplaCeviri, ekMetinleriYukle);
   // What applyPreferences() does through changeLanguage(): load, then switch.
   const kies = async (taal) => { await loadLocale(taal); await instance.changeLanguage(taal); };
   return { instance, kies };

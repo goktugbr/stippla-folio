@@ -62,8 +62,12 @@ export async function stipplaGorunumBaslat() {
   if (kullaniciSecti({
     kayitli: state.preferences.theme, bayrak: kayit.secildi(), uygulanan: kayit.uygulanan(),
     secilmemis: (t) => t === 'default' || (t === 'system' && !kayit.secildi() && !kayit.uygulanan()),
-  })) return;
+  })) {
+    kayit.isaretle(true);
+    return;
+  }
   const mod = (await studioAyari('theme.json', studioModu)) || 'system';
+  kayit.isaretle(false);
   kayit.uygulandi(mod);
   if (state.preferences.theme !== mod) gorunumAyarla(mod, { elle: false });
 }

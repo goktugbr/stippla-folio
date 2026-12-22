@@ -4,6 +4,17 @@
 
 import { cumleDuzeniAgaci } from './cumle-duzeni.js';
 
+/** Düz "a.b.c" anahtarlı ek metinler; yalnız o dil yüklenirken gelir. */
+const DUZ = {};
+const EK_DOSYALARI = { tr: () => import('./ceviri-tr.js'), de: () => import('./ceviri-de.js') };
+
+/** Dilin ek metinlerini hazırlar; stipplaCeviri'den önce çağrılır. */
+export async function ekMetinleriYukle(dil) {
+  if (EK_DOSYALARI[dil]) DUZ[dil] ??= (await EK_DOSYALARI[dil]()).default;
+}
+/** Upstream'in İngilizce metinleri; önce yüklenir (i18n/config.js). */
+const ingilizce = {};
+
 const EKLER = {
   en: { ribbon: { measure: { schedule: 'Quantities' } } },
   tr: {
@@ -56,9 +67,29 @@ function birlestir(asil, ek) {
   return sonuc;
 }
 
+const bul = (veri, yol) => yol.reduce((o, k) => o?.[k], veri);
+
+/** Eksik ya da İngilizceyle aynı kalan metinlerin yerine bizimkini koyar. */
+function duzEkle(veri, ek, en) {
+  const sonuc = structuredClone(veri);
+  for (const [anahtar, metin] of Object.entries(ek)) {
+    const yol = anahtar.split('.');
+    const simdi = bul(sonuc, yol);
+    if (simdi !== undefined && simdi !== bul(en, yol)) continue;
+    const son = yol.pop();
+    let o = sonuc;
+    for (const k of yol) o = (o[k] ??= {});
+    o[son] = metin;
+  }
+  return sonuc;
+}
+
 /** Bir dilin bir ad alanına Stippla'nın eklerini katar. */
 export function stipplaCeviri(dil, adAlani, veri) {
   const ek = EKLER[dil]?.[adAlani];
-  const sonuc = ek ? birlestir(veri, ek) : veri;
+  let sonuc = ek ? birlestir(veri, ek) : veri;
+  if (dil === 'en') ingilizce[adAlani] = veri;
+  const duz = DUZ[dil]?.[adAlani];
+  if (duz) sonuc = duzEkle(sonuc, duz, ingilizce[adAlani]);
   return dil === 'en' ? cumleDuzeniAgaci(sonuc) : sonuc;
 }

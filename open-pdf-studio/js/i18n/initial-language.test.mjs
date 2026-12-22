@@ -1,4 +1,4 @@
-import { stipplaCeviri } from '../stippla/ceviri-ekleri.js';
+import { stipplaCeviri, ekMetinleriYukle } from '../stippla/ceviri-ekleri.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
@@ -36,8 +36,8 @@ async function start(t, browser, stored) {
     return stored;
   };
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-  const api = await new AsyncFunction('i18next', 'LanguageDetector', 'leesOpslag', 'modules', 'regionalImporters', 'initialLanguage', 'supportedLanguage', 'stipplaCeviri', source + '\nreturn { loadLocale };')(
-    instance, LanguageDetector, storage, modules, regionalModules, initialLanguage, supportedLanguage, stipplaCeviri,
+  const api = await new AsyncFunction('i18next', 'LanguageDetector', 'leesOpslag', 'modules', 'regionalImporters', 'initialLanguage', 'supportedLanguage', 'stipplaCeviri', 'ekMetinleriYukle', source + '\nreturn { loadLocale };')(
+    instance, LanguageDetector, storage, modules, regionalModules, initialLanguage, supportedLanguage, stipplaCeviri, ekMetinleriYukle,
   );
   return { instance, loaded, ...api };
 }

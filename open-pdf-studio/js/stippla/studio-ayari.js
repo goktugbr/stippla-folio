@@ -1,6 +1,9 @@
 // Stippla Studio'nun tüm uygulamalar için ortak ayar dosyaları
 // (theme.json, language.json). Folio'da elle yapılan seçim bunlardan önce gelir.
 import { isTauri, readBinaryFile, fileExists } from '../core/platform.js';
+import { state } from '../core/state.js';
+import { savePreferences } from '../core/preferences.js';
+import { secimDefteri } from './dil-mantik.js';
 import { leesOpslag, schrijfOpslag, verwijderOpslag } from '../core/opslag.js';
 
 const KLASOR = 'D:\\Stippla Studio\\';
@@ -18,15 +21,13 @@ export async function studioAyari(dosya, ayikla) {
 
 /**
  * Bir ayarın "kullanıcı mı seçti, yoksa biz mi uyguladık" kaydı.
- * `ad`: opslag anahtarı öneki (ör. 'stipplaDil').
+ * `ad`: anahtar öneki (ör. 'stipplaDil'). Asıl kayıt preferences.json'dadır;
+ * tarayıcı deposu silinse de seçim ile uygulanan değer karışmaz. Depo eski
+ * sürümlerin kaydı için okunur ve eşit tutulur.
  */
-export function secimKaydi(ad) {
-  const oku = (k) => { try { return leesOpslag(ad + k); } catch { return null; } };
-  const yaz = (k, v) => { try { v === null ? verwijderOpslag(ad + k) : schrijfOpslag(ad + k, v); } catch { /* yok */ } };
-  return {
-    secildi: () => oku('Secildi') === '1',
-    isaretle: (evet) => yaz('Secildi', evet ? '1' : null),
-    uygulanan: () => oku('Uygulanan'),
-    uygulandi: (deger) => yaz('Uygulanan', deger),
-  };
-}
+export const secimKaydi = (ad) => secimDefteri(ad, {
+  tercihler: () => state.preferences,
+  kaydet: savePreferences,
+  oku: (k) => { try { return leesOpslag(k); } catch { return null; } },
+  yaz: (k, v) => { try { v === null ? verwijderOpslag(k) : schrijfOpslag(k, v); } catch { /* yok */ } },
+});

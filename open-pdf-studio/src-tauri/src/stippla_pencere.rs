@@ -58,6 +58,11 @@ pub fn gizle<R: tauri::Runtime>(pencere: &tauri::Window<R>, gizli: bool) {
 #[cfg(not(windows))]
 pub fn gizle<R: tauri::Runtime>(_pencere: &tauri::Window<R>, _gizli: bool) {}
 
+/// Safety net when the frontend never reports its first frame. Longer than the
+/// limit in acilis.js (4 s): on a slow start the window must not open empty.
+#[cfg(all(desktop, windows))]
+const YEDEK_MS: u64 = 5000;
+
 /// `window.show()`, without an empty first frame.
 #[cfg(desktop)]
 pub fn goster(pencere: &tauri::WebviewWindow) -> tauri::Result<()> {
@@ -66,7 +71,7 @@ pub fn goster(pencere: &tauri::WebviewWindow) -> tauri::Result<()> {
         let kopya = pencere.as_ref().window();
         gizle(&kopya, true);
         std::thread::spawn(move || {
-            std::thread::sleep(std::time::Duration::from_millis(1600));
+            std::thread::sleep(std::time::Duration::from_millis(YEDEK_MS));
             gizle(&kopya, false);
         });
     }
@@ -110,7 +115,14 @@ fn yeri_bildir(pencere: &tauri::WebviewWindow) {
 #[tauri::command]
 pub fn stippla_ilk_kare(window: tauri::WebviewWindow) {
     #[cfg(windows)]
-    gizle(&window.as_ref().window(), false);
+    {
+        // Let the compositor take in the painted page before it is on screen.
+        unsafe {
+            windows_sys::Win32::Graphics::Dwm::DwmFlush();
+            windows_sys::Win32::Graphics::Dwm::DwmFlush();
+        }
+        gizle(&window.as_ref().window(), false);
+    }
     #[cfg(not(windows))]
     let _ = window;
 }

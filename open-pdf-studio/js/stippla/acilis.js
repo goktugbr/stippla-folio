@@ -19,13 +19,14 @@ async function icerikBekle(host, kare, suruyor) {
   while (suruyor() && !(d.querySelector(ANA_ICERIK)?.getBoundingClientRect().height > 0)) await kare();
   await d.fonts?.ready;
   await Promise.all([...d.querySelectorAll(LOGOLAR)].map((r) => r.decode?.().catch(() => {})));
-  // Metin ya da görsel içeren ilk kare tarayıcıda gerçekten boyandı mı (en çok 30 kare).
-  const boyandi = () => host.performance?.getEntriesByName?.('first-contentful-paint').length;
-  for (let n = 0; suruyor() && n < 30 && !boyandi(); n++) await kare();
+  // Metin ya da görsel içeren ilk kare tarayıcıda gerçekten boyandı mı?
+  // Boyanmadan pencere açılmaz; yalnız süre sınırı bunu keser.
+  if (!host.performance?.getEntriesByName) return;
+  while (suruyor() && !host.performance.getEntriesByName('first-contentful-paint').length) await kare();
 }
 
 /** İçerik, yazı tipi ve logo hazır olup iki kare geçince (en çok `sinirMs`) pencereyi görünür yapar. */
-export async function ilkKareHazir({ host = globalThis, sinirMs = 1400 } = {}) {
+export async function ilkKareHazir({ host = globalThis, sinirMs = 4000 } = {}) {
   const cagir = host.__TAURI__?.core?.invoke;
   if (!cagir || host.__OPDS_HEADLESS__ === true) return;
   let suruyor = true;
