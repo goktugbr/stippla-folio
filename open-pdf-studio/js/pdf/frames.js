@@ -5,20 +5,16 @@
 // (extra underscore tokens are allowed; the format token is the first one
 // matching an ISO size like a0/a3/b4, richting is 'liggend' or 'staand').
 //
-// They are scanned RECURSIVELY from up to three roots, first hit per
+// They are scanned RECURSIVELY from up to two roots, first hit per
 // filename wins, so users can add or override frames without touching the
 // app:
 //   1. <appData>\kaders            — user-writable; works in the installed app
-//   2. the OpenAEC tenant repo dir — developer convenience (when present)
-//   3. <resourceDir>\kaders        — the set bundled with the installer
+//   2. <resourceDir>\kaders        — the set bundled with the installer
 //
 // New files (or new subfolders with files in the same convention) appear
 // automatically the next time the New-document dialog opens.
 
 import { getAppDataDir } from '../core/platform.js';
-
-const DEV_FRAMES_DIR =
-  'C:\\Users\\rickd\\Documents\\GitHub\\openaec-tenants\\tenants\\openaec_foundation\\drawing_frames';
 
 function _tauri() {
   return window.__TAURI__ || {};
@@ -45,8 +41,6 @@ export async function getFrameDirs() {
     await _allowDir(userDir);
     if (await _exists(userDir)) dirs.push(userDir);
   } catch { /* no appData (browser) */ }
-  await _allowDir(DEV_FRAMES_DIR);
-  if (await _exists(DEV_FRAMES_DIR)) dirs.push(DEV_FRAMES_DIR);
   try {
     const res = await t.path.resourceDir();
     const sep = res.endsWith('\\') || res.endsWith('/') ? '' : '\\';
@@ -58,9 +52,8 @@ export async function getFrameDirs() {
 }
 
 /** The folder the user manages frames in: appData\kaders (created on
- *  demand) — except in dev, where the tenant repo folder wins when present. */
+ *  demand). */
 export async function getUserFramesDir() {
-  if (await _exists(DEV_FRAMES_DIR)) return DEV_FRAMES_DIR;
   const t = _tauri();
   const appData = await getAppDataDir();
   const sep = appData.endsWith('\\') || appData.endsWith('/') ? '' : '\\';

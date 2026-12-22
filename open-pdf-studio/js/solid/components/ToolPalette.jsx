@@ -14,6 +14,7 @@ import {
   measureDistanceIcon, measureAreaIcon, measurePerimeterIcon
 } from '../data/ribbonIcons.js';
 import { daraltilmis, daralt, DaraltDugmesi, DarSerit } from '../../stippla/panel-daralt.jsx';
+import { panelIstendi } from '../../stippla/dar-pencere.js';
 import { goruntuleyicidenCik } from '../../stippla/goruntuleyici.js';
 import { useTranslation } from '../../i18n/useTranslation.js';
 import { LINK_TOOL } from '../../annotations/link/link-maken.js';
@@ -56,6 +57,7 @@ export function toggleToolPalette() {
   if (goruntuleyicidenCik() && paletteVisible()) return;
   const willBeVisible = !paletteVisible();
   setPaletteVisible(willBeVisible);
+  if (willBeVisible) panelIstendi('cizim');
   const mode = paletteMode();
   if (willBeVisible && mode.startsWith('docked-')) {
     registerPaletteDock('tool', mode.replace('docked-', ''));
@@ -294,7 +296,7 @@ export function DockedToolPalette(props) {
 
   return (
     <Show when={shouldShow()}>
-      <Show when={!daraltilmis('cizim')} fallback={<DarSerit kenar={side()} baslik={t('view.drawingToolbar')} ac={() => daralt('cizim', false)} />}>
+      <Show when={!daraltilmis('cizim')} fallback={<DarSerit ad="cizim" kenar={side()} baslik={t('view.drawingToolbar')} ac={() => daralt('cizim', false)} />}>
       <div class={`tp-docked tp-docked-${side()}${paletteIconSize() === 'large' ? ' tp-large' : ''}${isDragging() ? ' tp-dock-live' : ''}`} ref={bindRef} onContextMenu={showPaletteCtxMenu}>
         {/* While it is being dragged and has snapped here: highlight the
             palette itself, with the dock icon over it (same on all sides). */}
@@ -341,7 +343,7 @@ export function FloatingToolPalette() {
     <Show when={shouldShow()}>
       <div
         ref={paletteRef}
-        class={`tp-float${paletteIconSize() === 'large' ? ' tp-large' : ''}${daraltilmis('cizim') ? ' stp-yuzen-dar' : ''}`}
+        class={`tp-float${paletteIconSize() === 'large' ? ' tp-large' : ''}${daraltilmis('cizim', true) ? ' stp-yuzen-dar' : ''}`}
         style={`left:${floatPos().x}px; top:${floatPos().y}px`}
         onContextMenu={showPaletteCtxMenu}
       >
@@ -350,7 +352,7 @@ export function FloatingToolPalette() {
           startDrag(e, false);
         }}>
           <span class="tp-float-title">{t('view.toolPaletteLabel')}</span>
-          <DaraltDugmesi kenar="top" dar={daraltilmis('cizim')} degistir={(d) => daralt('cizim', d)} />
+          <DaraltDugmesi kenar="top" dar={daraltilmis('cizim', true)} degistir={(d) => daralt('cizim', d)} />
           <button class="tp-float-close" onClick={() => { setPaletteVisible(false); savePaletteState(); }}>
             <svg width="8" height="8" viewBox="0 0 10 10">
               <line x1="1" y1="1" x2="9" y2="9" stroke="currentColor" stroke-width="1.5"/>

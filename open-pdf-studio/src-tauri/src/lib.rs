@@ -99,6 +99,7 @@ pub mod startup_diagnostics;
 mod startup_visibility;
 mod startup_window;
 mod stippla_pencere;
+mod stippla_studio;
 #[cfg(desktop)]
 mod stippla_yerlesim;
 // Het hoofdvenster in code, zodat het window.open() kan beantwoorden (#1331).
@@ -4060,6 +4061,7 @@ pub fn run(opts: StartupOpts) {
             startup_window::startup_window_ready,
             stippla_pencere::stippla_ilk_kare,
             stippla_pencere::stippla_zemin,
+            stippla_studio::stippla_studio_klasoru,
             startup_window::startup_font_deadline,
             startup_diagnostics::startup_diagnostic,
             startup_diagnostics::startup_diagnostics_path,

@@ -1,6 +1,6 @@
 // Stippla Folio arayüz dili: English / Türkçe / Deutsch, varsayılan English.
 // Kullanıcı Folio'da dil seçmediyse Stippla Studio'nun ortak ayarı
-// (D:\Stippla Studio\language.json) uygulanır.
+// (language.json, bkz. studio-ayari.js) uygulanır.
 import { state } from '../core/state.js';
 import { savePreferences } from '../core/preferences.js';
 import { changeLanguage } from '../i18n/useTranslation.js';

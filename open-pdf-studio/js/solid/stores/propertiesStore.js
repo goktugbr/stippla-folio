@@ -1,3 +1,4 @@
+import { kendiligindenDar, panelIstendi } from '../../stippla/dar-pencere.js';
 import { leesMeetSchaal } from '../../annotations/measure-scale-input.js';
 import { effectiveBlendMode } from '../../annotations/blend-modes.js';
 import { HATCH_TYPES, heeftDekkingsgroep } from '../../annotations/stijl-klembord.js';
@@ -90,12 +91,15 @@ const _STROKE_COLOR_DRIVEN = new Set([
 
 // Panel visibility and collapsed state
 const [panelVisible, setPanelVisible] = createSignal(true);
-const [panelCollapsed, setPanelCollapsedRaw] = createSignal(false);
+const [panelCollapsedRaw, setPanelCollapsedRaw] = createSignal(false);
+// Stippla: also collapsed while the window is too narrow (never saved).
+const panelCollapsed = () => panelCollapsedRaw() || kendiligindenDar('ozellik');
 
 // Ingeklapt tot de smalle strook blijft over een herstart bewaard (#932).
 // Alle aanroepers zijn handelingen van de gebruiker; herstellen bij de
 // opstart of een werkruimtewissel gaat via herstelPanelCollapsed.
 function setPanelCollapsed(value) {
+  if (!value) panelIstendi('ozellik');
   setPanelCollapsedRaw(!!value);
   bewaarLayoutVoorkeur('propertiesPanelCollapsed', !!value);
 }

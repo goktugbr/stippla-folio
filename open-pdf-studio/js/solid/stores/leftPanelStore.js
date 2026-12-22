@@ -1,9 +1,12 @@
 import { createSignal } from 'solid-js';
 import { bewaarLayoutVoorkeur } from '../../core/layout-voorkeur.js';
 import { goruntuleyicidenCik } from '../../stippla/goruntuleyici.js';
+import { kendiligindenDar, panelIstendi } from '../../stippla/dar-pencere.js';
 
 const [activeTab, setActiveTabRaw] = createSignal('thumbnails');
-const [collapsed, setCollapsedRaw] = createSignal(false);
+const [collapsedRaw, setCollapsedRaw] = createSignal(false);
+// Stippla: also collapsed while the window is too narrow (never saved).
+const collapsed = () => collapsedRaw() || kendiligindenDar('sol');
 
 // Tab en ingeklapt-stand blijven over een herstart bewaard (#932).
 function setActiveTab(panelId) {
@@ -33,6 +36,10 @@ export function toggleLeftPanelCollapsed() {
 // die moet weg bij inklappen (anders wint hij van .collapsed) en terug bij
 // uitklappen.
 function zetIngeklapt(willCollapse) {
+  if (!willCollapse) {
+    panelIstendi('sol');
+    if (!collapsedRaw()) return;
+  }
   setCollapsed(willCollapse);
   const panel = typeof document !== 'undefined' ? document.getElementById('left-panel') : null;
   if (panel) {

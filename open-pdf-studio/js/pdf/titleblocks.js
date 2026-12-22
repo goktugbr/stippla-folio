@@ -6,14 +6,10 @@
 // iedereen zijn eigen bedrijfsonderhoek gebruiken zonder de kaders aan te
 // raken.
 //
-// Gescand uit dezelfde drie lagen als de kaders (zie frames.js), eerste
+// Gescand uit dezelfde twee lagen als de kaders (zie frames.js), eerste
 // treffer per bestandsnaam wint:
 //   1. <appData>\onderhoeken     — hier landt wat de gebruiker toevoegt
-//   2. de tenant-repo (dev)
-//   3. <resourceDir>\onderhoeken — meegeleverd met de installatie
-
-const DEV_DIR =
-  'C:\\Users\\rickd\\Documents\\GitHub\\openaec-tenants\\tenants\\openaec_foundation\\title_blocks';
+//   2. <resourceDir>\onderhoeken — meegeleverd met de installatie
 
 import { getAppDataDir } from '../core/platform.js';
 import { composeFrameWithTitleBlock, KADER_MARGE_PT } from './titleblock-compose.js';
@@ -44,8 +40,6 @@ export async function getTitleBlockDirs() {
     await _allowDir(userDir);
     if (await _exists(userDir)) dirs.push(userDir);
   } catch { /* geen appData (browser) */ }
-  await _allowDir(DEV_DIR);
-  if (await _exists(DEV_DIR)) dirs.push(DEV_DIR);
   try {
     const res = await t.path.resourceDir();
     const sep = res.endsWith('\\') || res.endsWith('/') ? '' : '\\';
@@ -58,7 +52,6 @@ export async function getTitleBlockDirs() {
 
 /** De map waarin de gebruiker onderhoeken beheert; wordt zo nodig gemaakt. */
 export async function getUserTitleBlockDir() {
-  if (await _exists(DEV_DIR)) return DEV_DIR;
   const t = _tauri();
   const appData = await getAppDataDir();
   const sep = appData.endsWith('\\') || appData.endsWith('/') ? '' : '\\';

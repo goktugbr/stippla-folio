@@ -1,5 +1,6 @@
 import { openDialog } from '../../stores/dialogStore.js';
 import { st } from '../../../stippla/metinler.js';
+import SeritTasma from '../../../stippla/SeritTasma.jsx';
 import { goruntuleyiciAcik, seritGizli, seridiGoster } from '../../../stippla/goruntuleyici.js';
 import { Show, For, Switch, Match, ErrorBoundary, createEffect, createSignal, onMount, onCleanup, lazy } from 'solid-js';
 import RibbonTab from './RibbonTab.jsx';
@@ -308,6 +309,8 @@ export default function Ribbon() {
             isActive={activeTab() === 'image'}
             onClick={() => kiesTab('image')} />
         </Show>
+        {/* Stippla: tabs that do not fit, so the strip stays on one line. */}
+        <SeritTasma aktif={() => (commentActive() ? 'comment' : activeTab())} />
         {/* Collapse/expand toggle (issue #278): hides the ribbon body so only
             the tab strip remains. State is remembered in preferences. */}
         <button

@@ -5,10 +5,16 @@ import { state } from '../core/state.js';
 import { bewaarLayoutVoorkeur } from '../core/layout-voorkeur.js';
 import { Cizgi, CIZIM } from './ikonlar.jsx';
 import { st } from './metinler.js';
+import { kendiligindenDar, panelIstendi } from './dar-pencere.js';
 
 const TERCIH = 'stipplaDarPanel';
-export const daraltilmis = (ad) => state.preferences[TERCIH]?.[ad] === true;
-export const daralt = (ad, dar) => bewaarLayoutVoorkeur(TERCIH, { ...state.preferences[TERCIH], [ad]: !!dar });
+const kayitliDar = (ad) => state.preferences[TERCIH]?.[ad] === true;
+/** Yüzen palet yalnız kullanıcı isteyince, yanaşmış palet yer kalmayınca da daralır. */
+export const daraltilmis = (ad, yuzen = false) => kayitliDar(ad) || (!yuzen && kendiligindenDar(ad));
+export function daralt(ad, dar) {
+  if (!dar) panelIstendi(ad);
+  if (kayitliDar(ad) !== !!dar) bewaarLayoutVoorkeur(TERCIH, { ...state.preferences[TERCIH], [ad]: !!dar });
+}
 
 /** Panelin durduğu kenara göre çizim: [açıkken, darken]. */
 const CIZIMLER = {
@@ -30,10 +36,10 @@ export function DaraltDugmesi(p) {
   );
 }
 
-/** Daraltılmış panel: düğme ve panelin adı. Şeridin her yerine tıklamak açar. */
+/** Daraltılmış panel (`ad`: dar-pencere.js'deki adı): düğme ve başlık. Şeridin her yerine tıklamak açar. */
 export function DarSerit(p) {
   return (
-    <div class={`stp-dar stp-dar-${p.kenar}`} onClick={() => p.ac()}>
+    <div class={`stp-dar stp-dar-${p.kenar}`} data-panel={p.ad} onClick={() => p.ac()}>
       <DaraltDugmesi kenar={p.kenar} dar={true} degistir={() => p.ac()} />
       <span class="stp-dar-ad">{p.baslik}</span>
     </div>

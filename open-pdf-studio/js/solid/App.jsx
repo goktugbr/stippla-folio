@@ -1,3 +1,4 @@
+import { darPencereBaslat } from '../stippla/dar-pencere.js';
 import StipplaKarsilama from '../stippla/KarsilamaEkrani.jsx';
 import TitleBar from './components/TitleBar.jsx';
 import Ribbon from './components/ribbon/Ribbon.jsx';
@@ -40,7 +41,7 @@ import { leftOrder, rightOrder, topOrder, bottomOrder } from './stores/paletteOr
 import { useTranslation } from '../i18n/useTranslation.js';
 import { isTauri } from '../core/platform.js';
 import { meldLegeStart, WEB_SESSIE_SLEUTEL } from '../core/sessie-herstel.js';
-import { lazy, createMemo, For, ErrorBoundary, Show, createEffect, onCleanup } from 'solid-js';
+import { lazy, onMount, createMemo, For, ErrorBoundary, Show, createEffect, onCleanup } from 'solid-js';
 import { state, getActiveDocument } from '../core/state.js';
 import { contentViewFilter } from '../pdf/content-view.js';
 import { pasUiSchaalToe, haalUiSchaalWeg } from '../core/ui-scale.js';
@@ -83,6 +84,8 @@ function DesktopApp() {
   onCleanup(() => haalUiSchaalWeg());
   const { t } = useTranslation('common');
   const extPalettes = () => getRegisteredPalettes();
+  let icerikEl;
+  onMount(() => darPencereBaslat(icerikEl));
 
   return (
     <>
@@ -97,7 +100,7 @@ function DesktopApp() {
       <NotificationBar />
       <DocumentTabs />
 
-      <div class="content">
+      <div class="content" ref={icerikEl}>
         <LeftPanel />
         <ElementVisibilityPanel />
         <AnnotationLayersPanel />

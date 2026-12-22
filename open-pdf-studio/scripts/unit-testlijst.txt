@@ -1113,4 +1113,5 @@ js/stippla/acilis.test.mjs
 js/stippla/cumle-duzeni.test.mjs
 js/stippla/sembol-gruplari.test.mjs
 js/stippla/baslik-tasma.test.mjs
+js/stippla/dar-pencere.test.mjs
 js/stippla/dosyayla-acilis.test.mjs

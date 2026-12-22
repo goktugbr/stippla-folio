@@ -91,7 +91,12 @@
       "resources/kaders": "kaders",
       "resources/onderhoeken": "onderhoeken",
       "resources/tessdata": "tessdata",
-      "resources/fonts": "fonts"
+      "resources/fonts": "fonts",
+      "resources/licenses/NOTICE.txt": "licenses/NOTICE.txt",
+      "../../LICENSE.md": "licenses/LICENSE.md",
+      "../../GPL-3.0.txt": "licenses/GPL-3.0.txt",
+      "../../LICENSING.md": "licenses/LICENSING.md",
+      "../node_modules/mupdf/LICENSE": "licenses/AGPL-3.0.txt"
     },
     "externalBin": [
       "binaries/pdfium-worker"

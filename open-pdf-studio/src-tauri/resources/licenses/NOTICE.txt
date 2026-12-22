@@ -1,0 +1,13 @@
+Stippla Folio
+
+Stippla Folio is a modified version of Open PDF Studio
+(https://github.com/OpenAEC-Foundation/open-pdf-studio).
+Licence: GNU LGPL, version 3 or later. See LICENSE.md, and GPL-3.0.txt, which
+the LGPL builds on. There is no warranty.
+
+This program contains MuPDF (npm package "mupdf", unmodified), Copyright
+Artifex Software, Inc. Licence: GNU AGPL, version 3 or later. See AGPL-3.0.txt.
+Source: https://cgit.ghostscript.com/mupdf.git/
+The program as a whole is passed on under terms that respect the AGPL.
+
+LICENSING.md lists all components and their licences.
