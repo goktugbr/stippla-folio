@@ -7,6 +7,7 @@ import { GDT_CATEGORIES } from '../data/gdtSymbolLibrary.js';
 import { matchesLocale, DEFAULT_INDUSTRY, DEFAULT_COUNTRY } from '../data/symbolLocales.js';
 import { state } from '../../core/state.js';
 import { savePreferences } from '../../core/preferences.js';
+import { nlGruplariniKapat } from '../../stippla/sembol-gruplari.js';
 import { registerPaletteDock } from './paletteOrder.js';
 import { removeSteelCatalog } from '../../symbols/steel-catalog-store.js';
 import { removeLineworkCatalog } from '../../symbols/linework-catalog-store.js';
@@ -289,6 +290,7 @@ function saneerOpgeslagenSymbolen() {
 function initSymbolPalette() {
   saneerOpgeslagenSymbolen();
   const prefs = state.preferences;
+  if (nlGruplariniKapat(prefs)) savePreferences();
   if (prefs.symbolPaletteVisible != null) setSymbolPaletteVisibleRaw(prefs.symbolPaletteVisible);
   if (prefs.disabledSymbolGroups) setDisabledGroupsRaw(new Set(prefs.disabledSymbolGroups));
   if (prefs.symbolLibraryIndustry != null) setSelectedIndustryRaw(prefs.symbolLibraryIndustry);

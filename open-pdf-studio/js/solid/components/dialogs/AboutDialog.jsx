@@ -93,6 +93,7 @@ export default function AboutDialog() {
         <div class="bs-about-footer">
           <p class="bs-about-copyright">{t('aboutPanel.copyright')}</p>
           <p class="bs-about-license">{t('aboutPanel.license')}</p>
+          <p class="bs-about-license">{st('f.motor')}</p>
         </div>
       </div>
     </Dialog>

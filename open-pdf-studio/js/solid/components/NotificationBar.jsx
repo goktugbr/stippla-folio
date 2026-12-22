@@ -40,7 +40,7 @@ export default function NotificationBar() {
           <path d="M7.5 5V4h1v1h-1zm0 7V6.5h1V12h-1z" fill="currentColor"/>
         </svg>
         <span>{t('defaultPdfApp.message')}</span>
-        <button class="notification-bar-action" onClick={handleSetDefault}>{t('defaultPdfApp.setAsDefault')}</button>
+        <button class="notification-bar-action stp-ana" onClick={handleSetDefault}>{t('defaultPdfApp.setAsDefault')}</button>
         <button class="notification-bar-action" onClick={handleDontAsk}>{t('defaultPdfApp.dontAskAgain')}</button>
         <button class="notification-bar-close" onClick={handleDismiss} title={t('defaultPdfApp.notNow')}>&times;</button>
       </div>

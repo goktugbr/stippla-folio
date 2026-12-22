@@ -1,4 +1,5 @@
 import { createEffect, createSignal, onMount, onCleanup, Show } from 'solid-js';
+import { Cizgi, CIZIM } from '../../stippla/ikonlar.jsx';
 import { volgPopup } from './ribbon/ribbon-popup.js';
 
 /** Compact quick-access Save with a keyboard-accessible menu of alternatives. */
@@ -44,10 +45,7 @@ export default function SaveSplitButton(props) {
       <button class="quick-access-btn" title={`${props.saveLabel} (Ctrl+S)`}
         aria-label={props.saveLabel} disabled={props.disabled || props.readOnly || props.blocked}
         onClick={props.onSave}>
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12.5 14.5h-9a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1h7.586a1 1 0 0 1 .707.293l1.414 1.414a1 1 0 0 1 .293.707V13.5a1 1 0 0 1-1 1z"/>
-          <path d="M5.5 1.5v3h4v-3"/><rect x="4.5" y="8.5" width="7" height="5"/>
-        </svg>
+        <Cizgi d={CIZIM.kaydet} />
       </button>
       <button class="quick-access-btn quick-save-arrow" ref={arrow}
         title={props.saveLabel} aria-label={props.saveLabel} aria-haspopup="menu"

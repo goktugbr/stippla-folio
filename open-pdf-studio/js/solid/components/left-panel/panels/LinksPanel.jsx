@@ -1,3 +1,4 @@
+import { AcKapaOk } from '../../../../stippla/ikonlar.jsx';
 import { For, Show, createSignal } from 'solid-js';
 import { activeTab } from '../../../stores/leftPanelStore.js';
 import { groups, countText, emptyMessage, selectedIndex, toolbarDisabled } from '../../../stores/panels/linksStore.js';
@@ -83,7 +84,7 @@ function LinkPageGroup(props) {
         class="links-page-header"
         onClick={() => setCollapsed(!collapsed())}
       >
-        <span class="collapse-arrow">{collapsed() ? '\u25B6' : '\u25BC'}</span>
+        <AcKapaOk kapali={collapsed()} />
         <span>{tCommon('page')} {props.group.pageNum}</span>
       </div>
       <div class={`links-page-items${collapsed() ? ' collapsed' : ''}`}>

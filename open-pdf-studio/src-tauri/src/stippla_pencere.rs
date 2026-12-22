@@ -43,8 +43,9 @@ pub fn sistem_koyu() -> bool {
     false
 }
 
+/// Cloak (or uncloak) a window: shown for Windows, invisible for the user.
 #[cfg(windows)]
-fn gizle(pencere: &tauri::WebviewWindow, gizli: bool) {
+pub fn gizle<R: tauri::Runtime>(pencere: &tauri::Window<R>, gizli: bool) {
     use windows_sys::Win32::Graphics::Dwm::{DwmSetWindowAttribute, DWMWA_CLOAK};
     if let Ok(hwnd) = pencere.hwnd() {
         let deger: i32 = gizli.into();
@@ -54,13 +55,16 @@ fn gizle(pencere: &tauri::WebviewWindow, gizli: bool) {
     }
 }
 
+#[cfg(not(windows))]
+pub fn gizle<R: tauri::Runtime>(_pencere: &tauri::Window<R>, _gizli: bool) {}
+
 /// `window.show()`, without an empty first frame.
 #[cfg(desktop)]
 pub fn goster(pencere: &tauri::WebviewWindow) -> tauri::Result<()> {
     #[cfg(windows)]
     {
-        gizle(pencere, true);
-        let kopya = pencere.clone();
+        let kopya = pencere.as_ref().window();
+        gizle(&kopya, true);
         std::thread::spawn(move || {
             std::thread::sleep(std::time::Duration::from_millis(1600));
             gizle(&kopya, false);
@@ -68,17 +72,45 @@ pub fn goster(pencere: &tauri::WebviewWindow) -> tauri::Result<()> {
     }
     let sonuc = pencere.show();
     #[cfg(windows)]
-    if sonuc.is_err() {
-        gizle(pencere, false);
+    {
+        if sonuc.is_err() {
+            gizle(&pencere.as_ref().window(), false);
+        }
+        if pencere.is_maximized().unwrap_or(false) {
+            yeri_bildir(pencere);
+        }
     }
     sonuc
+}
+
+/// Report the place of a maximised window once more. The window-state plugin
+/// learns it only from move events, and stippla_yerlesim moves the window before
+/// that plugin listens; without this it would save the old monitor on close.
+#[cfg(windows)]
+fn yeri_bildir(pencere: &tauri::WebviewWindow) {
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        SendMessageW, SWP_NOACTIVATE, SWP_NOSIZE, SWP_NOZORDER, WINDOWPOS, WM_WINDOWPOSCHANGED,
+    };
+    let (Ok(hwnd), Ok(yer)) = (pencere.hwnd(), pencere.outer_position()) else { return };
+    let bilgi = WINDOWPOS {
+        hwnd: hwnd.0,
+        hwndInsertAfter: std::ptr::null_mut(),
+        x: yer.x,
+        y: yer.y,
+        cx: 0,
+        cy: 0,
+        flags: SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE,
+    };
+    unsafe {
+        SendMessageW(hwnd.0, WM_WINDOWPOSCHANGED, 0, (&bilgi as *const WINDOWPOS) as isize);
+    }
 }
 
 /// The first frames are painted: make the window visible.
 #[tauri::command]
 pub fn stippla_ilk_kare(window: tauri::WebviewWindow) {
     #[cfg(windows)]
-    gizle(&window, false);
+    gizle(&window.as_ref().window(), false);
     #[cfg(not(windows))]
     let _ = window;
 }

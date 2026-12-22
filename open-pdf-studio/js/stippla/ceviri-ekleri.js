@@ -2,6 +2,8 @@
 // görünen metinler. Upstream JSON'ları değişmesin diye yükleme sırasında
 // eklenir (i18n/config.js); upstream kendi çevirisini verdiğinde o kazanır.
 
+import { cumleDuzeniAgaci } from './cumle-duzeni.js';
+
 const EKLER = {
   en: { ribbon: { measure: { schedule: 'Quantities' } } },
   tr: {
@@ -57,5 +59,6 @@ function birlestir(asil, ek) {
 /** Bir dilin bir ad alanına Stippla'nın eklerini katar. */
 export function stipplaCeviri(dil, adAlani, veri) {
   const ek = EKLER[dil]?.[adAlani];
-  return ek ? birlestir(veri, ek) : veri;
+  const sonuc = ek ? birlestir(veri, ek) : veri;
+  return dil === 'en' ? cumleDuzeniAgaci(sonuc) : sonuc;
 }

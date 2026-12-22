@@ -32,3 +32,17 @@ test('zemin temaya göre gönderilir', () => {
   pencereZemini(true, s.host); pencereZemini(false, s.host);
   assert.deepEqual(s.olay, ['stippla_zemin:true', 'stippla_zemin:false']);
 });
+test('içerik, yazı tipi ve logo hazır olmadan pencere açılmaz', async () => {
+  const s = sahne(true);
+  let yukseklik = 0; let kare = 0;
+  s.host.requestAnimationFrame = (f) => { if (++kare === 3) yukseklik = 600; queueMicrotask(f); };
+  s.host.document = {
+    fonts: { get ready() { s.olay.push('yazi'); return Promise.resolve(); } },
+    querySelector: () => ({ getBoundingClientRect: () => ({ height: yukseklik }) }),
+    querySelectorAll: () => [{ decode: async () => { s.olay.push('logo'); } }],
+  };
+  s.host.performance = { mark() {}, getEntriesByName: () => (kare > 5 ? [{}] : []) };
+  await ilkKareHazir(s);
+  assert.deepEqual(s.olay, ['yazi', 'logo', 'stippla_ilk_kare']);
+  assert.ok(kare >= 8);
+});

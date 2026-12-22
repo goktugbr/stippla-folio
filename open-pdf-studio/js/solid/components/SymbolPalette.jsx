@@ -663,9 +663,9 @@ export function SymbolSettingsDialog() {
                       <span class="sp-settings-group-badge">{t('symbolPalette.online')}</span>
                     </Show>
                     <Show when={!cat.builtin}>
-                      <button class="sp-settings-btn-add" style={{ height: '20px', 'font-size': '9px', padding: '0 6px' }}
+                      <button class="sp-settings-btn-add" style={{ height: '20px', 'font-size': '11px', padding: '0 6px' }}
                         onClick={() => handleUploadClick(cat.id)}>{t('symbolPalette.addSymbol')}</button>
-                      <button class="sp-settings-btn-add" style={{ height: '20px', 'font-size': '9px', padding: '0 6px' }}
+                      <button class="sp-settings-btn-add" style={{ height: '20px', 'font-size': '11px', padding: '0 6px' }}
                         onClick={() => handleExportGroup(cat)}>{t('symbolPalette.export')}</button>
                       <button class="sp-settings-btn-remove" onClick={() => removeCustomGroup(cat.id)}>{t('symbolPalette.remove')}</button>
                     </Show>
@@ -677,7 +677,7 @@ export function SymbolSettingsDialog() {
                       )}
                     </For>
                     <Show when={cat.symbols.length === 0}>
-                      <span style={{ 'font-size': '10px', color: '#999' }}>{t('symbolPalette.noSymbolsYet')}</span>
+                      <span style={{ 'font-size': '11px', color: '#999' }}>{t('symbolPalette.noSymbolsYet')}</span>
                     </Show>
                   </div>
                 </div>

@@ -1,3 +1,4 @@
+import { st } from '../../../../stippla/metinler.js';
 import { For, Show, onMount, onCleanup, createSignal, createEffect, on } from 'solid-js';
 import {
   pageCount, selectAllPages, clearPageSelection, getSelectedPagesArray, formatPageRangeString, setContainerRef,
@@ -257,7 +258,7 @@ export default function ThumbnailsPanel() {
       </div>
       <Show when={maxColumns() > 1}>
         <label class="thumbnail-columns-control" title={t('leftPanel.thumbnailColumns')}>
-          <span>{t('leftPanel.thumbnailColumns')}</span>
+          <span>{st('f.sutun')}</span>
           <input id="thumbnail-columns" type="range" min="1" max={maxColumns()} step="1" ref={el => { sliderEl = el; }}
             value={columns()} aria-label={t('leftPanel.thumbnailColumns')}
             onInput={e => chooseColumns(Number(e.currentTarget.value))} />
@@ -291,7 +292,6 @@ export default function ThumbnailsPanel() {
             'align-items': 'center',
             'justify-content': 'center',
             'min-height': '80px',
-            border: '1px dashed var(--theme-border, #999)',
             color: 'var(--theme-text, #666)',
             'font-size': '28px',
             cursor: 'pointer',

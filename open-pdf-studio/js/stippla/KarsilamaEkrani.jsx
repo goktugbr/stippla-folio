@@ -13,6 +13,7 @@ import './stippla.css';
 import './stippla-tema.css';
 import './stippla-modern.css';
 import logo from './folio-logo.png?inline';
+import { CIZIM } from './ikonlar.jsx';
 import { GORUNUMLER, gecerliGorunum, gorunumAyarla } from './gorunum.js';
 
 const [gizli, setGizli] = createSignal(false);
@@ -30,7 +31,7 @@ const IKON = {
   araclar: ['M4.5 3h4A1.5 1.5 0 0110 4.5v4A1.5 1.5 0 018.5 10h-4A1.5 1.5 0 013 8.5v-4A1.5 1.5 0 014.5 3z', 'M15.5 3h4A1.5 1.5 0 0121 4.5v4a1.5 1.5 0 01-1.5 1.5h-4A1.5 1.5 0 0114 8.5v-4A1.5 1.5 0 0115.5 3z', 'M4.5 14h4a1.5 1.5 0 011.5 1.5v4A1.5 1.5 0 018.5 21h-4A1.5 1.5 0 013 19.5v-4A1.5 1.5 0 014.5 14z', 'M15.5 14h4a1.5 1.5 0 011.5 1.5v4a1.5 1.5 0 01-1.5 1.5h-4a1.5 1.5 0 01-1.5-1.5v-4a1.5 1.5 0 011.5-1.5z'].join(' '),
   belge: 'M6 3h8l4 4v14H6z M14 3v4h4',
   pin: 'M9 3h6l-1 6 3 3H7l3-3z M12 12v9',
-  ayar: 'M12 9a3 3 0 100 6 3 3 0 000-6z M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 010-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 014 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z',
+  ayar: CIZIM.ayar,
   bilgi: 'M12 3a9 9 0 100 18 9 9 0 000-18z M12 11v5 M12 7.5v.5',
   kapat: 'M6 6l12 12 M18 6L6 18',
   ev: 'M4 11l8-7 8 7 M6 9.5V20h12V9.5',
@@ -133,7 +134,6 @@ export default function KarsilamaEkrani() {
     { ad: 'k.birlestir', ikon: IKON.birlestir, is: () => openDialog('merge-pdfs', { files: [], combineNew: true }) },
     { ad: 'k.tara', ikon: IKON.tara, is: () => openDialog('scan', {}) },
     { ad: 'k.karsilastir', ikon: IKON.karsilastir, is: () => openDialog('compare', {}) },
-    { ad: 'k.araclar', ikon: IKON.araclar, is: () => openDialog(TA_PENCERE, {}) },
   ];
 
   const tamZaman = (ms) => (ms ? new Date(ms).toLocaleString(language()) : '');

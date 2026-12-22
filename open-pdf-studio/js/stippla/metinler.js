@@ -142,6 +142,8 @@ const METINLER = {
     'f.raster': 'Raster PDF',
     'f.eposta': 'E-posta',
     'f.hazir': 'Hazır',
+    'f.sutun': 'Sütun',
+    'f.motor': 'Sayfa çizimi: PDFium',
     'f.geriBildirim': 'OpenAEC\'ye geri bildirim gönder (Open PDF Studio)',
   },
   en: {
@@ -282,6 +284,8 @@ const METINLER = {
     'f.raster': 'Raster PDF',
     'f.eposta': 'E-mail',
     'f.hazir': 'Ready',
+    'f.sutun': 'Columns',
+    'f.motor': 'Page rendering: PDFium',
     'f.geriBildirim': 'Send feedback to OpenAEC (Open PDF Studio)',
   },
   de: {
@@ -422,6 +426,8 @@ const METINLER = {
     'f.raster': 'Raster-PDF',
     'f.eposta': 'E-Mail',
     'f.hazir': 'Bereit',
+    'f.sutun': 'Spalten',
+    'f.motor': 'Seitendarstellung: PDFium',
     'f.geriBildirim': 'Feedback an OpenAEC senden (Open PDF Studio)',
   },
 };

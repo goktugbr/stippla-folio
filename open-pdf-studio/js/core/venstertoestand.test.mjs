@@ -74,7 +74,7 @@ test('Rust: alleen de eerste, zichtbare instantie bewaart en herstelt', () => {
   assert.match(ervoor, /if !tweede_instantie && !headless::actief\(\) \{/);
   // Het herstellen eerst: het terugzetten in beeld kijkt naar de herstelde plek.
   const erna = code.slice(plek, plek + 300);
-  assert.match(erna, /herstel_plugin\(&identifier\)\)\s*\.plugin\(venstertoestand::bewaak_plugin\(\)\)/);
+  assert.match(erna, /herstel_plugin\(&identifier\)\)\s*\.plugin\(stippla_yerlesim::yerlestir_plugin\(true\)\)\s*\.plugin\(venstertoestand::bewaak_plugin\(\)\)/);
   // De plugin wordt nergens anders in lib.rs opgebouwd.
   assert.doesNotMatch(code, /tauri_plugin_window_state::/);
   // De identifier voor gegevenspaden, niet de sleutel van een draagbare map.

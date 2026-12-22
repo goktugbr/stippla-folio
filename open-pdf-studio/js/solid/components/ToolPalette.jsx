@@ -256,8 +256,8 @@ function ToolList() {
 }
 
 // Height needed for all tools in a single column
-const SINGLE_COL_HEIGHT_SMALL = 702;  // 22 btns × 30px + 6 seps × 7px
-const SINGLE_COL_HEIGHT_LARGE = 1010; // 22 btns × 44px + 6 seps × 7px
+const SINGLE_COL_HEIGHT_SMALL = 923;  // 23 btns × 38px + 7 seps × 7px
+const SINGLE_COL_HEIGHT_LARGE = 1153; // 23 btns × 48px + 7 seps × 7px
 
 // Docked strip — sits in the flex layout
 export function DockedToolPalette(props) {

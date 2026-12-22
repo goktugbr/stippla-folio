@@ -15,8 +15,12 @@ const [fout, setFout] = createSignal(null);
 
 export { account, fase, fout };
 
+const STIPPLA_HESAPSIZ = true;
+
 /** Does this build have the account button? */
 export function heeftAccount() {
+  // Stippla: Folio needs no account; no sign-in anywhere in the interface.
+  if (STIPPLA_HESAPSIZ) return false;
   return toontAccount({ inTauri: isTauri(), mobiel: isMobile(), gehost: isGehost() });
 }
 

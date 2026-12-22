@@ -3,6 +3,7 @@ import { collapsedSections, toggleSection } from '../../stores/propertiesStore.j
 import {
   SectieContext, sleepSectie, dropDoel, beginSlepen, zetDropDoel, stopSlepen, verschuifSectie,
 } from '../../stores/sectieVolgordeStore.js';
+import { AcKapaOk } from '../../../stippla/ikonlar.jsx';
 import { useTranslation } from '../../../i18n/useTranslation.js';
 
 // Pas na deze afstand (px) is een ingedrukte kop een sleepbeweging; een
@@ -124,7 +125,7 @@ export default function CollapsibleSection(props) {
         onPointerDown={onPointerDown}
         onClick={onClick}
         onKeyDown={onKeyDown}>
-        {props.title} <span class="collapse-arrow">&#9660;</span>
+        {props.title} <AcKapaOk kapali={isCollapsed()} />
       </div>
       <div class="property-section-content">
         {props.children}

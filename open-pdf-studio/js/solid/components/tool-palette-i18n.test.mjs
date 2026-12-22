@@ -17,6 +17,8 @@ const lees = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8').replace
 const LOCALES = new URL('../../i18n/locales/', import.meta.url);
 const ribbon = (taal) => JSON.parse(fs.readFileSync(new URL(`${taal}/ribbon.json`, LOCALES), 'utf8'));
 
+import { stipplaCeviri } from '../../stippla/ceviri-ekleri.js';
+
 // Run the real startup module (as initial-language.test.mjs does): Vite's glob
 // and the stored preference come from the harness, locale JSON is real.
 async function start(t, browser, stored) {
@@ -41,8 +43,8 @@ async function start(t, browser, stored) {
     .replace(/export /g, '');
   const instance = i18next.createInstance();
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-  const loadLocale = await new AsyncFunction('i18next', 'LanguageDetector', 'leesOpslag', 'modules', 'regionalImporters', 'initialLanguage', 'supportedLanguage',
-    `${source}\nreturn loadLocale;`)(instance, LanguageDetector, () => stored, modules, regionalImporters, initialLanguage, supportedLanguage);
+  const loadLocale = await new AsyncFunction('i18next', 'LanguageDetector', 'leesOpslag', 'modules', 'regionalImporters', 'initialLanguage', 'supportedLanguage', 'stipplaCeviri',
+    `${source}\nreturn loadLocale;`)(instance, LanguageDetector, () => stored, modules, regionalImporters, initialLanguage, supportedLanguage, stipplaCeviri);
   // What applyPreferences() does through changeLanguage(): load, then switch.
   const kies = async (taal) => { await loadLocale(taal); await instance.changeLanguage(taal); };
   return { instance, kies };
@@ -53,15 +55,17 @@ const deuren = { id: 'nen1414-td', name: 'NL NEN 1414 — Deuren', builtin: true
 test('German system locale, English preference: palette texts are English', async (t) => {
   const { instance, kies } = await start(t, { languages: ['de-DE', 'de'], language: 'de-DE' });
   const tr = (k, o) => instance.t(k, { ns: 'ribbon', ...o });
-  assert.equal(instance.language, 'de');
+  // Stippla starts in English, whatever the system language is.
+  assert.equal(instance.language, 'en');
+  await kies('de');
   assert.equal(tr('view.toolPaletteLabel'), 'Werkzeugpalette');
   assert.equal(categoryLabel(tr, deuren), 'NL NEN 1414 — Türen');
 
   await kies('en');
-  assert.equal(tr('view.toolPaletteLabel'), 'Tool Palette');
+  assert.equal(tr('view.toolPaletteLabel'), 'Tool palette');
   assert.equal(tr('symbolPalette.search'), 'Search symbols...');
-  assert.equal(tr('symbolPalette.settingsTitle'), 'Symbol Library Settings');
-  assert.equal(tr('palette.smallIcons'), 'Small Icons');
+  assert.equal(tr('symbolPalette.settingsTitle'), 'Symbol library settings');
+  assert.equal(tr('palette.smallIcons'), 'Small icons');
   assert.equal(categoryLabel(tr, deuren), 'NL NEN 1414 — Doors');
   assert.equal(tr('symbolPalette.downloading', { current: 2, total: 5, label: 'x' }), 'Downloading 2/5: x');
 

@@ -99,6 +99,8 @@ pub mod startup_diagnostics;
 mod startup_visibility;
 mod startup_window;
 mod stippla_pencere;
+#[cfg(desktop)]
+mod stippla_yerlesim;
 // Het hoofdvenster in code, zodat het window.open() kan beantwoorden (#1331).
 #[cfg(desktop)]
 mod hoofdvenster;
@@ -3627,9 +3629,14 @@ pub fn run(opts: StartupOpts) {
     #[cfg(desktop)]
     if !tweede_instantie && !headless::actief() {
         let identifier = draagbaar::basis_identifier(&context.config().identifier);
+        // Stippla: hidden before the state is restored, and on the right monitor after it.
         builder = builder
+            .plugin(stippla_yerlesim::gizle_plugin())
             .plugin(venstertoestand::herstel_plugin(&identifier))
+            .plugin(stippla_yerlesim::yerlestir_plugin(true))
             .plugin(venstertoestand::bewaak_plugin());
+    } else if !headless::actief() {
+        builder = builder.plugin(stippla_yerlesim::yerlestir_plugin(false));
     }
 
     builder
