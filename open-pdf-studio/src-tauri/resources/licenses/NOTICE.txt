@@ -10,4 +10,7 @@ Artifex Software, Inc. Licence: GNU AGPL, version 3 or later. See AGPL-3.0.txt.
 Source: https://cgit.ghostscript.com/mupdf.git/
 The program as a whole is passed on under terms that respect the AGPL.
 
+This program contains the Liberation Sans fonts, version 2.1.5. Licence: SIL
+Open Font License, version 1.1. See OFL-1.1-Liberation.txt.
+
 LICENSING.md lists all components and their licences.

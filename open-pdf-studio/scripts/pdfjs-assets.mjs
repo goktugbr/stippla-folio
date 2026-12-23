@@ -13,6 +13,11 @@ export function viewerResten(namen) {
   return namen.filter((n) => !PDFJS_MAPPEN.includes(n));
 }
 
+// Stippla: pdfjs-dist levert Liberation 1.07 mee (GPLv2 met extra voorwaarden).
+// De app levert Liberation 2.1.5 (SIL OFL 1.1) uit public/ mee; die bestanden
+// gaan altijd voor op de kopie uit node_modules.
+export const EIGEN_FONT = /^(LiberationSans-.*\.ttf|LICENSE_LIBERATION)$/;
+
 // Worker, CMaps, fonts and decoders must come from the same installed release.
 // De app vraagt ze op onder <basis>pdfjs/web/… (js/core/basis-url.js), dus
 // luistert de dev-server ook onder de basis: `vite --base=/x/` werkt zo ook.
@@ -32,6 +37,7 @@ export function pdfjsAssets() {
         for (const folder of folders) {
           const prefix = `${base}pdfjs/web/${folder}/`;
           if (req.url?.startsWith(prefix)) {
+            if (folder === 'standard_fonts' && EIGEN_FONT.test(req.url.slice(prefix.length).split('?')[0])) break;
             req.url = `${base}node_modules/pdfjs-dist/${folder}/${req.url.slice(prefix.length)}`;
             break;
           }
@@ -44,6 +50,10 @@ export function pdfjsAssets() {
         const to = resolve(outDir, 'pdfjs/web', folder);
         mkdirSync(to, { recursive: true });
         cpSync(resolve(root, 'node_modules/pdfjs-dist', folder), to, { recursive: true });
+      }
+      const eigen = resolve(root, 'public/pdfjs/web/standard_fonts');
+      for (const naam of readdirSync(eigen).filter((n) => EIGEN_FONT.test(n))) {
+        cpSync(resolve(eigen, naam), resolve(outDir, 'pdfjs/web/standard_fonts', naam));
       }
       if (gast) {
         const web = resolve(outDir, 'pdfjs/web');

@@ -79,6 +79,7 @@ What the LGPL means in practice:
 | libjpeg-turbo (`turbojpeg`) | BSD-3-Clause, IJG, Zlib | JPEG decoding |
 | `acadrust` and the CSS parser crates | MPL-2.0 | DXF/DWG export; MPL is file-level copyleft and allows combination with the LGPL |
 | Noto fonts and Inter | OFL-1.1 | text in other scripts, CJK OCR text layer |
+| Liberation Sans 2.1.5 | OFL-1.1 | replacement for Helvetica and Arial; used instead of the 1.07 fonts in `pdfjs-dist` |
 | Microsoft WebView2 loader (Windows) | Microsoft redistributable | the web view of the desktop shell |
 | Tauri and its plugins | MIT OR Apache-2.0 | desktop shell |
 
