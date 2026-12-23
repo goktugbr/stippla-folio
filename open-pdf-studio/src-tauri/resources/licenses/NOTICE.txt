@@ -13,4 +13,12 @@ The program as a whole is passed on under terms that respect the AGPL.
 This program contains the Liberation Sans fonts, version 2.1.5. Licence: SIL
 Open Font License, version 1.1. See OFL-1.1-Liberation.txt.
 
+Icons, full licence texts in ICONS-NOTICE.txt:
+- Feather Icons (MIT) - settings icon (adapted).
+  Copyright (c) 2013-2023 Cole Bemis
+- Lucide (ISC) - a few basic icons follow it.
+  Copyright (c) Lucide Icons and Contributors
+- Tabler Icons (MIT) - a few basic icons follow it.
+  Copyright (c) 2020-2026 Paweł Kuna
+
 LICENSING.md lists all components and their licences.

@@ -38,3 +38,6 @@
 # AUR-pakketbestanden: makepkg en de AUR verwachten LF.
 packaging/aur/PKGBUILD   text eol=lf
 packaging/aur/.SRCINFO   text eol=lf
+
+# Stippla: ikon bildirimi bayt bayt ayni kalmali (ortak SHA-256)
+open-pdf-studio/src-tauri/resources/licenses/ICONS-NOTICE.txt -text

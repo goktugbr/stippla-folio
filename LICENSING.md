@@ -80,6 +80,9 @@ What the LGPL means in practice:
 | `acadrust` and the CSS parser crates | MPL-2.0 | DXF/DWG export; MPL is file-level copyleft and allows combination with the LGPL |
 | Noto fonts and Inter | OFL-1.1 | text in other scripts, CJK OCR text layer |
 | Liberation Sans 2.1.5 | OFL-1.1 | replacement for Helvetica and Arial; used instead of the 1.07 fonts in `pdfjs-dist` |
+| Feather Icons | MIT | settings icon (adapted); Copyright (c) 2013-2023 Cole Bemis; see `licenses\ICONS-NOTICE.txt` |
+| Lucide | ISC | a few basic icons follow it; Copyright (c) Lucide Icons and Contributors; see `licenses\ICONS-NOTICE.txt` |
+| Tabler Icons | MIT | a few basic icons follow it; Copyright (c) 2020-2026 Paweł Kuna; see `licenses\ICONS-NOTICE.txt` |
 | Microsoft WebView2 loader (Windows) | Microsoft redistributable | the web view of the desktop shell |
 | Tauri and its plugins | MIT OR Apache-2.0 | desktop shell |
 
