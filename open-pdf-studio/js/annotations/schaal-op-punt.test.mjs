@@ -212,6 +212,8 @@ test("a page number that is NaN matches nothing, like a strict comparison", () =
 test("the document scale, the PDF viewports and the scale annotations are all a scale source", () => {
   assert.equal(documentHeeftSchaal({ measureScale: { pixelsPerUnit: PPU(100), unit: "mm", method: "scale-ratio" } }), true);
   assert.equal(documentHeeftSchaal({ pdfViewports: { 2: [detail] } }), true, "ook een viewport op een andere pagina");
+  assert.equal(documentHeeftSchaal({ pageScales: { 1: { scaleRatio: "1:100", unit: "mm" } } }), true, "paginaschaal telt (Stippla: maatlijn zei geen schaal)");
+  assert.equal(documentHeeftSchaal({ pageScales: { 1: { scaleRatio: "" } } }), false);
   for (const type of ["scaleRegion", "scaleBar", "viewport"]) {
     assert.equal(documentHeeftSchaal({ annotations: [{ type: "box" }, { type, page: 3 }] }), true, type);
   }

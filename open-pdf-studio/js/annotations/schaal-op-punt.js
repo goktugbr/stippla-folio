@@ -165,6 +165,11 @@ export function schaalOpPunt(doc, pageNum, x, y) {
 export function documentHeeftSchaal(doc) {
   if (!doc) return false;
   if (doc.measureScale && doc.measureScale.pixelsPerUnit > 0) return true;
+  // Paginaschaal (pagina-schalen.js, statusbalk/miniaturen) telt ook: zonder
+  // deze regel meldde de maatlijn "geen schaal" terwijl het vlak hem wel gebruikte.
+  if (doc.pageScales && Object.values(doc.pageScales).some((p) => p && Number((String(p.scaleRatio || '').match(/1\s*[:/]\s*(\d+(?:\.\d+)?)/) || [])[1]) > 0)) {
+    return true;
+  }
   if (doc.pdfViewports && Object.values(doc.pdfViewports).some((lijst) => Array.isArray(lijst) && lijst.length > 0)) {
     return true;
   }
