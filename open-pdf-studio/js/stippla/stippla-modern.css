@@ -87,7 +87,8 @@ html[data-theme="dark"], html[data-theme="light"] { --page-area-bg: var(--stp-ca
   .thumbnail-add-page { background: var(--stp-surface); border: 0; }
   .thumbnail-add-page:hover { background: var(--stp-control); }
   .left-panel-header { padding: 4px 8px 4px 12px; min-height: 40px; box-sizing: border-box; gap: 8px; }
-  .left-panel-header > span:first-child { font-size: 13px; flex: 1 1 0; min-width: 0; }
+  /* Smal paneel: de titel kort in en loopt niet onder de knoppen (Paginalabels). */
+  .left-panel-header > span:first-child { font-size: 13px; flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .left-panel-header .bookmarks-search { height: 32px; margin: 0; padding: 0 10px; max-width: none; border: 0; border-radius: 9px; background: var(--stp-surface); color: var(--stp-text); font-size: 13px; }
   .left-panel-header:has(> .bookmarks-search) { flex-wrap: wrap; row-gap: 4px; padding-bottom: 6px; }
   .left-panel-header > .bookmarks-search { order: 9; flex: 1 0 100%; }
