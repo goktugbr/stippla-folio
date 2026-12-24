@@ -1,3 +1,15 @@
+# Stippla Folio
+
+Stippla Folio is a free, open source PDF editor for Windows. It is a modified version (fork) of [Open PDF Studio](https://github.com/OpenAEC-Foundation/open-pdf-studio) by the OpenAEC Foundation, and it is not made or supported by them. Licence: LGPL-3.0-or-later; see [LICENSING.md](LICENSING.md) for the parts under other licences.
+
+## Install
+
+You install Stippla Folio from **Stippla Studio**, the free app that holds all Stippla apps. Download Stippla Studio from [stippla.com](https://stippla.com) and choose Folio there.
+
+Everything below this line is the original Open PDF Studio page. Its download links, browser version and support links belong to that project, not to Stippla Folio.
+
+---
+
 **English** · [Nederlands](README.nl.md)
 
 <div align="center">
