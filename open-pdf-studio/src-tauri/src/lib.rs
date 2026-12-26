@@ -3637,7 +3637,9 @@ pub fn run(opts: StartupOpts) {
             .plugin(stippla_yerlesim::yerlestir_plugin(true))
             .plugin(venstertoestand::bewaak_plugin());
     } else if !headless::actief() {
-        builder = builder.plugin(stippla_yerlesim::yerlestir_plugin(false));
+        builder = builder
+            .plugin(stippla_yerlesim::yerlestir_plugin(false))
+            .plugin(venstertoestand::pas_plugin());
     }
 
     builder

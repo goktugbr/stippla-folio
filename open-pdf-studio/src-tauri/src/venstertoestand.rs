@@ -25,8 +25,9 @@
 //!   in die map, bij de andere app-data. De plugin kent alleen de configmap
 //!   van de gebruiker; in de draagbare modus hing die bovendien van het pad
 //!   van de map af, zodat de stand verloren ging als dat pad veranderde;
-//! * een venster dat na het herstellen niet meer te pakken is (monitor
-//!   losgekoppeld, andere resolutie) schuift terug in beeld.
+//! * een venster dat na het herstellen niet helemaal in beeld staat (monitor
+//!   losgekoppeld, andere resolutie, klein scherm) schuift terug in beeld en
+//!   krimpt zo nodig tot het werkgebied.
 //!
 //! Alleen de eerste, zichtbare instantie registreert deze plugins (lib.rs):
 //! een losgemaakt tabblad is een tweede instantie met een eigen "main", en
@@ -35,7 +36,7 @@
 
 mod regels;
 
-use regels::{terug_in_beeld, Rechthoek, BESTANDSNAAM, BEWAAR_WACHTTIJD_MS};
+use regels::{beste_monitor, passend_minimum, terug_in_beeld, Rechthoek, BESTANDSNAAM, BEWAAR_WACHTTIJD_MS};
 
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -155,23 +156,49 @@ fn werkgebieden<R: Runtime>(venster: &Window<R>) -> tauri::Result<Vec<Rechthoek>
         .collect())
 }
 
-/// Schuif een venster dat na het herstellen niet meer te pakken is terug in
-/// beeld. Een gemaximaliseerd venster staat altijd op een monitor.
+/// Stippla: het minimum uit de configuratie (logisch) mag niet groter zijn
+/// dan het werkgebied van de monitor waar het venster komt (theme.md,
+/// "Window size on small screens"). Eerst verlagen, anders klemt Windows de
+/// nieuwe maat weer op het oude minimum.
+fn beperk_minimum<R: Runtime>(venster: &Window<R>, monitor: &Rechthoek, rand_b: i32, rand_h: i32) -> tauri::Result<()> {
+    let Some(config) = venster.app_handle().config().app.windows.iter().find(|w| w.label == venster.label()).cloned() else {
+        return Ok(());
+    };
+    let (Some(min_b), Some(min_h)) = (config.min_width, config.min_height) else {
+        return Ok(());
+    };
+    let schaal = venster.scale_factor()?;
+    let (gewenst_b, gewenst_h) = ((min_b * schaal).ceil() as i32 + rand_b, (min_h * schaal).ceil() as i32 + rand_h);
+    let (b, h) = passend_minimum(gewenst_b, gewenst_h, monitor);
+    if (b, h) != (gewenst_b, gewenst_h) {
+        venster.set_min_size(Some(PhysicalSize::new((b - rand_b).max(1) as u32, (h - rand_h).max(1) as u32)))?;
+    }
+    Ok(())
+}
+
+/// Zet een venster dat na het herstellen (of bij de eerste start) niet
+/// helemaal in beeld staat terug, en niet groter dan de monitor. Een
+/// gemaximaliseerd venster staat altijd op een monitor.
 fn zet_terug_in_beeld<R: Runtime>(venster: &Window<R>) -> tauri::Result<()> {
+    let plek = venster.outer_position()?;
+    let buiten = venster.outer_size()?;
+    let binnen = venster.inner_size()?;
+    let rand_b = buiten.width.saturating_sub(binnen.width) as i32;
+    let rand_h = buiten.height.saturating_sub(binnen.height) as i32;
+    let nu = Rechthoek::new(plek.x, plek.y, buiten.width as i32, buiten.height as i32);
+    let gebieden = werkgebieden(venster)?;
+    let doel = terug_in_beeld(&nu, &gebieden);
+    if let Some(monitor) = beste_monitor(&doel.unwrap_or(nu), &gebieden) {
+        beperk_minimum(venster, &monitor, rand_b, rand_h)?;
+    }
     if venster.is_maximized()? {
         return Ok(());
     }
-    let plek = venster.outer_position()?;
-    let buiten = venster.outer_size()?;
-    let nu = Rechthoek::new(plek.x, plek.y, buiten.width as i32, buiten.height as i32);
-    let Some(doel) = terug_in_beeld(&nu, &werkgebieden(venster)?) else {
+    let Some(doel) = doel else {
         return Ok(());
     };
     if doel.breedte != nu.breedte || doel.hoogte != nu.hoogte {
         // `set_size` zet de binnenmaat; de rand eraf.
-        let binnen = venster.inner_size()?;
-        let rand_b = buiten.width.saturating_sub(binnen.width) as i32;
-        let rand_h = buiten.height.saturating_sub(binnen.height) as i32;
         venster.set_size(PhysicalSize::new(
             (doel.breedte - rand_b).max(1) as u32,
             (doel.hoogte - rand_h).max(1) as u32,
@@ -179,7 +206,7 @@ fn zet_terug_in_beeld<R: Runtime>(venster: &Window<R>) -> tauri::Result<()> {
     }
     venster.set_position(PhysicalPosition::new(doel.x, doel.y))?;
     log::info!(
-        "[window-state] window '{}' was out of reach at {},{}; moved to {},{}",
+        "[window-state] window '{}' was not fully on screen at {},{}; moved to {},{}",
         venster.label(),
         nu.x,
         nu.y,
@@ -187,6 +214,22 @@ fn zet_terug_in_beeld<R: Runtime>(venster: &Window<R>) -> tauri::Result<()> {
         doel.y
     );
     Ok(())
+}
+
+/// Stippla: alleen het passen op het scherm, zonder iets te bewaren. Voor een
+/// losgemaakt tabblad (tweede instantie), dat `bewaak_plugin` niet heeft.
+/// Registreren NA `stippla_yerlesim::yerlestir_plugin`.
+pub fn pas_plugin<R: Runtime>() -> TauriPlugin<R> {
+    PluginBuilder::new("stippla-venster-past")
+        .on_window_ready(|venster| {
+            if venster.label() != "main" {
+                return;
+            }
+            if let Err(e) = zet_terug_in_beeld(&venster) {
+                log::debug!("[window-state] on-screen check for '{}' failed: {e}", venster.label());
+            }
+        })
+        .build()
 }
 
 /// De plugin die de stand bewaart zodra die verandert en een onbereikbaar

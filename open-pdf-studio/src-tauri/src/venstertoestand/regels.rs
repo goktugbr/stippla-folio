@@ -23,6 +23,9 @@ pub const TITELSTROOK: i32 = 40;
 /// kunnen pakken.
 pub const MIN_ZICHTBARE_BREEDTE: i32 = 200;
 pub const MIN_ZICHTBARE_HOOGTE: i32 = 20;
+/// Zoveel pixels mag een venster aan elke kant buiten de monitoren vallen en
+/// toch als "helemaal in beeld" gelden (onzichtbare vensterrand).
+pub const RANDTOLERANTIE: i32 = 8;
 
 /// Rechthoek in fysieke schermpixels (linkerbovenhoek + maat).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -77,7 +80,7 @@ pub fn bereikbaar(venster: &Rechthoek, monitoren: &[Rechthoek]) -> bool {
 
 /// De monitor waar het venster het meest op staat; staat het nergens op, dan
 /// de monitor die het dichtst bij ligt.
-fn beste_monitor(venster: &Rechthoek, monitoren: &[Rechthoek]) -> Option<Rechthoek> {
+pub fn beste_monitor(venster: &Rechthoek, monitoren: &[Rechthoek]) -> Option<Rechthoek> {
     let bruikbaar = || monitoren.iter().copied().filter(|m| m.breedte > 0 && m.hoogte > 0);
     let mut meeste: Option<(i64, Rechthoek)> = None;
     for m in bruikbaar() {
@@ -106,12 +109,49 @@ fn klem(waarde: i64, min: i64, max: i64) -> i32 {
     waarde.min(max).max(min) as i32
 }
 
-/// Waar hoort een venster dat niet meer te pakken is? `None` als het
-/// bereikbaar is (dan blijft het precies staan waar het stond) of als er
-/// geen monitor bekend is. Anders: helemaal binnen de beste monitor, zo dicht
-/// mogelijk bij de oude plek, en niet groter dan die monitor.
+/// Valt het venster helemaal op de monitoren (werkgebieden), op
+/// `RANDTOLERANTIE` na? Een venster verdeeld over twee monitoren telt mee.
+/// Monitoren overlappen elkaar niet, dus de overlappen tellen op.
+pub fn geheel_in_beeld(venster: &Rechthoek, monitoren: &[Rechthoek]) -> bool {
+    let t = RANDTOLERANTIE;
+    let binnen = if venster.breedte > 2 * t && venster.hoogte > 2 * t {
+        Rechthoek::new(
+            venster.x.saturating_add(t),
+            venster.y.saturating_add(t),
+            venster.breedte - 2 * t,
+            venster.hoogte - 2 * t,
+        )
+    } else {
+        *venster
+    };
+    let gedekt: i64 = monitoren
+        .iter()
+        .filter(|m| m.breedte > 0 && m.hoogte > 0)
+        .map(|m| {
+            let (b, h) = binnen.overlap(m);
+            b * h
+        })
+        .sum();
+    gedekt >= binnen.breedte.max(0) as i64 * binnen.hoogte.max(0) as i64
+}
+
+/// Kleinste venstermaat die op dit werkgebied past (Stippla: een kleine
+/// laptop met 125-150 % schaal heeft minder ruimte dan het gewone minimum).
+pub fn passend_minimum(min_breedte: i32, min_hoogte: i32, werkgebied: &Rechthoek) -> (i32, i32) {
+    (
+        min_breedte.min(werkgebied.breedte).max(1),
+        min_hoogte.min(werkgebied.hoogte).max(1),
+    )
+}
+
+/// Waar hoort een venster dat niet helemaal in beeld staat? `None` als het
+/// helemaal op de monitoren valt (dan blijft het precies staan waar het
+/// stond) of als er geen monitor bekend is. Anders: helemaal binnen de beste
+/// monitor, zo dicht mogelijk bij de oude plek, en niet groter dan die
+/// monitor. Stippla: eerst alleen bij een onbereikbaar venster, waardoor een
+/// venster van 1200x800 op een scherm van 1024x768 te groot bleef.
 pub fn terug_in_beeld(venster: &Rechthoek, monitoren: &[Rechthoek]) -> Option<Rechthoek> {
-    if bereikbaar(venster, monitoren) {
+    if geheel_in_beeld(venster, monitoren) {
         return None;
     }
     let doel = beste_monitor(venster, monitoren)?;
@@ -155,10 +195,10 @@ mod tests {
     }
 
     #[test]
-    fn deels_buiten_beeld_met_titelbalk_in_beeld_blijft_staan() {
-        // Onderkant en rechterkant steken uit, de titelbalk is goed te pakken.
+    fn deels_buiten_beeld_schuift_helemaal_in_beeld() {
+        // Onderkant en rechterkant steken uit: het hele venster moet in beeld.
         let v = Rechthoek::new(1000, 600, 1200, 800);
-        assert_eq!(terug_in_beeld(&v, &[HOOFD]), None);
+        assert_eq!(terug_in_beeld(&v, &[HOOFD]), Some(Rechthoek::new(720, 240, 1200, 800)));
         // Een paar pixels over de linkerrand (onzichtbare vensterrand).
         let v = Rechthoek::new(-8, 0, 960, 1040);
         assert_eq!(terug_in_beeld(&v, &[HOOFD]), None);
@@ -202,6 +242,27 @@ mod tests {
         let klein = Rechthoek::new(0, 0, 1366, 728);
         let v = Rechthoek::new(3000, 200, 2400, 1300);
         assert_eq!(terug_in_beeld(&v, &[klein]), Some(Rechthoek::new(0, 0, 1366, 728)));
+    }
+
+    #[test]
+    fn standaardvenster_past_op_kleine_schermen() {
+        // 1200x800 bij 100 %, 125 % en 150 % op de kleine schermen uit
+        // stippla-brand/theme.md (fysieke pixels, taakbalk eraf).
+        for (b, h, schaal) in [(1024, 720, 100), (1366, 708, 125), (1366, 696, 150), (1920, 1008, 150)] {
+            let werk = Rechthoek::new(0, 0, b, h);
+            let v = Rechthoek::new(26, 26, 1200 * schaal / 100, 800 * schaal / 100);
+            let doel = terug_in_beeld(&v, &[werk]).unwrap_or(v);
+            assert!(geheel_in_beeld(&doel, &[werk]), "{b}x{h} @ {schaal}%: {doel:?}");
+            assert!(doel.breedte <= b && doel.hoogte <= h);
+        }
+    }
+
+    #[test]
+    fn minimum_is_nooit_groter_dan_het_werkgebied() {
+        // 1366x768 bij 150 %: 800x600 logisch is 1200x900 fysiek.
+        let werk = Rechthoek::new(0, 0, 1366, 696);
+        assert_eq!(passend_minimum(1200, 900, &werk), (1200, 696));
+        assert_eq!(passend_minimum(800, 600, &HOOFD), (800, 600));
     }
 
     #[test]
