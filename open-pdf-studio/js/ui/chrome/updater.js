@@ -14,6 +14,10 @@ import { isOnbekendeSleutel, versieUitFout, meldOnbekendeSleutel } from './updat
 
 let checking = false;
 
+// Stippla: updates come through Stippla Studio. Folio itself asks nobody, and
+// tauri.conf.json has no update address.
+const STUDIO_GUNCELLER = true;
+
 /**
  * Check for updates with the Tauri updater plugin. Managed mode and a portable
  * copy only show a message (see updateRoute in update-route.js).
@@ -25,6 +29,10 @@ export async function checkForUpdates(silent = true) {
   // controle en geen updatevenster; wie zelf zoekt, krijgt dat te horen.
   if (!(await magMelden('update-controle'))) {
     if (!silent) await showUpdatesManagedMessage();
+    return;
+  }
+  if (STUDIO_GUNCELLER) {
+    if (!silent) await showStudioMessage();
     return;
   }
   checking = true;
@@ -98,6 +106,14 @@ async function showUnknownKeyMessage(error, silent) {
     const { openExtern } = await import('../../core/extern-openen.js');
     await openExtern(RELEASES_URL);
   }
+}
+
+async function showStudioMessage() {
+  const i18next = (await import('i18next')).default;
+  const { st } = await import('../../stippla/metinler.js');
+  window.__TAURI__?.dialog?.message?.(
+    st('f.guncelleme'),
+    { title: i18next.t('ribbon:help.updatesLabel'), kind: 'info' });
 }
 
 async function showUpdatesManagedMessage() {

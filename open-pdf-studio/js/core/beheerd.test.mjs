@@ -72,9 +72,9 @@ function vraagtEerst(bron, functie, melding) {
   return romp.slice(0, vraag);
 }
 
-test('wat-is-nieuw: geen venster en geen verzoek naar GitHub', () => {
-  const voor = vraagtEerst(lees('../help/whats-new-trigger.js'), 'export async function checkForNewReleaseOnStartup', 'wat-is-nieuw');
-  assert.doesNotMatch(voor, /fetchReleasePage|firstPage|getAppVersion|openWhatsNew|savePreferences/);
+test('wat-is-nieuw: niets bij het opstarten en geen verzoek naar GitHub', () => {
+  assert.doesNotMatch(lees('../main.js'), /whats-new-trigger/);
+  assert.doesNotMatch(lees('../help/whats-new-trigger.js'), /OnStartup/);
 });
 
 test('update-controle: geen controle en geen updatevenster', () => {

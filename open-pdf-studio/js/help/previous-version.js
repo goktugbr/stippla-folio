@@ -1,9 +1,6 @@
-// "Vorige versie installeren": zoekt de nieuwste gepubliceerde release die
-// OUDER is dan de draaiende versie, zodat een gebruiker na een tegenvallende
-// update in één klik terug kan. De download loopt via de browser (de
-// installer vraagt zelf om bevestiging/UAC); de app voert niets stil uit.
-
-const RELEASES_API = 'https://api.github.com/repos/OpenAEC-Foundation/open-pdf-studio/releases?per_page=30';
+// "Vorige versie installeren": opent de releasepagina van Folio in de browser.
+// De regels hieronder kiezen een oudere release en haar download; ze doen zelf
+// geen verzoek.
 
 // "1.93.1" of "v1.93.1" → [1, 93, 1]; null bij alles wat geen kale
 // major.minor.patch is (nightly's, pre-releases met suffix, enz.).
@@ -65,10 +62,8 @@ export function pickDownloadUrl(assets, userAgent, { portable = false } = {}) {
   return assets.winUser || assets.winSystem || assets.pageUrl;
 }
 
-// Knopactie: vorige versie opzoeken en de download direct in de browser
-// openen — bewust GEEN dialoog (gebruikerswens); de browser-download en de
-// installer zelf zijn de bevestigingsmomenten. Alleen bij "niets gevonden"
-// of een fout komt een korte systeemmelding.
+// Knopactie. Stippla: geen verzoek naar de GitHub-API; de releasepagina van
+// Folio opent in de browser en de gebruiker kiest daar zelf de versie.
 export async function installPreviousVersion() {
   const { openExtern } = await import('../core/extern-openen.js');
   const i18next = (await import('i18next')).default;
@@ -80,37 +75,6 @@ export async function installPreviousVersion() {
       { title: i18next.t('ribbon:help.previousVersion'), kind: 'info' });
     return;
   }
-  try {
-    const vorige = await fetchPreviousRelease(window.__APP_VERSION__ || '0.0.0');
-    if (!vorige) {
-      window.__TAURI__?.dialog?.message?.(
-        i18next.t('dialogs:previousVersion.notFound'),
-        { title: i18next.t('ribbon:help.previousVersion'), kind: 'info' });
-      return;
-    }
-    const { isDraagbaar } = await import('../core/draagbaar.js');
-    const portable = await isDraagbaar();
-    const url = pickDownloadUrl(vorige.assets, navigator.userAgent, { portable });
-    console.log('[vorige-versie] gekozen:', vorige.version, url);
-    if (url) await openExtern(url);
-  } catch (e) {
-    console.warn('[vorige-versie] mislukt:', e);
-    window.__TAURI__?.dialog?.message?.(
-      i18next.t('dialogs:previousVersion.error'),
-      { title: i18next.t('ribbon:help.previousVersion'), kind: 'error' });
-  }
-}
-
-// Haalt de vorige release op. Retourneert { version, assets } of null als er
-// geen oudere gepubliceerde versie is. Gooit bij netwerk-/API-fouten.
-export async function fetchPreviousRelease(currentVersion) {
-  const res = await fetch(RELEASES_API, { headers: { Accept: 'application/vnd.github+json' } });
-  if (!res.ok) throw new Error(`GitHub API: ${res.status}`);
-  const releases = await res.json();
-  const release = findPreviousRelease(releases, currentVersion);
-  if (!release) return null;
-  return {
-    version: String(release.tag_name || '').replace(/^v/, ''),
-    assets: pickAssets(release),
-  };
+  const { RELEASES_PAGE } = await import('../stippla/baglantilar.js');
+  await openExtern(RELEASES_PAGE);
 }

@@ -1117,3 +1117,4 @@ js/stippla/dar-pencere.test.mjs
 js/stippla/dosyayla-acilis.test.mjs
 js/stippla/koyu-onizleme.test.mjs
 js/stippla/liberation-font.test.mjs
+js/stippla/baglantilar.test.mjs

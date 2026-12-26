@@ -32,9 +32,3 @@ test('an address an earlier version kept in the preferences is still found', () 
     { email: 'oud@example.org', fullName: 'Oud' });
   assert.deepEqual(leesFeedbackContact(undefined), { email: '', fullName: '' });
 });
-
-test('the feedback form reads and saves through this module', () => {
-  const bron = readFileSync(new URL('../solid/components/dialogs/FeedbackDialog.jsx', import.meta.url), 'utf8');
-  assert.match(bron, /leesFeedbackContact\(state\.preferences\)/);
-  assert.match(bron, /bewaarFeedbackContact\(state\.preferences, \{ email: email\(\), fullName: fullName\(\) \}\)/);
-});

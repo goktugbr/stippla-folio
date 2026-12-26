@@ -2,8 +2,8 @@
   "name": "Stippla Folio",
   "suite": "Stippla Studio",
   "identifier": "com.stippla.folio",
-  "repo": "stippla/stippla-folio",
-  "website": "https://github.com/stippla/stippla-folio",
+  "repo": "goktugbr/stippla-folio",
+  "website": "https://github.com/goktugbr/stippla-folio",
   "trSuffixes": {
     "'da": "'da",
     "'nun": "'nun",

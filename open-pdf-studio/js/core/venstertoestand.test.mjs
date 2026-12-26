@@ -55,7 +55,10 @@ test('Rust: een onbereikbaar venster schuift terug, een gemaximaliseerd venster 
   const glue = zonderCommentaar(lees('src-tauri/src/venstertoestand.rs'));
   const terug = glue.slice(glue.indexOf('fn zet_terug_in_beeld'), glue.indexOf('pub fn bewaak_plugin'));
   assert.match(terug, /if venster\.is_maximized\(\)\? \{\s*return Ok\(\(\)\);/);
-  assert.match(terug, /terug_in_beeld\(&nu, &werkgebieden\(venster\)\?\)/);
+  assert.match(terug, /let gebieden = werkgebieden\(venster\)\?;/);
+  assert.match(terug, /terug_in_beeld\(&nu, &gebieden\)/);
+  // Stippla: eerst het minimum, dan de maat (klein scherm).
+  assert.ok(terug.indexOf('beperk_minimum(venster') < terug.indexOf('venster.set_size('));
   assert.match(terug, /set_position\(PhysicalPosition::new\(doel\.x, doel\.y\)\)/);
   // Het terugzetten loopt na het herstellen, vóór het venster getoond wordt.
   const haak = glue.slice(glue.indexOf('.on_window_ready('));

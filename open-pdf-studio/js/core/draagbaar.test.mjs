@@ -63,7 +63,7 @@ test('leesDraagbaar: een fout (oudere backend, browser) telt als niet draagbaar'
 
 test('zipnaam en releasepagina', () => {
   assert.equal(zipNaam('v2026.45.1'), 'Open.PDF.Studio_2026.45.1_x64_portable.zip');
-  assert.match(RELEASES_URL, /^https:\/\/github\.com\/OpenAEC-Foundation\/open-pdf-studio\/releases\/latest$/);
+  assert.match(RELEASES_URL, /^https:\/\/github\.com\/goktugbr\/stippla-folio\/releases\/latest$/);
 });
 
 test('vorige versie: draagbaar kiest de zip, nooit een installer', () => {

@@ -582,12 +582,7 @@ async function init() {
     // Geen automatische update-check meer bij het opstarten: het update-venster
     // verscheen ongevraagd. Updaten kan nog handmatig via Help → Controleren op
     // updates (checkForUpdates(false)).
-    // What's New dialog — fire-and-forget, never blocks startup.
-    setTimeout(() => {
-      import('./help/whats-new-trigger.js')
-        .then(m => m.checkForNewReleaseOnStartup())
-        .catch(() => { /* offline / network error — silently skip */ });
-    }, 1500);
+    // Stippla: ook geen venster "Wat is nieuw" en geen verzoek naar GitHub.
   }
 
   recordStartupDiagnostic('frontend-ready');

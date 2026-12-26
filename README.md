@@ -6,7 +6,7 @@ Stippla Folio is a free, open source PDF editor for Windows. It is a modified ve
 
 You install Stippla Folio from **Stippla Studio**, the free app that holds all Stippla apps. Download Stippla Studio from [stippla.com](https://stippla.com) and choose Folio there.
 
-Everything below this line is the original Open PDF Studio page. Its download links, browser version and support links belong to that project, not to Stippla Folio.
+Everything below this line is the original Open PDF Studio page. Its download links and browser version belong to that project, not to Stippla Folio. Report problems with Stippla Folio in [this repository](https://github.com/goktugbr/stippla-folio/issues).
 
 ---
 
@@ -209,7 +209,7 @@ Count sources: unit test files are the non-comment lines of [`open-pdf-studio/sc
 - **Only x86_64 on Windows and Linux.** A Windows on ARM build exists only as an experimental workflow, there is no `.rpm`, and the Flatpak is not on Flathub yet ([docs/flathub.md](docs/flathub.md)).
 - **The Table button on the Drawing tab is not available yet.** Place a quantities schedule as a table instead.
 
-Found something? [Open an issue](https://github.com/OpenAEC-Foundation/open-pdf-studio/issues).
+Found something? [Open an issue](https://github.com/goktugbr/stippla-folio/issues).
 
 ## Under the hood
 
@@ -248,7 +248,7 @@ Update with `node open-pdf-studio/scripts/code-stats.mjs`.
 
 ## Contributing
 
-- **Report a bug or ask for a feature** as an [issue](https://github.com/OpenAEC-Foundation/open-pdf-studio/issues/new). Describe what you did, what you expected and what happened. Because the code moves quickly, a precise issue is often more useful than a pull request.
+- **Report a bug or ask for a feature** as an [issue](https://github.com/goktugbr/stippla-folio/issues/new). Describe what you did, what you expected and what happened. Because the code moves quickly, a precise issue is often more useful than a pull request.
 - **Share symbol libraries and other content.** Pull requests with symbol sets, hatch patterns and similar content from your country or discipline are very welcome.
 - **Write code.** Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 

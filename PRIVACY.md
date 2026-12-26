@@ -40,12 +40,12 @@ address and the app's user agent; the app adds no identifier of its own.
 
 | When | Address | What is sent |
 | --- | --- | --- |
-| Help → Check for updates | `github.com` | a request for the release manifest and, when you install, the installer download |
-| First start after an update: What's New | `api.github.com` | a request for the list of releases (cached for an hour) |
-| Help → Previous version | `api.github.com`, `github.com` | a request for the list of releases, then the download you choose |
+| Help → Check for updates | none | nothing; updates come through Stippla Studio |
+| Help → What's New | `github.com` | the releases page opens in your browser |
+| Help → Previous version | `github.com` | the releases page opens in your browser |
 | Extensions panel: catalogue, install and update | `raw.githubusercontent.com`, `api.github.com`, `github.com`, and the catalogues and links you add | requests for the catalogue and the package you choose |
 | Symbol library: online collections | `raw.githubusercontent.com`, `api.github.com` | requests for the collection index and the collections you download |
-| Help → Feedback, when you press Send | `open-feedback-studio.pages.dev` | the text you typed and what you chose to attach |
+| Help → Feedback, when you continue on GitHub | `github.com` | a new public issue opens in your browser with the text you typed, the app version and your Windows version; you post it there yourself |
 | Sign in with your OpenAEC account, when you press Sign in | `cloud.open-aec.eu` | the standard sign-in exchange (OAuth with PKCE) in your web browser; after that the app asks the same address for a fresh token when it needs one and, on Sign out, to withdraw it. The tokens stay in the credential store of your computer, shared by the OpenAEC tools |
 | "Create one" and "Open the SuperCloud" in the account window | `cloud.open-aec.eu` and the address of your environment | opened in your web browser, only when you click them; nothing from the app |
 | Signing with a timestamp | the timestamp server you configure | a hash of the signature, never the document |

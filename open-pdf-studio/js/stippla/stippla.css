@@ -107,3 +107,7 @@
 .stp-ks-eylem button.sabit { color: var(--stp-link); }
 .stp-ks-birakma { position: absolute; inset: 14px; border: 2px dashed var(--stp-accent); border-radius: 14px; background: color-mix(in srgb, var(--stp-bg) 88%, transparent); display: flex; align-items: center; justify-content: center; font: 600 17px/1.3 var(--stp-baslik-yazi); pointer-events: none; z-index: 2; }
 @media (prefers-reduced-motion: reduce) { .stp-ks * { transition: none !important; } }
+
+/* No sign-in, no data collected: note in About and Feedback. */
+.stp-gizlilik-notu { font-size: 12px; line-height: 1.5; margin: 0 0 12px; color: var(--theme-text-secondary, #666); }
+.stp-gizlilik-notu a { color: var(--theme-accent, #0a66c2); text-decoration: underline; }

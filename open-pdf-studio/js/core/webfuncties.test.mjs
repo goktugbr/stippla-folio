@@ -131,7 +131,6 @@ const NAAMRUIMTE = /^https?:\/\/(www\.w3\.org|schemas\.openxmlformats\.org|purl\
 // de browser al uit staat.
 const DIENSTEN = {
   'js/help/release-notes.js': 'js/help/release-notes.js',
-  'js/help/previous-version.js': null, // knop ribbon-previous-version
   'js/core/draagbaar.js': null, // releasepagina via openExtern, knop ribbon-check-updates (#881)
   // Uitleg bij ontbrekende hulpbestanden (#1427): de gebruiker opent hem zelf
   // via openExtern; de melding bestaat alleen in de desktop-app.
@@ -139,7 +138,8 @@ const DIENSTEN = {
   // OpenAEC-account: alleen in de desktop-app (accountStore.heeftAccount); de
   // browserversie heeft de knop niet. Het inloggen zelf loopt via Rust.
   'js/account/account-model.js': null,
-  'js/solid/components/dialogs/FeedbackDialog.jsx': 'js/solid/components/dialogs/FeedbackDialog.jsx',
+  // Stippla: pagina's van Folio op GitHub, alleen geopend via openExtern.
+  'js/stippla/baglantilar.js': null,
   'js/solid/data/symbolLibraryOnline.js': 'js/solid/stores/symbolLibraryOnlineStore.js',
   // Extensiecatalogus (#969): downloads via Rust, alleen in de app; de
   // adressen in het paneel zijn voorbeeldtekst in invoervelden.
